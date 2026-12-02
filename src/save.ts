@@ -1,0 +1,374 @@
+import ids from "./data/feat_ids.json" with { type: "json" };
+import rawRules from "./data/feat_rules.json" with { type: "json" };
+import labels from "./data/zh.json" with { type: "json" };
+
+export const ATTRS = [
+  "Strength",
+  "Dexterity",
+  "Agility",
+  "Constitution",
+  "Perception",
+  "Will",
+  "Intelligence",
+] as const;
+export const SKILLS = [
+  "Guns",
+  "Heavy Guns",
+  "Throwing",
+  "Crossbows",
+  "Melee",
+  "Dodge",
+  "Evasion",
+  "Stealth",
+  "Hacking",
+  "Lockpicking",
+  "Pickpocketing",
+  "Traps",
+  "Mechanics",
+  "Electronics",
+  "Chemistry",
+  "Biology",
+  "Tailoring",
+  "Thought Control",
+  "Psychokinesis",
+  "Metathermics",
+  "Temporal Manipulation",
+  "Persuasion",
+  "Intimidation",
+  "Mercantile",
+] as const;
+type Rule = {
+  attributes?: Record<string, number>;
+  skills?: Record<string, number>;
+  any_skill_groups?: { skills: string[]; min: number }[];
+  other_feats?: string[];
+  level_min?: number;
+  raw_requirements?: string[];
+};
+export const RULES: Record<string, Rule> = rawRules;
+export const FEAT_IDS: Record<string, string> = ids;
+export const zh = (name: string) =>
+  (labels as Record<string, string>)[name] ?? name;
+export type Stat = {
+  name: string;
+  offset: number;
+  base: number;
+  effective: number;
+};
+export type Feat = { name: string; id: string; offset: number };
+export type Save = {
+  original: Uint8Array;
+  header: Uint8Array;
+  payload: Uint8Array;
+  attributes: Stat[];
+  skills: Stat[];
+  feats: Feat[];
+};
+export type Proposal = {
+  attributes: number[];
+  skills: number[];
+  feats: string[];
+  level: number;
+};
+export const MAX_FILE = 32 * 1024 * 1024;
+const MAX_PAYLOAD = 96 * 1024 * 1024;
+const encoder = new TextEncoder();
+const sum = (values: number[]) => values.reduce((a, b) => a + b, 0);
+const matches = (data: Uint8Array, at: number, pattern: Uint8Array) =>
+  at >= 0 &&
+  at + pattern.length <= data.length &&
+  pattern.every((v, i) => data[at + i] === v);
+function findAll(data: Uint8Array, pattern: Uint8Array) {
+  const found: number[] = [];
+  for (
+    let i = data.indexOf(pattern[0]);
+    i >= 0 && i <= data.length - pattern.length;
+    i = data.indexOf(pattern[0], i + 1)
+  ) {
+    if (matches(data, i, pattern)) found.push(i);
+  }
+  return found;
+}
+
+async function transform(data: Uint8Array, decompress: boolean) {
+  const stream = new Blob([new Uint8Array(data)])
+    .stream()
+    .pipeThrough(
+      decompress
+        ? new DecompressionStream("gzip")
+        : new CompressionStream("gzip"),
+    );
+  const reader = stream.getReader();
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      size += value.length;
+      // A compressed file must not exhaust the browser before structural validation.
+      if (size > MAX_PAYLOAD) {
+        await reader.cancel();
+        throw new Error("解压后的存档超过 96 MiB，已停止读取。");
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  const out = new Uint8Array(size);
+  let offset = 0;
+  for (const chunk of chunks) {
+    out.set(chunk, offset);
+    offset += chunk.length;
+  }
+  return out;
+}
+
+export function parsePayload(
+  header: Uint8Array,
+  payload: Uint8Array,
+  original = new Uint8Array(),
+): Save {
+  const view = new DataView(
+    payload.buffer,
+    payload.byteOffset,
+    payload.byteLength,
+  );
+  const attributes = ATTRS.map((name) => {
+    const text = encoder.encode(name);
+    const pattern = new Uint8Array([text.length, ...text]);
+    const positions = findAll(payload, pattern)
+      .map((i) => i + 1)
+      .filter(
+        (p) =>
+          p >= 25 &&
+          payload[p - 25] === 9 &&
+          payload[p - 7] === 10 &&
+          payload[p - 6] === 6 &&
+          view.getInt32(p - 20, true) >= 1 &&
+          view.getInt32(p - 20, true) <= 20 &&
+          view.getInt32(p - 16, true) >= 0 &&
+          view.getInt32(p - 16, true) <= 40,
+      );
+    if (positions.length !== 1)
+      throw new Error(
+        `${zh(name)}记录不唯一（${positions.length} 条）。存档格式不受支持，已拒绝编辑。`,
+      );
+    const offset = positions[0] - 20;
+    return {
+      name,
+      offset,
+      base: view.getInt32(offset, true),
+      effective: view.getInt32(offset + 4, true),
+    };
+  });
+  const marker = new Uint8Array([
+    4, 101, 83, 75, 67, 2, 0, 0, 0, 2, 0, 0, 0, 9,
+  ]);
+  const skillPositions = findAll(payload, marker).map((p) => p + 18);
+  if (skillPositions.length !== 24)
+    throw new Error(
+      `需要 24 项技能，实际找到 ${skillPositions.length} 项。支持已验证的 1.3.1.2 格式，不支持的存档不会被修改。`,
+    );
+  const skills = SKILLS.map((name, i) => {
+    const offset = skillPositions[i];
+    if (offset + 8 > payload.length) throw new Error("技能记录被截断。");
+    const base = view.getInt32(offset, true),
+      effective = view.getInt32(offset + 4, true);
+    if (base < 0 || base > 400 || Math.abs(effective) > 100000)
+      throw new Error("技能记录数值异常，已停止读取。");
+    return { name, offset, base, effective };
+  });
+  const feats: Feat[] = [];
+  const seen = new Set<number>();
+  for (const [name, id] of Object.entries(FEAT_IDS)) {
+    for (const p of findAll(payload, encoder.encode(id))) {
+      if (
+        p >= 8 &&
+        payload[p - 1] === id.length &&
+        payload[p - 6] === 6 &&
+        payload[p - 8] === 10 &&
+        payload[p - 7] === 10 &&
+        !seen.has(p)
+      ) {
+        feats.push({ name, id, offset: p });
+        seen.add(p);
+      }
+    }
+  }
+  feats.sort((a, b) => a.offset - b.offset);
+  return { header, payload, original, attributes, skills, feats };
+}
+
+export async function readSave(blob: Uint8Array) {
+  if (blob.length > MAX_FILE)
+    throw new Error("文件超过 32 MiB，请选择存档内的 global.dat。");
+  if (blob.length < 26 || blob[24] !== 31 || blob[25] !== 139)
+    throw new Error(
+      "文件不是受支持的 global.dat（24 字节文件头 + gzip）。请选择存档文件夹内的 global.dat。",
+    );
+  if (typeof DecompressionStream === "undefined")
+    throw new Error(
+      "浏览器不支持本地解压，请更新 Chrome、Edge、Firefox 或 Safari。",
+    );
+  let payload: Uint8Array;
+  try {
+    payload = await transform(blob.slice(24), true);
+  } catch (error) {
+    throw new Error(
+      `存档解压失败：${error instanceof Error ? error.message : "文件可能已损坏"}`,
+    );
+  }
+  return parsePayload(blob.slice(0, 24), payload, blob.slice());
+}
+
+export const initialProposal = (save: Save): Proposal => ({
+  attributes: save.attributes.map((s) => s.base),
+  skills: save.skills.map((s) => s.base),
+  feats: save.feats.map((f) => f.name),
+  level: 0,
+});
+
+// Quest, psi unlocks and special feats may carry state outside the serialized feat slot.
+export const canReplace = (name: string) =>
+  name !== "Psi Empathy" &&
+  name !== "Advanced Psi Empathy" &&
+  Boolean(RULES[name]?.raw_requirements?.length);
+export const replacementNames = Object.keys(FEAT_IDS)
+  .filter(canReplace)
+  .sort((a, b) => zh(a).localeCompare(zh(b), "zh-CN"));
+
+export function requirements(name: string): string[] {
+  const rule = RULES[name];
+  if (!rule) return ["前置条件未映射"];
+  return [
+    ...Object.entries(rule.attributes ?? {}).map(
+      ([key, n]) => `${zh(key)} ≥ ${n}`,
+    ),
+    ...Object.entries(rule.skills ?? {}).map(([key, n]) => `${zh(key)} ≥ ${n}`),
+    ...(rule.any_skill_groups ?? []).map(
+      (g) => `${g.skills.map(zh).join(" / ")} 任一 ≥ ${g.min}`,
+    ),
+    ...(rule.other_feats ?? []).map((f) => `专长：${zh(f)}`),
+    ...(rule.level_min ? [`等级 ≥ ${rule.level_min}`] : []),
+  ];
+}
+
+export function validate(save: Save, proposal: Proposal): string[] {
+  const errors: string[] = [];
+  const { attributes, skills, feats, level } = proposal;
+  if (
+    attributes.length !== 7 ||
+    skills.length !== 24 ||
+    feats.length !== save.feats.length
+  )
+    return ["记录数量不匹配，无法导出。"];
+  if (!Number.isInteger(level) || level < 1 || level > 30)
+    errors.push(
+      "请填写角色的真实等级（1–30），用于检查技能上限；此处不会修改角色等级。",
+    );
+  if (attributes.some((v) => !Number.isInteger(v) || v < 3 || v > 20))
+    errors.push("基础属性必须为 3–20 的整数。");
+  if (skills.some((v) => !Number.isInteger(v) || v < 0 || v > 400))
+    errors.push("技能投入必须为 0–400 的整数。");
+  // Unspent counters remain untouched, so every allocated point must be redistributed.
+  if (sum(attributes) !== sum(save.attributes.map((s) => s.base)))
+    errors.push("属性点必须全部重新分配，且总数必须与原存档一致。");
+  if (sum(skills) !== sum(save.skills.map((s) => s.base)))
+    errors.push("技能点必须全部重新分配，且总数必须与原存档一致。");
+  if (level >= 1 && level <= 30)
+    skills.forEach((v, i) => {
+      if (v > level * 5 + 10)
+        errors.push(
+          `${zh(SKILLS[i])}超过 ${level} 级技能上限 ${level * 5 + 10}。`,
+        );
+    });
+  if (new Set(feats).size !== feats.length) errors.push("不能选择重复专长。");
+  const attrMap: Record<string, number> = Object.fromEntries(
+    ATTRS.map((n, i) => [n, attributes[i]]),
+  );
+  const skillMap: Record<string, number> = Object.fromEntries(
+    SKILLS.map((n, i) => [n, skills[i]]),
+  );
+  feats.forEach((name, i) => {
+    if (!FEAT_IDS[name]) {
+      errors.push("包含未知专长。");
+      return;
+    }
+    if (
+      name !== save.feats[i].name &&
+      (!canReplace(name) || !canReplace(save.feats[i].name))
+    )
+      errors.push(
+        `${zh(save.feats[i].name)}不能替换为${zh(name)}：特殊专长受保护。`,
+      );
+    const rule = RULES[name];
+    if (!rule) return;
+    const failed =
+      Object.entries(rule.attributes ?? {}).some(
+        ([k, v]) => (attrMap[k] ?? 0) < v,
+      ) ||
+      Object.entries(rule.skills ?? {}).some(
+        ([k, v]) => (skillMap[k] ?? 0) < v,
+      ) ||
+      (rule.any_skill_groups ?? []).some(
+        (g) => !g.skills.some((k) => (skillMap[k] ?? 0) >= g.min),
+      ) ||
+      (rule.other_feats ?? []).some((f) => !feats.includes(f)) ||
+      (level > 0 && !!rule.level_min && level < rule.level_min);
+    if (failed)
+      errors.push(
+        `${zh(name)}不满足前置条件：${requirements(name).join("；")}。`,
+      );
+  });
+  return errors;
+}
+
+export async function writeSave(save: Save, proposal: Proposal) {
+  const errors = validate(save, proposal);
+  if (errors.length) throw new Error(errors.join("\n"));
+  let payload = save.payload.slice();
+  const view = new DataView(payload.buffer);
+  for (const [records, values] of [
+    [save.attributes, proposal.attributes],
+    [save.skills, proposal.skills],
+  ] as const) {
+    records.forEach((stat, i) => {
+      view.setInt32(stat.offset, values[i], true);
+      view.setInt32(
+        stat.offset + 4,
+        stat.effective + values[i] - stat.base,
+        true,
+      );
+    });
+  }
+  // Descending offsets keep earlier records valid when replacement IDs differ in length.
+  for (let i = save.feats.length - 1; i >= 0; i--) {
+    const old = save.feats[i],
+      newId = FEAT_IDS[proposal.feats[i]];
+    if (newId === old.id) continue;
+    const next = new Uint8Array(payload.length - old.id.length + newId.length);
+    next.set(payload.subarray(0, old.offset));
+    next[old.offset - 1] = newId.length;
+    next.set(encoder.encode(newId), old.offset);
+    next.set(
+      payload.subarray(old.offset + old.id.length),
+      old.offset + newId.length,
+    );
+    payload = next;
+  }
+  // Reparse the output before it can be offered for download.
+  const checked = parsePayload(save.header, payload);
+  if (
+    checked.attributes.some((s, i) => s.base !== proposal.attributes[i]) ||
+    checked.skills.some((s, i) => s.base !== proposal.skills[i]) ||
+    checked.feats.map((f) => f.name).join("|") !== proposal.feats.join("|")
+  )
+    throw new Error("导出回读校验失败，未生成文件。");
+  const compressed = await transform(payload, false);
+  const result = new Uint8Array(24 + compressed.length);
+  result.set(save.header);
+  result.set(compressed, 24);
+  return result;
+}

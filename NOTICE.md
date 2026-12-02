@@ -1,0 +1,25 @@
+# 来源说明
+
+## 上游洗点工具
+
+- 项目：<https://github.com/MotionCorrect/underrail-respec-editor>
+- 参考提交：`8077cb3910ba6e0370d5ccb742eadcd12db336c2`
+- 许可证：MIT，版权声明保存在根目录 `LICENSE`。
+- 改编：`save_tool.py` 的属性/技能定位、头部保留与数值加值策略；`web_app.py` 的专长记录定位及变长 ID 替换策略。
+- 数据：`feat_ids.json`、`feat_rules.json` 与两份公开参考存档。上游规则来源为 Underrail Wiki；部分专长 ID 为推断值，继承其限制。
+- `tests/fixtures/expected.json` 使用上游 Python `Save` 实现独立读取生成，用于验证 TypeScript 移植结果。
+- 本项目重新实现为浏览器端 TypeScript，不包含上游运行时游戏补丁、物品编辑或本地 HTTP 服务。
+
+## 中文短名称参考
+
+- 项目：<https://github.com/1899-000/Underrail_Chinese_translation_C>
+- 仓库参考提交：`3498189be2d76e87e808de07b333c58db93e1a36`
+- Release：`v0.6.1测试版` / `Version-C-Chinese-Patch-0.6.1-Beta.zip`
+- 术语核对：`data/localization/Chinese_XC/knowledge/enums.txt`（7 项属性、24 项技能）与 `featnames.txt`（216 项专长短名称）。只保留供界面对照的短名称，不包含汉化的段落描述、对话、程序、字体或完整补丁。
+- 原仓库未附独立许可证；不将原汉化补丁宣称为 MIT，不转载完整补丁。汉化内容权利归原作者，补丁下载请访问原仓库。
+- 补丁未提供对应项的 4 个名称由本项目暂译，并在界面标出“暂译”：Increased Base Ability、Rearm、Shadow Tricks、Shroomhead。
+- 可用 `scripts/extract_terms.py /path/to/Chinese_XC/knowledge` 复现短名称映射。
+
+## 游戏
+
+Underrail 为 Stygian Software 的游戏。此工具不包含游戏资产，不是官方产品。
