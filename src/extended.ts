@@ -217,7 +217,10 @@ function factions(graph: Graph): { factions: Faction[]; factionCount: number } {
   return { factions: rows, factionCount };
 }
 
-export function readExtended(payload: Uint8Array): Extended {
+export function readExtended(
+  payload: Uint8Array,
+  parsedGraph?: Graph,
+): Extended {
   const out: Extended = {
     items: [],
     inventoryCount: 0,
@@ -227,7 +230,7 @@ export function readExtended(payload: Uint8Array): Extended {
   };
   let graph: Graph;
   try {
-    graph = parseGraph(payload);
+    graph = parsedGraph ?? parseGraph(payload);
   } catch (error) {
     out.errors.push(
       `背包与阵营暂不可用：${error instanceof Error ? error.message : String(error)}`,

@@ -22,7 +22,11 @@ type Metadata = {
   types: number[];
   additional: (number | undefined)[];
 };
-export type Graph = { root: Value; objects: Map<number, Value> };
+export type Graph = {
+  root: Value;
+  objects: Map<number, Value>;
+  strings: Map<number, { offset: number; length: number; prefixBytes: number }>;
+};
 export const isObject = (v: Value | undefined): v is NObject =>
   !!v && typeof v === "object" && "fields" in v;
 export const isArray = (v: Value | undefined): v is NArray =>
@@ -46,6 +50,7 @@ export function parseGraph(data: Uint8Array): Graph {
   const decoder = new TextDecoder("utf-8", { fatal: true });
   const objects = new Map<number, Value>(),
     metadata = new Map<number, Metadata>();
+  const strings: Graph["strings"] = new Map();
   let p = 0,
     work = 0,
     allocated = 0;
@@ -188,7 +193,14 @@ export function parseGraph(data: Uint8Array): Graph {
     if (tag === 8) return primitive(u8()).value;
     if (tag === 6) {
       const id = i32(),
+        prefix = p,
         value = string();
+      const length = new TextEncoder().encode(value).length;
+      strings.set(id, {
+        offset: p - length,
+        length,
+        prefixBytes: p - length - prefix,
+      });
       put(id, value);
       return value;
     }
@@ -243,5 +255,5 @@ export function parseGraph(data: Uint8Array): Graph {
   while (p < data.length && data[p] !== 11) record(0);
   if (u8() !== 11) fail("缺少结束记录");
   if (!objects.has(rootId)) fail("缺少根对象");
-  return { root: { ref: rootId }, objects };
+  return { root: { ref: rootId }, objects, strings };
 }

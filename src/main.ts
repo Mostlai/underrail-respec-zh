@@ -163,7 +163,8 @@ function renderFeats() {
       label.title = `${feat.name}\n${requirements(feat.name).join("；")}`;
       const select = document.createElement("select");
       select.id = label.htmlFor;
-      select.disabled = !enabledFeats || !canReplace(feat.name);
+      select.disabled =
+        !enabledFeats || !canReplace(feat.name) || feat.writable === false;
       select.hidden = !enabledFeats;
       for (const name of [
         feat.name,

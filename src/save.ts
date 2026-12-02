@@ -1,3 +1,5 @@
+import { parseGraph, type Graph } from "./nrbf";
+import { playerFeats, FEAT_ALIASES } from "./player-feats";
 import {
   readExtended,
   extraInitial,
@@ -64,7 +66,12 @@ export type Stat = {
   base: number;
   effective: number;
 };
-export type Feat = { name: string; id: string; offset: number };
+export type Feat = {
+  name: string;
+  id: string;
+  offset: number;
+  writable?: boolean;
+};
 export type Save = {
   original: Uint8Array;
   header: Uint8Array;
@@ -191,9 +198,13 @@ export function parsePayload(
       throw new Error("技能记录数值异常，已停止读取。");
     return { name, offset, base, effective };
   });
-  const feats: Feat[] = [];
+  let feats: Feat[] = [];
+  let graph: Graph | undefined;
   const seen = new Set<number>();
-  for (const [name, id] of Object.entries(FEAT_IDS)) {
+  for (const [name, id] of [
+    ...Object.entries(FEAT_IDS),
+    ...Object.entries(FEAT_ALIASES).map(([id, name]) => [name, id]),
+  ]) {
     for (const p of findAll(payload, encoder.encode(id))) {
       if (
         p >= 8 &&
@@ -209,6 +220,12 @@ export function parsePayload(
     }
   }
   feats.sort((a, b) => a.offset - b.offset);
+  try {
+    graph = parseGraph(payload);
+    feats = playerFeats(graph, payload, FEAT_IDS);
+  } catch {
+    /* Older payloads retain the validated anchor reader. */
+  }
   return {
     header,
     payload,
@@ -216,7 +233,7 @@ export function parsePayload(
     attributes,
     skills,
     feats,
-    extended: readExtended(payload),
+    extended: readExtended(payload, graph),
   };
 }
 
@@ -323,12 +340,14 @@ export function validate(save: Save, proposal: Proposal): string[] {
   );
   feats.forEach((name, i) => {
     if (!FEAT_IDS[name]) {
-      errors.push("包含未知专长。");
+      if (name !== save.feats[i].name) errors.push("包含未知专长。");
       return;
     }
     if (
       name !== save.feats[i].name &&
-      (!canReplace(name) || !canReplace(save.feats[i].name))
+      (!canReplace(name) ||
+        !canReplace(save.feats[i].name) ||
+        save.feats[i].writable === false)
     )
       errors.push(
         `${zh(save.feats[i].name)}不能替换为${zh(name)}：特殊专长受保护。`,
@@ -375,10 +394,11 @@ export async function writeSave(save: Save, proposal: Proposal) {
   }
   applyExtra(payload, save.extended, proposal.extra);
   // Descending offsets keep earlier records valid when replacement IDs differ in length.
-  for (let i = save.feats.length - 1; i >= 0; i--) {
-    const old = save.feats[i],
-      newId = FEAT_IDS[proposal.feats[i]];
-    if (newId === old.id) continue;
+  for (const { feat: old, index: i } of save.feats
+    .map((feat, index) => ({ feat, index }))
+    .sort((a, b) => b.feat.offset - a.feat.offset)) {
+    if (proposal.feats[i] === old.name) continue;
+    const newId = FEAT_IDS[proposal.feats[i]];
     const next = new Uint8Array(payload.length - old.id.length + newId.length);
     next.set(payload.subarray(0, old.offset));
     next[old.offset - 1] = newId.length;
