@@ -1,3 +1,5 @@
+import { extendedMarkup, extendedUI } from "./extended-ui";
+import { relationLabel } from "./extended";
 import "./style.css";
 import {
   ATTRS,
@@ -29,6 +31,7 @@ root.innerHTML = `
       <section class="stat-panel"><h2>基础属性</h2><div id="attributes" class="attributes-grid"></div></section>
       <section class="stat-panel"><h2>技能</h2><div id="skills" class="skills-grid"></div></section>
       <section class="stat-panel"><div class="section-title"><h2>专长</h2><label class="experimental"><input id="experimental" type="checkbox"> 允许替换（实验功能）</label></div><div id="feats" class="feats-grid"></div><details class="help"><summary>专长替换限制</summary><p>仅替换现有槽位，不增减数量。特殊专长和灵能解锁受保护，专精点不支持修改。部分内部 ID 来自上游推断，尚未完成全专长游戏实测；替换可能无法更新专长在其他位置的关联状态。</p><p>前置条件可能不覆盖全部剧情、装备及专精限制。未识别内容原样保留。</p></details></section>
+      ${extendedMarkup}
       <section class="export-panel"><div id="validation" role="status" aria-live="polite"></div><details id="changes"><summary>修改记录</summary><ul id="change-list"></ul></details><div class="export-actions"><button id="backup">下载原文件</button><button id="export" class="primary" disabled>下载修改后的存档</button></div></section>
     </section>
     <footer><a href="https://github.com/MotionCorrect/underrail-respec-editor" target="_blank" rel="noopener noreferrer">上游编辑器</a><a href="https://github.com/1899-000/Underrail_Chinese_translation_C" target="_blank" rel="noopener noreferrer">C 版汉化</a></footer>
@@ -42,6 +45,7 @@ let proposal: Proposal | undefined;
 let enabledFeats = false;
 let loading = false;
 let exporting = false;
+const extraUI = extendedUI(() => ({ save, proposal }), update);
 const total = (values: number[]) => values.reduce((a, b) => a + b, 0);
 
 function download(data: Uint8Array, name: string) {
@@ -144,6 +148,7 @@ function renderStats() {
     }),
   );
   renderFeats();
+  extraUI.render();
 }
 
 function renderFeats() {
@@ -249,6 +254,25 @@ function update() {
     if (f.name !== proposal!.feats[i])
       changes.push(`专长：${zh(f.name)} → ${zh(proposal!.feats[i])}`);
   });
+  for (const item of save.extended.items) {
+    const stack = proposal.extra.stacks[item.slot],
+      quality = proposal.extra.qualities[item.slot];
+    if (stack !== undefined && stack !== item.stack?.value)
+      changes.push(
+        `${item.name}（槽位 ${item.slot}）数量：${item.stack?.value} → ${stack}`,
+      );
+    if (quality !== undefined && quality !== item.quality?.value)
+      changes.push(
+        `${item.name}（槽位 ${item.slot}）品质：${item.quality?.value} → ${quality}`,
+      );
+  }
+  for (const faction of save.extended.factions) {
+    const value = proposal.extra.relations[faction.id];
+    if (value !== undefined && value !== faction.relation.value)
+      changes.push(
+        `${faction.name} → 玩家：${relationLabel(faction.relation.value)} → ${relationLabel(value)}`,
+      );
+  }
   el("change-list").replaceChildren(
     ...(changes.length ? changes : ["尚未修改任何数值"]).map((text) => {
       const li = document.createElement("li");
@@ -280,6 +304,7 @@ async function load(file?: File) {
     status.className = "loaded";
     el("editor").hidden = false;
     renderStats();
+    extraUI.render(true);
   } catch (error) {
     status.className = "error";
     status.textContent =
@@ -329,6 +354,7 @@ el("reset").addEventListener("click", () => {
   proposal = initialProposal(save);
   proposal.level = level;
   renderStats();
+  extraUI.render(true);
   update();
 });
 el("backup").addEventListener("click", () => {

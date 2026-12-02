@@ -106,3 +106,65 @@ test("experimental feat replacement requires opt-in and can be reset", async ({
   await expect(feat).toHaveValue("Fast Metabolism");
   await expect(feat).toBeHidden();
 });
+
+test("inventory and faction edits export together without requiring a character level", async ({
+  page,
+}, info) => {
+  const writes: string[] = [];
+  page.on("request", (r) => {
+    if (r.method() !== "GET") writes.push(r.url());
+  });
+  await page.goto("/");
+  await page
+    .getByLabel("选择 global.dat 存档文件")
+    .setInputFiles(
+      fileURLToPath(new URL("./fixtures/assault_global.dat", import.meta.url)),
+    );
+  await page.locator("#inventory-panel > summary").click();
+  await expect(page.locator("#inventory-status")).toContainText(
+    "已识别 121 项",
+  );
+  const stack = page.getByLabel("南门站信用点数量（槽位 0）", { exact: true });
+  await expect(stack).toBeDisabled();
+  await page.getByLabel("允许修改背包（实验功能）", { exact: true }).check();
+  await stack.fill("5000");
+  await page.getByLabel("搜索背包").fill("rathoundleather");
+  const quality = page.locator('#items input[aria-label$="品质（槽位 40）"]');
+  await quality.fill("150");
+  await page.locator("#faction-panel > summary").click();
+  await page.getByLabel("搜索阵营").fill("campHathor");
+  const relation = page.getByLabel("campHathor 对玩家的关系", { exact: true });
+  await expect(relation).toBeDisabled();
+  await page.getByLabel("允许修改关系（实验功能）", { exact: true }).check();
+  await relation.selectOption("0");
+  await expect(
+    page.getByRole("button", { name: "下载修改后的存档" }),
+  ).toBeEnabled();
+  await page.screenshot({
+    path: info.outputPath("inventory-factions.png"),
+    fullPage: true,
+  });
+  const pending = page.waitForEvent("download");
+  await page.getByRole("button", { name: "下载修改后的存档" }).click();
+  const downloaded = await pending;
+  const result = await readSave(
+    new Uint8Array(await readFile((await downloaded.path())!)),
+  );
+  expect(result.extended.items[0].stack!.value).toBe(5000);
+  expect(result.extended.items.find((i) => i.slot === 40)!.quality!.value).toBe(
+    150,
+  );
+  expect(
+    result.extended.factions.find((f) => f.id === "campHathor")!.relation.value,
+  ).toBe(0);
+  expect(writes).toEqual([]);
+  await page.getByRole("button", { name: "还原修改" }).click();
+  await expect(stack).toHaveValue("346");
+  await expect(stack).toBeDisabled();
+  await expect(relation).toHaveValue("2");
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBe(true);
+});

@@ -20,6 +20,15 @@
 - 补丁未提供对应项的 4 个名称由本项目暂译，并在界面标出“暂译”：Increased Base Ability、Rearm、Shadow Tricks、Shroomhead。
 - 可用 `scripts/extract_terms.py /path/to/Chinese_XC/knowledge` 复现短名称映射。
 
+## 背包与阵营扩展
+
+- `src/nrbf.ts` 按 MS-NRBF 记录结构实现，参考 [python-nrbf](https://github.com/crognlie/python-nrbf) 0.1.2（MIT，Copyright (c) 2025 Colin）的解析流程。许可保留于 `licenses/python-nrbf-MIT.txt`。仅解析数据，不执行 .NET 类型。
+- 背包字段参考上游 `inventory_tool.py`，本项目沿根玩家引用定位容器，并记录基础类型字段的真实偏移。
+- 阵营结构在两个参考存档上逐项校验：记录数量、重复 ID、名称、19 字节元数据、目标关系、布尔结尾。写入不使用上游的启发式跨记录扫描。
+- `tests/fixtures/*-extended.json` 使用独立 Python `nrbf` 对象图生成，`*-factions.json` 使用 Python `struct` 遍历完整阵营块生成。复现脚本为 `scripts/extra_expectations.py`。
+- 物品短名称来自上游 `item_weights.json` 的路径映射及 C 版汉化 `itemnames.txt`；不包含描述、图标或游戏定义。部分未匹配名称保留英文。
+- 常见阵营名称对照汉化的地图、实体短名称；其余保留原存档名称和 ID。
+
 ## 游戏
 
 Underrail 为 Stygian Software 的游戏。此工具不包含游戏资产，不是官方产品。

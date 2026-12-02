@@ -1,0 +1,972 @@
+{
+  "items": [
+    {
+      "slot": 0,
+      "path": "currency\\sgscredits",
+      "stack": 346,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 1,
+      "path": "currency\\stygiancoin",
+      "stack": 49,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 2,
+      "path": "currency\\sgscredits",
+      "stack": 11,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 3,
+      "path": "Ammo\\Caliber_5_JHP",
+      "stack": 7,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 4,
+      "path": "ammo\\caliber_5_std",
+      "stack": 72,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 5,
+      "path": "ammo\\caliber_5_w2c",
+      "stack": 27,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 6,
+      "path": "Ammo\\Caliber_762_JHP",
+      "stack": 2,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 7,
+      "path": "Ammo\\Caliber_762_Std",
+      "stack": 127,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 8,
+      "path": "Ammo\\Caliber_762_W2C",
+      "stack": 8,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 9,
+      "path": "Ammo\\Caliber_86_Std",
+      "stack": 6,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 10,
+      "path": "Ammo\\Caliber_86_W2C",
+      "stack": 1,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 11,
+      "path": "Ammo\\Caliber_9_Std",
+      "stack": 1,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 12,
+      "path": "ammo\\bolt",
+      "stack": 241,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 13,
+      "path": "custom:ASI",
+      "stack": 1,
+      "quality": null,
+      "durability": 392.77521645569954,
+      "battery": 0.0
+    },
+    {
+      "slot": 14,
+      "path": "custom:ASI",
+      "stack": 1,
+      "quality": null,
+      "durability": 101.25899845327206,
+      "battery": 0.0
+    },
+    {
+      "slot": 15,
+      "path": "custom:ASI",
+      "stack": 1,
+      "quality": null,
+      "durability": 86.57490175989219,
+      "battery": 0.0
+    },
+    {
+      "slot": 16,
+      "path": "custom:ASI",
+      "stack": 1,
+      "quality": null,
+      "durability": 132.7477911369632,
+      "battery": 0.0
+    },
+    {
+      "slot": 17,
+      "path": "custom:ASI",
+      "stack": 1,
+      "quality": null,
+      "durability": 154.58143955193526,
+      "battery": 0.0
+    },
+    {
+      "slot": 18,
+      "path": "armor\\groinGuard",
+      "stack": 1,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 19,
+      "path": "armor\\groinGuard",
+      "stack": 1,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 20,
+      "path": "armor\\vigorousBelt",
+      "stack": 1,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 21,
+      "path": "blueprints\\balaclava",
+      "stack": 1,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 22,
+      "path": "Ammo\\BurrowerPoisonBolt",
+      "stack": 4,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 23,
+      "path": "devices\\BurrowerPoisonCaltrops",
+      "stack": 1,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 24,
+      "path": "devices\\caltrops",
+      "stack": 1,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 25,
+      "path": "Ammo\\CaveEarPoisonBolt",
+      "stack": 2,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 26,
+      "path": "Ammo\\incendiaryBolt1",
+      "stack": 1,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 27,
+      "path": "Weapons\\ThrowingKnife",
+      "stack": 1,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 28,
+      "path": "devices\\throwingnet",
+      "stack": 1,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 29,
+      "path": "components\\chemicals\\anticoagulant",
+      "stack": 1,
+      "quality": 0,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 30,
+      "path": "components\\chemicals\\Blood",
+      "stack": 6,
+      "quality": 0,
+      "durability": 200.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 31,
+      "path": "components\\weapons\\boltTrigger",
+      "stack": 2,
+      "quality": 0,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 32,
+      "path": "Components\\Scraps\\DirtyRag",
+      "stack": 2,
+      "quality": 0,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 33,
+      "path": "components\\scraps\\electronicScraps",
+      "stack": 36,
+      "quality": 0,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 34,
+      "path": "components\\scraps\\fabricScraps",
+      "stack": 5,
+      "quality": 0,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 35,
+      "path": "components\\chemicals\\InsectoidSaliva",
+      "stack": 1,
+      "quality": 0,
+      "durability": 200.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 36,
+      "path": "components\\scraps\\metalScraps",
+      "stack": 4,
+      "quality": 0,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 37,
+      "path": "components\\weapons\\MicroElectroshockDischarger",
+      "stack": 3,
+      "quality": 0,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 38,
+      "path": "components\\animals\\shrimp",
+      "stack": 1,
+      "quality": 0,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 39,
+      "path": "components\\medical\\vial",
+      "stack": 3,
+      "quality": 0,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 40,
+      "path": "components\\leather\\rathoundleather",
+      "stack": 1,
+      "quality": 12,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 41,
+      "path": "components\\leather\\rathoundleather",
+      "stack": 1,
+      "quality": 12,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 42,
+      "path": "components\\leather\\rathoundleather",
+      "stack": 1,
+      "quality": 16,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 43,
+      "path": "components\\leather\\rathoundleather",
+      "stack": 1,
+      "quality": 26,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 44,
+      "path": "components\\leather\\rathoundleather",
+      "stack": 1,
+      "quality": 27,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 45,
+      "path": "components\\leather\\rathoundleather",
+      "stack": 1,
+      "quality": 27,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 46,
+      "path": "components\\padding\\SoftFoamPadding",
+      "stack": 1,
+      "quality": 23,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 47,
+      "path": "components\\medical\\ampule",
+      "stack": 5,
+      "quality": 0,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 48,
+      "path": "components\\containers\\fragGrenadeCase",
+      "stack": 1,
+      "quality": 0,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 49,
+      "path": "Components\\Weapons\\CrossbowParts1",
+      "stack": 1,
+      "quality": 20,
+      "durability": 200.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 50,
+      "path": "components\\weapons\\scope",
+      "stack": 1,
+      "quality": 0,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 51,
+      "path": "Components\\Weapons\\PistolFrame1",
+      "stack": 1,
+      "quality": 18,
+      "durability": 200.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 52,
+      "path": "Components\\Weapons\\PistolFrame1",
+      "stack": 1,
+      "quality": 18,
+      "durability": 200.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 53,
+      "path": "Components\\Weapons\\PistolFrame1",
+      "stack": 1,
+      "quality": 20,
+      "durability": 200.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 54,
+      "path": "Components\\Weapons\\PistolFrame1",
+      "stack": 1,
+      "quality": 29,
+      "durability": 200.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 55,
+      "path": "Components\\Weapons\\Barrel5",
+      "stack": 1,
+      "quality": 0,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 56,
+      "path": "Components\\Weapons\\Barrel762",
+      "stack": 5,
+      "quality": 0,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 57,
+      "path": "Components\\Weapons\\Barrel86",
+      "stack": 1,
+      "quality": 0,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 58,
+      "path": "components\\BallisticPanels\\LaminatedFabric",
+      "stack": 1,
+      "quality": 36,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 59,
+      "path": "components\\vest\\GalvanicVest",
+      "stack": 1,
+      "quality": 27,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 60,
+      "path": "Components\\Weapons\\SmgFrame1",
+      "stack": 1,
+      "quality": 26,
+      "durability": 200.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 61,
+      "path": "Components\\Weapons\\SmgFrame1",
+      "stack": 1,
+      "quality": 32,
+      "durability": 200.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 62,
+      "path": "Components\\Weapons\\KnifeHandle",
+      "stack": 3,
+      "quality": 0,
+      "durability": 200.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 63,
+      "path": "components\\weapons\\KnifeMold",
+      "stack": 1,
+      "quality": 0,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 64,
+      "path": "Components\\Weapons\\AssaultRifleFrame1",
+      "stack": 1,
+      "quality": 12,
+      "durability": 200.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 65,
+      "path": "components\\weapons\\assaultRifleFrame1",
+      "stack": 1,
+      "quality": 19,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 66,
+      "path": "components\\weapons\\assaultRifleFrame1",
+      "stack": 1,
+      "quality": 21,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 67,
+      "path": "components\\medical\\syringe",
+      "stack": 27,
+      "quality": 0,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 68,
+      "path": "components\\bio\\adrenalgland",
+      "stack": 2,
+      "quality": 0,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 69,
+      "path": "components\\bio\\animalheart",
+      "stack": 5,
+      "quality": 0,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 70,
+      "path": "components\\devices\\EmDeflector",
+      "stack": 1,
+      "quality": 13,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 71,
+      "path": "components\\armors\\bootSpring",
+      "stack": 1,
+      "quality": 20,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 72,
+      "path": "components\\containers\\empMineCase",
+      "stack": 1,
+      "quality": 0,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 73,
+      "path": "components\\chemicals\\gasoline",
+      "stack": 2,
+      "quality": 0,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 74,
+      "path": "components\\animals\\anglerfish",
+      "stack": 1,
+      "quality": 0,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 75,
+      "path": "components\\animals\\blackdragon",
+      "stack": 1,
+      "quality": 0,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 76,
+      "path": "components\\animals\\yellowpuckerfish",
+      "stack": 1,
+      "quality": 0,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 77,
+      "path": "components\\ammoCase\\Caliber_44",
+      "stack": 4,
+      "quality": 0,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 78,
+      "path": "components\\ammoCase\\Caliber_5",
+      "stack": 7,
+      "quality": 0,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 79,
+      "path": "components\\ammoCase\\Caliber_762",
+      "stack": 5,
+      "quality": 0,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 80,
+      "path": "expendables\\energySources\\ScLiCell",
+      "stack": 6,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 81,
+      "path": "consumables\\food\\CannedStew",
+      "stack": 2,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 82,
+      "path": "consumables\\food\\RathoundBarbeque",
+      "stack": 1,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 83,
+      "path": "consumables\\food\\StuffedBat",
+      "stack": 3,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 84,
+      "path": "consumables\\food\\UnderPie",
+      "stack": 1,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 85,
+      "path": "custom:BI",
+      "stack": 1,
+      "quality": null,
+      "durability": 170.76758149814214,
+      "battery": 0.0
+    },
+    {
+      "slot": 86,
+      "path": "grenades\\Emp1",
+      "stack": 5,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 87,
+      "path": "grenades\\flashbang",
+      "stack": 1,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 88,
+      "path": "grenades\\Frag1",
+      "stack": 1,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 89,
+      "path": "Grenades\\MolotovCocktail",
+      "stack": 1,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 90,
+      "path": "custom:HI",
+      "stack": 1,
+      "quality": null,
+      "durability": 55.246140948145715,
+      "battery": 0.0
+    },
+    {
+      "slot": 91,
+      "path": "custom:KI2",
+      "stack": 1,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 92,
+      "path": "custom:KI2",
+      "stack": 1,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 93,
+      "path": "custom:KI2",
+      "stack": 1,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 94,
+      "path": "custom:KI2",
+      "stack": 1,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 95,
+      "path": "custom:KI2",
+      "stack": 1,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 96,
+      "path": "consumables\\medicine\\adrenalineshot",
+      "stack": 1,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 97,
+      "path": "consumables\\medicine\\bandage",
+      "stack": 8,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 98,
+      "path": "consumables\\medicine\\psiinhalant",
+      "stack": 8,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 99,
+      "path": "consumables\\medicine\\healthhypo",
+      "stack": 15,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 100,
+      "path": "consumables\\medicine\\psibooster",
+      "stack": 8,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 101,
+      "path": "devices\\compass",
+      "stack": 1,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 102,
+      "path": "devices\\electronicRepairKit1",
+      "stack": 2,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 103,
+      "path": "Devices\\FishingRod",
+      "stack": 1,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 104,
+      "path": "Devices\\FishingRod",
+      "stack": 1,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 105,
+      "path": "Devices\\FishingRod",
+      "stack": 1,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 106,
+      "path": "devices\\flare",
+      "stack": 10,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 107,
+      "path": "Devices\\Haxxor",
+      "stack": 1,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 20.0
+    },
+    {
+      "slot": 108,
+      "path": "Devices\\Haxxor2",
+      "stack": 1,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 10.0
+    },
+    {
+      "slot": 109,
+      "path": "Devices\\Lockpick",
+      "stack": 3,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 110,
+      "path": "devices\\mechanicalrepairkit1",
+      "stack": 4,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 111,
+      "path": "devices\\omnitool",
+      "stack": 1,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 112,
+      "path": "devices\\patchingkit1",
+      "stack": 2,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 113,
+      "path": "Traps\\burrowerPoisonBearTrap",
+      "stack": 1,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 114,
+      "path": "custom:WI",
+      "stack": 1,
+      "quality": null,
+      "durability": 249.0350087131537,
+      "battery": 0.0
+    },
+    {
+      "slot": 115,
+      "path": "custom:WI",
+      "stack": 1,
+      "quality": null,
+      "durability": 315.1759999999994,
+      "battery": 0.0
+    },
+    {
+      "slot": 116,
+      "path": "weapons\\steelcrowbar",
+      "stack": 1,
+      "quality": null,
+      "durability": 0.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 117,
+      "path": "custom:WI",
+      "stack": 1,
+      "quality": null,
+      "durability": 219.14844777861072,
+      "battery": 0.0
+    },
+    {
+      "slot": 118,
+      "path": "custom:WI",
+      "stack": 1,
+      "quality": null,
+      "durability": 307.2473016789869,
+      "battery": 0.0
+    },
+    {
+      "slot": 119,
+      "path": "Components\\MetalPlates\\Steel",
+      "stack": 1,
+      "quality": 25,
+      "durability": 180.0,
+      "battery": 0.0
+    },
+    {
+      "slot": 120,
+      "path": "Components\\Weapons\\SledgehammerHandle",
+      "stack": 1,
+      "quality": 0,
+      "durability": 0.0,
+      "battery": 0.0
+    }
+  ]
+}

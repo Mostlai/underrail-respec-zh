@@ -1,0 +1,1556 @@
+[
+  {
+    "id": "playerHouse",
+    "name": "Player's House",
+    "value": 4,
+    "extra": 0,
+    "relativeOffset": 73
+  },
+  {
+    "id": "doppelgangers",
+    "name": "Doppelganger",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 663
+  },
+  {
+    "id": "ragers",
+    "name": "Ragers",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 7560
+  },
+  {
+    "id": "hostile_bandits",
+    "name": "Hostile Bandits",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 14232
+  },
+  {
+    "id": "southGateStation",
+    "name": "South Gate Station",
+    "value": 4,
+    "extra": 0,
+    "relativeOffset": 14680
+  },
+  {
+    "id": "sgs_bret",
+    "name": "South Gate Station Bret",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 15232
+  },
+  {
+    "id": "sgs_lenox",
+    "name": "South Gate Station Lenox",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 15553
+  },
+  {
+    "id": "southGateStation_animals",
+    "name": "South Gate Station Animals",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 15958
+  },
+  {
+    "id": "southGateStation_dogs",
+    "name": "South Gate Station Dogs",
+    "value": 3,
+    "extra": 0,
+    "relativeOffset": 16294
+  },
+  {
+    "id": "monsters",
+    "name": "Monsters",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 16695
+  },
+  {
+    "id": "kamikazes",
+    "name": "Kamikazes",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 23158
+  },
+  {
+    "id": "rathoundPack",
+    "name": "Rathound Pack",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 23494
+  },
+  {
+    "id": "bladelings",
+    "name": "Bladelings",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 30337
+  },
+  {
+    "id": "lakeGame",
+    "name": "Lake Game",
+    "value": 1,
+    "extra": -1,
+    "relativeOffset": 43858
+  },
+  {
+    "id": "psiBeetles",
+    "name": "Psi Beetles",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 49920
+  },
+  {
+    "id": "burrowers",
+    "name": "Burrowers",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 56720
+  },
+  {
+    "id": "coilSpiders",
+    "name": "Coil Spiders",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 63549
+  },
+  {
+    "id": "crawlers",
+    "name": "Crawlers",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 70346
+  },
+  {
+    "id": "crabs",
+    "name": "Crabs",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 77134
+  },
+  {
+    "id": "fls_ratking",
+    "name": "FLS Ratking",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 83778
+  },
+  {
+    "id": "gms_l2_sentries",
+    "name": "Gms_L2_Sentries",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 84069
+  },
+  {
+    "id": "gms_l2_cameras",
+    "name": "Gms_L2_Cameras",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 84380
+  },
+  {
+    "id": "gms_intruders",
+    "name": "Gms_Intruders",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 84689
+  },
+  {
+    "id": "gms_intruders2",
+    "name": "Gms_Intruders2",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 85063
+  },
+  {
+    "id": "gms_hostage",
+    "name": "Gms_Hostage",
+    "value": 3,
+    "extra": -1,
+    "relativeOffset": 85427
+  },
+  {
+    "id": "gms_citizens",
+    "name": "Gms_Citizens",
+    "value": 3,
+    "extra": -1,
+    "relativeOffset": 85840
+  },
+  {
+    "id": "gms_turret_on",
+    "name": "Gms_Turret_On",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 86398
+  },
+  {
+    "id": "bandits",
+    "name": "Bandits",
+    "value": 1,
+    "extra": -1,
+    "relativeOffset": 86710
+  },
+  {
+    "id": "blackEels2",
+    "name": "Black Eels",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 89225
+  },
+  {
+    "id": "protectorate_junkyard_prison",
+    "name": "Protectorate",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 91088
+  },
+  {
+    "id": "protectorate_junkyard_cameras",
+    "name": "Protectorate",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 91882
+  },
+  {
+    "id": "protectorate_junkyard_ambush",
+    "name": "Protectorate",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 92196
+  },
+  {
+    "id": "junkyard_elwoods_house",
+    "name": "Junkyard Elwood's House",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 95746
+  },
+  {
+    "id": "old_junkyard_muties",
+    "name": "Old Junkyard Muties",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 96075
+  },
+  {
+    "id": "old_junkyard_dogs",
+    "name": "Old Junkyard Dogs",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 96486
+  },
+  {
+    "id": "old_junkyard_turrets",
+    "name": "Old Junkyard Turrets",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 96852
+  },
+  {
+    "id": "old_junkyard_mutants",
+    "name": "Old Junkyard Mutants",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 97240
+  },
+  {
+    "id": "old_junkyard_mutantDogs",
+    "name": "Old Junkyard Mutant Dogs",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 97671
+  },
+  {
+    "id": "old_junkyard_robots",
+    "name": "Old Junkyard Robots",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 98055
+  },
+  {
+    "id": "old_junkyard_wyatt",
+    "name": "Old Junkyard Wyatt",
+    "value": 1,
+    "extra": -1,
+    "relativeOffset": 98384
+  },
+  {
+    "id": "old_junkyard_wyatt_dogs",
+    "name": "Old Junkyard Wyatt's Dogs",
+    "value": 1,
+    "extra": -1,
+    "relativeOffset": 98733
+  },
+  {
+    "id": "junkyard_tunnels_cliff",
+    "name": "Junkyard Tunnels - Cliff",
+    "value": 1,
+    "extra": -1,
+    "relativeOffset": 99074
+  },
+  {
+    "id": "junkyard_tunnels_jenny",
+    "name": "Junkyard Tunnels - Jenny",
+    "value": 1,
+    "extra": -1,
+    "relativeOffset": 99419
+  },
+  {
+    "id": "rathoundKing",
+    "name": "Rathound King",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 99733
+  },
+  {
+    "id": "campHathor",
+    "name": "Camp Hathor",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 100010
+  },
+  {
+    "id": "campHathor_animals",
+    "name": "Camp Hathor",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 100330
+  },
+  {
+    "id": "campHathor_sarine",
+    "name": "Camp Hathor - Sarine",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 100649
+  },
+  {
+    "id": "campHathor_becks_expedition",
+    "name": "Camp Hathor - Beck's Expedition",
+    "value": 1,
+    "extra": -1,
+    "relativeOffset": 100980
+  },
+  {
+    "id": "campHathor_edgars_expedition",
+    "name": "Camp Hathor - Edgar's Expedition",
+    "value": 4,
+    "extra": -1,
+    "relativeOffset": 101314
+  },
+  {
+    "id": "caves_Milton",
+    "name": "Caves - Milton",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 101598
+  },
+  {
+    "id": "LostVault_Traders",
+    "name": "LostVault - Traders",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 101897
+  },
+  {
+    "id": "LostVault_Traders_Animals",
+    "name": "LostVault - Traders Animals",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 102254
+  },
+  {
+    "id": "HangingRat_Bar",
+    "name": "HangingRat - Bar",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 102544
+  },
+  {
+    "id": "mushroomCove_hunterWolo",
+    "name": "MushroomCove NE - Hunter Wolo",
+    "value": 1,
+    "extra": -1,
+    "relativeOffset": 102865
+  },
+  {
+    "id": "lu_lunatics",
+    "name": "Lunatics",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 103141
+  },
+  {
+    "id": "lu_lunatics_dogs",
+    "name": "Lunatics",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 103689
+  },
+  {
+    "id": "lu_lurkers",
+    "name": "Lurkers",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 104056
+  },
+  {
+    "id": "lu_lurker_butcher",
+    "name": "Lurker Butcher",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 104596
+  },
+  {
+    "id": "lu_lurkers_dogs",
+    "name": "Lurkers",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 104879
+  },
+  {
+    "id": "lu_ironheads",
+    "name": "Ironheads",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 105228
+  },
+  {
+    "id": "lu_ironheads_dogs",
+    "name": "Ironheads",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 105695
+  },
+  {
+    "id": "lu_lurkers_barricade1",
+    "name": "Lurkers Barricade",
+    "value": 1,
+    "extra": -1,
+    "relativeOffset": 106640
+  },
+  {
+    "id": "lu_lurker_prisoners",
+    "name": "Lurkers Prisoners",
+    "value": 2,
+    "extra": 0,
+    "relativeOffset": 106941
+  },
+  {
+    "id": "lu_lurker_prisoners_freed",
+    "name": "Lurkers Prisoners Freed",
+    "value": 4,
+    "extra": 0,
+    "relativeOffset": 107279
+  },
+  {
+    "id": "lu_abandoned_warehouse",
+    "name": "Abandoned Warehouse",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 107607
+  },
+  {
+    "id": "lu_raf_machines",
+    "name": "RAF Machines",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 107895
+  },
+  {
+    "id": "prognosticator_lunatics",
+    "name": "Prognosticator Lunatics",
+    "value": 1,
+    "extra": -1,
+    "relativeOffset": 108235
+  },
+  {
+    "id": "railCrossing",
+    "name": "Rail Crossing",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 108518
+  },
+  {
+    "id": "railCrossing_doge",
+    "name": "Rail Crossing Doge",
+    "value": 1,
+    "extra": -1,
+    "relativeOffset": 108888
+  },
+  {
+    "id": "railCrossing_SecretShop",
+    "name": "Rail Crossing Secret Shop",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 109205
+  },
+  {
+    "id": "railCrossing_BuzzersShop",
+    "name": "Rail Crossing Buzzer's Shop",
+    "value": 4,
+    "extra": -1,
+    "relativeOffset": 109526
+  },
+  {
+    "id": "protectorate_envoy",
+    "name": "Protectorate Envoy",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 109872
+  },
+  {
+    "id": "protectorate_envoy_escort",
+    "name": "Protectorate Envoy Escort",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 110220
+  },
+  {
+    "id": "coreCity",
+    "name": "Core City",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 110778
+  },
+  {
+    "id": "coreCity_moe",
+    "name": "Core City Moe",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 111793
+  },
+  {
+    "id": "coreCity_ditch",
+    "name": "Core City Ditch",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 112082
+  },
+  {
+    "id": "coreCity_sergio",
+    "name": "Core City Sergio",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 112374
+  },
+  {
+    "id": "coreCity_zaman",
+    "name": "Core City Zaman",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 112705
+  },
+  {
+    "id": "coreCity_duffsGang",
+    "name": "Core City Duffs Gang",
+    "value": 1,
+    "extra": -1,
+    "relativeOffset": 113007
+  },
+  {
+    "id": "coreCity_muties",
+    "name": "Core City Muties",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 113579
+  },
+  {
+    "id": "arena_challengers",
+    "name": "Arena Challenger",
+    "value": 4,
+    "extra": 0,
+    "relativeOffset": 113875
+  },
+  {
+    "id": "arena_enemies",
+    "name": "Arena Enemies",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 114160
+  },
+  {
+    "id": "coreCity_hardcoreBar",
+    "name": "Hardcore City bar",
+    "value": 1,
+    "extra": -1,
+    "relativeOffset": 114463
+  },
+  {
+    "id": "coreCity_zoneRats",
+    "name": "Zone Rats",
+    "value": 4,
+    "extra": 0,
+    "relativeOffset": 114752
+  },
+  {
+    "id": "coreCity_mercenaries",
+    "name": "Core City Mercenaries",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 115179
+  },
+  {
+    "id": "protectorate_coreCity",
+    "name": "Protectorate",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 115479
+  },
+  {
+    "id": "coreCity_zoners",
+    "name": "Core City Zoners",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 115771
+  },
+  {
+    "id": "coreCity_zonerGang",
+    "name": "Core City Zoner Gang",
+    "value": 1,
+    "extra": -1,
+    "relativeOffset": 116073
+  },
+  {
+    "id": "coreCity_zonerGang_dogs",
+    "name": "Core City Zoner Gang Dogs",
+    "value": 1,
+    "extra": -1,
+    "relativeOffset": 116479
+  },
+  {
+    "id": "coreCity_forger",
+    "name": "Core City Forger",
+    "value": 1,
+    "extra": -1,
+    "relativeOffset": 116798
+  },
+  {
+    "id": "coreCity_muggers",
+    "name": "Core City Muggers",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 117113
+  },
+  {
+    "id": "coreCity_coretech",
+    "name": "Coretech",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 117580
+  },
+  {
+    "id": "coreCity_coretech_warehouse",
+    "name": "Coretech Warehouse",
+    "value": 4,
+    "extra": 0,
+    "relativeOffset": 117955
+  },
+  {
+    "id": "coreCity_praetorianSecurity",
+    "name": "Praetorian Security",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 118519
+  },
+  {
+    "id": "coreCity_JKK",
+    "name": "JKK",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 119059
+  },
+  {
+    "id": "coreCity_warehouseMercenaries",
+    "name": "Warehouse Mercenaries",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 119735
+  },
+  {
+    "id": "coreCity_sewerMutieCamp",
+    "name": "Sewer Mutie Camp",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 120079
+  },
+  {
+    "id": "coreCity_warehouseSentry",
+    "name": "Warehouse Sentry",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 120389
+  },
+  {
+    "id": "coreCity_blackCrawlers",
+    "name": "Black Crawlers",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 120693
+  },
+  {
+    "id": "coreCity_acidHunters",
+    "name": "Acid Hunters",
+    "value": 1,
+    "extra": -1,
+    "relativeOffset": 121042
+  },
+  {
+    "id": "coreCity_zoneBoyz",
+    "name": "Core City Zone Boyz",
+    "value": 1,
+    "extra": -1,
+    "relativeOffset": 121341
+  },
+  {
+    "id": "coreCity_ResearchFacilityRobots",
+    "name": "Research Facility Robots",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 121817
+  },
+  {
+    "id": "coreCity_taloski_manor",
+    "name": "Taloski Manor",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 122120
+  },
+  {
+    "id": "coreCity_taloski_outside",
+    "name": "Taloski Outside",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 122560
+  },
+  {
+    "id": "coreCity_sewerMonsters",
+    "name": "Core City Sewer Monsters",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 123546
+  },
+  {
+    "id": "faceless",
+    "name": "The Faceless",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 123963
+  },
+  {
+    "id": "faceless_rathounds",
+    "name": "The Faceless Rathounds",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 124313
+  },
+  {
+    "id": "faceless_buzzersShop",
+    "name": "The Faceless",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 124950
+  },
+  {
+    "id": "faceless_fo",
+    "name": "The Faceless",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 125263
+  },
+  {
+    "id": "faceless_fo_rathounds",
+    "name": "The Faceless",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 125593
+  },
+  {
+    "id": "faceless_westWing",
+    "name": "The Faceless West Wing",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 125915
+  },
+  {
+    "id": "faceless_deepCaverns",
+    "name": "The Faceless Deep Caverns",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 126226
+  },
+  {
+    "id": "faceless_deepCaverns_rathounds",
+    "name": "The Faceless Deep Caverns Rathounds",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 126693
+  },
+  {
+    "id": "faceless_patrol",
+    "name": "The Faceless Patrol",
+    "value": 1,
+    "extra": -1,
+    "relativeOffset": 127017
+  },
+  {
+    "id": "faceless_patrol_rathounds",
+    "name": "The Faceless Patrol Rathounds",
+    "value": 1,
+    "extra": -1,
+    "relativeOffset": 127376
+  },
+  {
+    "id": "foundry",
+    "name": "Foundry",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 127667
+  },
+  {
+    "id": "foundry_patrol",
+    "name": "Foundry Patrol",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 128137
+  },
+  {
+    "id": "foundry_prison",
+    "name": "Foundry_Prison",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 128488
+  },
+  {
+    "id": "foundry_prison_innercams",
+    "name": "Foundry Prison Inner Cams",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 128880
+  },
+  {
+    "id": "foundry_slums",
+    "name": "Foundry_Slums",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 129228
+  },
+  {
+    "id": "fo_bunker_turret_on",
+    "name": "Fo_Bunker_Turret_On",
+    "value": 4,
+    "extra": -1,
+    "relativeOffset": 129531
+  },
+  {
+    "id": "foundry_the_chosen_few",
+    "name": "Foundry - The Chosen Few",
+    "value": 4,
+    "extra": 0,
+    "relativeOffset": 131019
+  },
+  {
+    "id": "foundry_inmates",
+    "name": "Foundry - Inmates",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 131312
+  },
+  {
+    "id": "fo_watchers",
+    "name": "Foundry Watchers",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 131596
+  },
+  {
+    "id": "protectorate_epione",
+    "name": "Protectorate - Epione",
+    "value": 1,
+    "extra": -1,
+    "relativeOffset": 131901
+  },
+  {
+    "id": "protectorate_epione_cameras",
+    "name": "Protectorate - Epione Cameras",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 132294
+  },
+  {
+    "id": "protectorate",
+    "name": "Protectorate",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 132576
+  },
+  {
+    "id": "protectorate_patrol",
+    "name": "Protectorate Patrol",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 132957
+  },
+  {
+    "id": "protectorate_renegade",
+    "name": "Protectorate - Renegade",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 133924
+  },
+  {
+    "id": "up_bandit_agr",
+    "name": "Upperunderrail Bandits",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 134272
+  },
+  {
+    "id": "up_bandit",
+    "name": "Upperunderrail Bandits",
+    "value": 1,
+    "extra": -1,
+    "relativeOffset": 134639
+  },
+  {
+    "id": "up_bandit_dogs",
+    "name": "Upperunderrail Bandits Dogs",
+    "value": 1,
+    "extra": -1,
+    "relativeOffset": 134981
+  },
+  {
+    "id": "up_bandit_dogs_agr",
+    "name": "Upperunderrail Bandits Dogs",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 135312
+  },
+  {
+    "id": "up_motioner",
+    "name": "Upperunderrail Motioner",
+    "value": 1,
+    "extra": -1,
+    "relativeOffset": 135603
+  },
+  {
+    "id": "up_scavengers",
+    "name": "Upperunderrail Scavenger",
+    "value": 1,
+    "extra": -1,
+    "relativeOffset": 135899
+  },
+  {
+    "id": "up_utilityStationBots",
+    "name": "Upperunderrail Utility Station Bots",
+    "value": 4,
+    "extra": 0,
+    "relativeOffset": 136222
+  },
+  {
+    "id": "RahmUmbra",
+    "name": "Rahm-Umbra",
+    "value": 1,
+    "extra": -1,
+    "relativeOffset": 136807
+  },
+  {
+    "id": "jgi_sisters",
+    "name": "JGI Sisters",
+    "value": 1,
+    "extra": -1,
+    "relativeOffset": 137086
+  },
+  {
+    "id": "global_commoners",
+    "name": "Global Commoners",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 137380
+  },
+  {
+    "id": "global_gangsters",
+    "name": "Global Gangsters",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 137715
+  },
+  {
+    "id": "global_jetskiers",
+    "name": "Global Jetskiers",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 138009
+  },
+  {
+    "id": "ardasGangsters",
+    "name": "Arda's Gangsters",
+    "value": 1,
+    "extra": -1,
+    "relativeOffset": 138299
+  },
+  {
+    "id": "femmeFatale",
+    "name": "Femme Fatale",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 138579
+  },
+  {
+    "id": "strayCats1",
+    "name": "Stray Cats 1",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 138857
+  },
+  {
+    "id": "strayCats2",
+    "name": "Stray Cats 2",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 139154
+  },
+  {
+    "id": "ibAndSons",
+    "name": "Ib and Sons",
+    "value": 1,
+    "extra": -1,
+    "relativeOffset": 139448
+  },
+  {
+    "id": "ibAndSons_hoppers",
+    "name": "Ib and Sons - Hoppers",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 139775
+  },
+  {
+    "id": "utilityBots",
+    "name": "Utility Bots",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 140055
+  },
+  {
+    "id": "dun_wasteWater",
+    "name": "Dungeon WasteWater",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 140347
+  },
+  {
+    "id": "dun_wasteWater_cameras",
+    "name": "Dungeon WasteWater - Cameras",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 140696
+  },
+  {
+    "id": "dun_wasteWater_slaves",
+    "name": "Dungeon WasteWater - Slaves",
+    "value": 1,
+    "extra": -1,
+    "relativeOffset": 141011
+  },
+  {
+    "id": "dun_diedRyl",
+    "name": "Dungeon Diedrick and Ryl",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 141357
+  },
+  {
+    "id": "dun_lupa_citizens",
+    "name": "SGS fragment dungeon citizens",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 141666
+  },
+  {
+    "id": "kirill",
+    "name": "Kirill",
+    "value": 1,
+    "extra": -1,
+    "relativeOffset": 141930
+  },
+  {
+    "id": "mutant_neutrals",
+    "name": "Mutant neutrals ",
+    "value": 1,
+    "extra": -1,
+    "relativeOffset": 142307
+  },
+  {
+    "id": "kirill_hunters",
+    "name": "Kirill's Lab hunters",
+    "value": 1,
+    "extra": -1,
+    "relativeOffset": 142616
+  },
+  {
+    "id": "protectorate_jetPatrols",
+    "name": "Protectorate - Jet Patrols",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 142992
+  },
+  {
+    "id": "protectorate_outposts_cvw",
+    "name": "Protectorate - Outposts_Cvw",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 143416
+  },
+  {
+    "id": "waterWays_sailors",
+    "name": "WaterWays Sailors",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 143846
+  },
+  {
+    "id": "waterWays_dragAndDrop",
+    "name": "WaterWays DragAndDrop",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 144200
+  },
+  {
+    "id": "waterWays_hopperRacing",
+    "name": "WaterWays Hopper Racing",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 144538
+  },
+  {
+    "id": "xpbl_ojyc3_WoundedEel",
+    "name": "Wounded Black Eel",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 144868
+  },
+  {
+    "id": "free_drones",
+    "name": "Free Drones",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 145147
+  },
+  {
+    "id": "free_drones_animals",
+    "name": "Free Drones Animals",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 145557
+  },
+  {
+    "id": "free_drone_squad",
+    "name": "Free Drone Squad",
+    "value": 4,
+    "extra": 0,
+    "relativeOffset": 145871
+  },
+  {
+    "id": "tchortists",
+    "name": "Tchortists",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 146495
+  },
+  {
+    "id": "tchortists_patrol",
+    "name": "Tchortists Patrol",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 146984
+  },
+  {
+    "id": "tchortists_reject",
+    "name": "Tchortists Rejects",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 147301
+  },
+  {
+    "id": "tchortists_nevil",
+    "name": "Tchortists Nevil",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 147619
+  },
+  {
+    "id": "tchortists_beetle",
+    "name": "Tchortists Beetle",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 147916
+  },
+  {
+    "id": "tchortists_mateo",
+    "name": "Tchortists Mateo",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 148210
+  },
+  {
+    "id": "tchortists_animals",
+    "name": "Tchortists Animals",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 148510
+  },
+  {
+    "id": "dc_irisBots",
+    "name": "Deep Caverns Iris Bots",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 149398
+  },
+  {
+    "id": "dc_irisBots_final",
+    "name": "Deep Caverns Iris Bots Final",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 149732
+  },
+  {
+    "id": "tchortists_deepCaverns",
+    "name": "Tchortists Deep Caverns",
+    "value": 1,
+    "extra": -1,
+    "relativeOffset": 150065
+  },
+  {
+    "id": "dc_tchortlings",
+    "name": "Tchortlings",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 150704
+  },
+  {
+    "id": "dc_leo",
+    "name": "Deep Caverns Leo",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 151240
+  },
+  {
+    "id": "dc_labBot",
+    "name": "Deep Caverns Lab Bot",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 151524
+  },
+  {
+    "id": "blackLake_muties",
+    "name": "Black Lake Muties",
+    "value": 1,
+    "extra": -1,
+    "relativeOffset": 151819
+  },
+  {
+    "id": "westerners_MilitaryBase",
+    "name": "Westerners Military Base",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 152135
+  },
+  {
+    "id": "westerners_MilitaryBase_dogs",
+    "name": "Westerners Military Base Dogs",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 152516
+  },
+  {
+    "id": "dudesCats",
+    "name": "Dudes Cats",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 152835
+  },
+  {
+    "id": "dude",
+    "name": "Dude",
+    "value": 4,
+    "extra": -1,
+    "relativeOffset": 153093
+  },
+  {
+    "id": "expedition_security",
+    "name": "Expedition Security",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 153465
+  },
+  {
+    "id": "expedition_staff",
+    "name": "Expedition Staff",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 154073
+  },
+  {
+    "id": "expedition_security_jetSki",
+    "name": "Expedition Security",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 154497
+  },
+  {
+    "id": "expedition_captured_oldfield",
+    "name": "Expedition Captured Oldfield",
+    "value": 4,
+    "extra": -1,
+    "relativeOffset": 154925
+  },
+  {
+    "id": "ethan_enraged",
+    "name": "Ethan Enraged",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 155210
+  },
+  {
+    "id": "pirates",
+    "name": "Pirates",
+    "value": 1,
+    "extra": -1,
+    "relativeOffset": 155477
+  },
+  {
+    "id": "pirates_outskirts",
+    "name": "Pirates Outskirts",
+    "value": 1,
+    "extra": -1,
+    "relativeOffset": 156117
+  },
+  {
+    "id": "pirates_crag",
+    "name": "Pirates Crag",
+    "value": 1,
+    "extra": -1,
+    "relativeOffset": 156471
+  },
+  {
+    "id": "pirates_animals",
+    "name": "Pirates Animals",
+    "value": 1,
+    "extra": -1,
+    "relativeOffset": 156929
+  },
+  {
+    "id": "pirates_jetSki",
+    "name": "Pirates Jet Ski",
+    "value": 1,
+    "extra": -1,
+    "relativeOffset": 157382
+  },
+  {
+    "id": "pirates_raid",
+    "name": "Pirates Raid",
+    "value": 4,
+    "extra": 0,
+    "relativeOffset": 157751
+  },
+  {
+    "id": "lemuria_servants",
+    "name": "Lemuria Servants",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 158250
+  },
+  {
+    "id": "lemuria_cameras",
+    "name": "Lemuria Cameras",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 158804
+  },
+  {
+    "id": "lemuria_allied",
+    "name": "Lemuria Allied",
+    "value": 4,
+    "extra": 0,
+    "relativeOffset": 159092
+  },
+  {
+    "id": "sea_serpents",
+    "name": "Sea Serpent",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 159518
+  },
+  {
+    "id": "striders",
+    "name": "Striders",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 159808
+  },
+  {
+    "id": "sormirbaren",
+    "name": "Sørmirbæren",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 160089
+  },
+  {
+    "id": "sormirbaren_king",
+    "name": "Sørmirbæren King",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 160621
+  },
+  {
+    "id": "sormirbaren_civilians",
+    "name": "Sørmirbæren Civilians",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 160932
+  },
+  {
+    "id": "sormirbaren_cattle",
+    "name": "Sørmirbæren Cattle",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 161254
+  },
+  {
+    "id": "sormirbaren_bulls",
+    "name": "Sørmirbæren Bulls",
+    "value": 1,
+    "extra": -1,
+    "relativeOffset": 161580
+  },
+  {
+    "id": "sormirbaren_yngwar",
+    "name": "Sørmirbæren Yngwar",
+    "value": 1,
+    "extra": -1,
+    "relativeOffset": 161882
+  },
+  {
+    "id": "rig_tavern",
+    "name": "Rig - Tavern",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 162160
+  },
+  {
+    "id": "rig_blackEel_guards",
+    "name": "Rig - Black Eel Guards",
+    "value": 1,
+    "extra": -1,
+    "relativeOffset": 162491
+  },
+  {
+    "id": "rig_blackEel_workers",
+    "name": "Rig - Black Eel Workers",
+    "value": 1,
+    "extra": -1,
+    "relativeOffset": 162949
+  },
+  {
+    "id": "merchantFerry_pirateRaid",
+    "name": "Merchant Ferry - Pirate Raid",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 163678
+  },
+  {
+    "id": "protectorate_pirateRaidShip",
+    "name": "Protectorate - Pirate Raid Ship",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 164030
+  },
+  {
+    "id": "ferryman",
+    "name": "Ferryman",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 164321
+  },
+  {
+    "id": "todd",
+    "name": "Todd",
+    "value": 2,
+    "extra": -1,
+    "relativeOffset": 164600
+  },
+  {
+    "id": "gunslinger",
+    "name": "Gunslinger",
+    "value": 2,
+    "extra": 0,
+    "relativeOffset": 164876
+  },
+  {
+    "id": "nimblesCrew",
+    "name": "Nimble's Crew",
+    "value": 2,
+    "extra": 0,
+    "relativeOffset": 165285
+  },
+  {
+    "id": "exoBase",
+    "name": "The Compound",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 165613
+  },
+  {
+    "id": "exoBase_bots",
+    "name": "The Compound - Bots",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 165988
+  },
+  {
+    "id": "exoBase_commander",
+    "name": "The Compound - Cognator",
+    "value": 1,
+    "extra": -1,
+    "relativeOffset": 166346
+  },
+  {
+    "id": "exoBase_void",
+    "name": "Void Exosoldiers",
+    "value": 4,
+    "extra": -1,
+    "relativeOffset": 166677
+  },
+  {
+    "id": "exoBase_commander_void",
+    "name": "Void Cognator",
+    "value": 4,
+    "extra": -1,
+    "relativeOffset": 166980
+  },
+  {
+    "id": "exobase_cameras",
+    "name": "The Compound - Cameras",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 167278
+  },
+  {
+    "id": "cc_rag",
+    "name": "CC_Rag",
+    "value": 2,
+    "extra": 0,
+    "relativeOffset": 167542
+  },
+  {
+    "id": "up_gattlersGang",
+    "name": "Gattler's Gang",
+    "value": 0,
+    "extra": -1,
+    "relativeOffset": 167832
+  }
+]

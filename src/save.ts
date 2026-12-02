@@ -1,3 +1,12 @@
+import {
+  readExtended,
+  extraInitial,
+  validateExtra,
+  applyExtra,
+  checkExtra,
+  type Extended,
+  type ExtraProposal,
+} from "./extended";
 import ids from "./data/feat_ids.json" with { type: "json" };
 import rawRules from "./data/feat_rules.json" with { type: "json" };
 import labels from "./data/zh.json" with { type: "json" };
@@ -63,12 +72,14 @@ export type Save = {
   attributes: Stat[];
   skills: Stat[];
   feats: Feat[];
+  extended: Extended;
 };
 export type Proposal = {
   attributes: number[];
   skills: number[];
   feats: string[];
   level: number;
+  extra: ExtraProposal;
 };
 export const MAX_FILE = 32 * 1024 * 1024;
 const MAX_PAYLOAD = 96 * 1024 * 1024;
@@ -198,7 +209,15 @@ export function parsePayload(
     }
   }
   feats.sort((a, b) => a.offset - b.offset);
-  return { header, payload, original, attributes, skills, feats };
+  return {
+    header,
+    payload,
+    original,
+    attributes,
+    skills,
+    feats,
+    extended: readExtended(payload),
+  };
 }
 
 export async function readSave(blob: Uint8Array) {
@@ -228,6 +247,7 @@ export const initialProposal = (save: Save): Proposal => ({
   skills: save.skills.map((s) => s.base),
   feats: save.feats.map((f) => f.name),
   level: 0,
+  extra: extraInitial(),
 });
 
 // Quest, psi unlocks and special feats may carry state outside the serialized feat slot.
@@ -264,6 +284,16 @@ export function validate(save: Save, proposal: Proposal): string[] {
     feats.length !== save.feats.length
   )
     return ["记录数量不匹配，无法导出。"];
+  const extraErrors = validateExtra(save.extended, proposal.extra);
+  const characterUnchanged =
+    attributes.every((v, i) => v === save.attributes[i].base) &&
+    skills.every((v, i) => v === save.skills[i].base) &&
+    feats.every((v, i) => v === save.feats[i].name);
+  const extraChanged = Object.values(proposal.extra).some(
+    (values) => Object.keys(values).length > 0,
+  );
+  if (characterUnchanged && extraChanged) return extraErrors;
+  errors.push(...extraErrors);
   if (!Number.isInteger(level) || level < 1 || level > 30)
     errors.push(
       "请填写角色的真实等级（1–30），用于检查技能上限；此处不会修改角色等级。",
@@ -343,6 +373,7 @@ export async function writeSave(save: Save, proposal: Proposal) {
       );
     });
   }
+  applyExtra(payload, save.extended, proposal.extra);
   // Descending offsets keep earlier records valid when replacement IDs differ in length.
   for (let i = save.feats.length - 1; i >= 0; i--) {
     const old = save.feats[i],
@@ -363,7 +394,8 @@ export async function writeSave(save: Save, proposal: Proposal) {
   if (
     checked.attributes.some((s, i) => s.base !== proposal.attributes[i]) ||
     checked.skills.some((s, i) => s.base !== proposal.skills[i]) ||
-    checked.feats.map((f) => f.name).join("|") !== proposal.feats.join("|")
+    checked.feats.map((f) => f.name).join("|") !== proposal.feats.join("|") ||
+    !checkExtra(save.extended, checked.extended, proposal.extra)
   )
     throw new Error("导出回读校验失败，未生成文件。");
   const compressed = await transform(payload, false);
