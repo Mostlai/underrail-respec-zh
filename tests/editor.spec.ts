@@ -19,7 +19,7 @@ test("local upload, balanced edit and download work without sending any save dat
   });
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "重塑你的",
+    "Underrail 洗点",
   );
   await page.screenshot({
     path: info.outputPath("landing.png"),
@@ -28,29 +28,29 @@ test("local upload, balanced edit and download work without sending any save dat
   await page.getByLabel("选择 global.dat 存档文件").setInputFiles(path);
   await expect(page.locator("#file-status")).toContainText("已载入");
   await expect(
-    page.getByRole("button", { name: "下载洗点后的存档" }),
+    page.getByRole("button", { name: "下载修改后的存档" }),
   ).toBeDisabled();
-  await page.getByLabel("角色真实等级").fill("12");
+  await page.getByLabel("角色等级").fill("12");
   await expect(
-    page.getByRole("button", { name: "下载洗点后的存档" }),
+    page.getByRole("button", { name: "下载修改后的存档" }),
   ).toBeEnabled();
   await page.getByRole("button", { name: "减少力量", exact: true }).click();
   await expect(page.locator("#attr-left")).toHaveText("1");
   await expect(
-    page.getByRole("button", { name: "下载洗点后的存档" }),
+    page.getByRole("button", { name: "下载修改后的存档" }),
   ).toBeDisabled();
   await page.getByRole("button", { name: "增加灵巧", exact: true }).click();
   await page.getByRole("button", { name: "减少弩", exact: true }).click();
   await page.getByRole("button", { name: "增加黑客", exact: true }).click();
   await expect(
-    page.getByRole("button", { name: "下载洗点后的存档" }),
+    page.getByRole("button", { name: "下载修改后的存档" }),
   ).toBeEnabled();
   await page.screenshot({
     path: info.outputPath("editor.png"),
     fullPage: true,
   });
   const waitDownload = page.waitForEvent("download");
-  await page.getByRole("button", { name: "下载洗点后的存档" }).click();
+  await page.getByRole("button", { name: "下载修改后的存档" }).click();
   const download = await waitDownload;
   expect(download.suggestedFilename()).toBe("global-respec.dat");
   const checked = await readSave(
@@ -60,7 +60,7 @@ test("local upload, balanced edit and download work without sending any save dat
   expect(checked.attributes[1].base).toBe(6);
   expect(checked.skills[3].base).toBe(64);
   expect(checked.skills[8].base).toBe(41);
-  await page.getByRole("button", { name: "还原全部修改" }).click();
+  await page.getByRole("button", { name: "还原修改" }).click();
   await expect(page.locator("#attributes-0")).toHaveValue("7");
   await expect(page.locator("#skills-3")).toHaveValue("65");
   expect(errors).toEqual([]);
@@ -78,13 +78,11 @@ test("invalid replacement file clears old state and cannot export stale save", a
   await page.goto("/");
   await page.getByLabel("选择 global.dat 存档文件").setInputFiles(path);
   await expect(page.locator("#editor")).toBeVisible();
-  await page
-    .getByLabel("选择 global.dat 存档文件")
-    .setInputFiles({
-      name: "bad.dat",
-      mimeType: "application/octet-stream",
-      buffer: Buffer.from("invalid"),
-    });
+  await page.getByLabel("选择 global.dat 存档文件").setInputFiles({
+    name: "bad.dat",
+    mimeType: "application/octet-stream",
+    buffer: Buffer.from("invalid"),
+  });
   await expect(page.locator("#file-status")).toContainText("文件不是受支持");
   await expect(page.locator("#editor")).toBeHidden();
 });
@@ -94,18 +92,17 @@ test("experimental feat replacement requires opt-in and can be reset", async ({
 }) => {
   await page.goto("/");
   await page.getByLabel("选择 global.dat 存档文件").setInputFiles(path);
-  const feat = page.getByLabel("高速代谢 · Fast Metabolism", { exact: true });
-  await expect(feat).toBeDisabled();
-  await page.getByLabel("启用实验性专长替换", { exact: false }).check();
+  const feat = page.getByLabel("高速代谢", { exact: true });
+  await expect(feat).toBeHidden();
+  await page.getByLabel("允许替换", { exact: false }).check();
   await expect(feat).toBeEnabled();
   await feat.selectOption("Conditioning");
-  await page.getByLabel("角色真实等级").fill("12");
+  await page.getByLabel("角色等级").fill("12");
   await expect(
-    page.getByRole("button", { name: "下载洗点后的存档" }),
+    page.getByRole("button", { name: "下载修改后的存档" }),
   ).toBeEnabled();
-  await expect(
-    page.getByLabel("灵能亲和 · Psi Empathy", { exact: true }),
-  ).toBeDisabled();
-  await page.getByLabel("启用实验性专长替换", { exact: false }).uncheck();
+  await expect(page.getByLabel("灵能亲和", { exact: true })).toBeDisabled();
+  await page.getByLabel("允许替换", { exact: false }).uncheck();
   await expect(feat).toHaveValue("Fast Metabolism");
+  await expect(feat).toBeHidden();
 });
