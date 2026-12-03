@@ -235,3 +235,36 @@ test("all 24 skills remain ordered correctly", async () => {
     SKILLS,
   );
 });
+
+test("unlockSkills skips the skill budget and per-skill cap checks and still exports", async () => {
+  const save = await load(),
+    proposal = initialProposal(save);
+  proposal.level = 12;
+  proposal.skills[0] = 400;
+  const strict = validate(save, proposal);
+  assert.ok(
+    strict.some((e) => e.includes("技能点必须全部重新分配")),
+    "默认应拦截技能点总数不一致",
+  );
+  assert.ok(
+    strict.some((e) => e.includes("技能上限")),
+    "默认应拦截超过等级上限的技能",
+  );
+  assert.deepEqual(validate(save, proposal, { unlockSkills: true }), []);
+  // Attribute budget stays enforced even with skill checks unlocked.
+  proposal.attributes[0]++;
+  assert.ok(
+    validate(save, proposal, { unlockSkills: true }).some((e) =>
+      e.includes("属性点"),
+    ),
+  );
+  proposal.attributes[0]--;
+  const checked = await readSave(
+    await writeSave(save, proposal, { unlockSkills: true }),
+  );
+  assert.equal(checked.skills[0].base, 400);
+  assert.equal(
+    checked.skills[0].effective,
+    save.skills[0].effective + 400 - save.skills[0].base,
+  );
+});

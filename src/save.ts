@@ -292,7 +292,16 @@ export function requirements(name: string): string[] {
   ];
 }
 
-export function validate(save: Save, proposal: Proposal): string[] {
+export interface ValidateOptions {
+  /** 解禁技能点校验：跳过「技能点总数与原存档一致」和「等级技能上限」两条检查。 */
+  unlockSkills?: boolean;
+}
+
+export function validate(
+  save: Save,
+  proposal: Proposal,
+  options: ValidateOptions = {},
+): string[] {
   const errors: string[] = [];
   const { attributes, skills, feats, level } = proposal;
   if (
@@ -322,15 +331,17 @@ export function validate(save: Save, proposal: Proposal): string[] {
   // Unspent counters remain untouched, so every allocated point must be redistributed.
   if (sum(attributes) !== sum(save.attributes.map((s) => s.base)))
     errors.push("属性点必须全部重新分配，且总数必须与原存档一致。");
-  if (sum(skills) !== sum(save.skills.map((s) => s.base)))
-    errors.push("技能点必须全部重新分配，且总数必须与原存档一致。");
-  if (level >= 1 && level <= 30)
-    skills.forEach((v, i) => {
-      if (v > level * 5 + 10)
-        errors.push(
-          `${zh(SKILLS[i])}超过 ${level} 级技能上限 ${level * 5 + 10}。`,
-        );
-    });
+  if (!options.unlockSkills) {
+    if (sum(skills) !== sum(save.skills.map((s) => s.base)))
+      errors.push("技能点必须全部重新分配，且总数必须与原存档一致。");
+    if (level >= 1 && level <= 30)
+      skills.forEach((v, i) => {
+        if (v > level * 5 + 10)
+          errors.push(
+            `${zh(SKILLS[i])}超过 ${level} 级技能上限 ${level * 5 + 10}。`,
+          );
+      });
+  }
   if (new Set(feats).size !== feats.length) errors.push("不能选择重复专长。");
   const attrMap: Record<string, number> = Object.fromEntries(
     ATTRS.map((n, i) => [n, attributes[i]]),
@@ -374,8 +385,12 @@ export function validate(save: Save, proposal: Proposal): string[] {
   return errors;
 }
 
-export async function writeSave(save: Save, proposal: Proposal) {
-  const errors = validate(save, proposal);
+export async function writeSave(
+  save: Save,
+  proposal: Proposal,
+  options: ValidateOptions = {},
+) {
+  const errors = validate(save, proposal, options);
   if (errors.length) throw new Error(errors.join("\n"));
   let payload = save.payload.slice();
   const view = new DataView(payload.buffer);

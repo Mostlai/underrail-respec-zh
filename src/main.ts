@@ -20,14 +20,14 @@ import {
 const root = document.querySelector<HTMLDivElement>("#app")!;
 root.innerHTML = `
   <main>
-    <header><h1>Underrail 洗点</h1><a href="https://github.com/Mostlai/underrail-respec-zh" target="_blank" rel="noopener noreferrer">GitHub</a></header>
+    <header><h1>Underrail 洗点<span class="version-badge" title="当前版本">v1.0.2</span></h1><a href="https://github.com/Mostlai/underrail-respec-zh" target="_blank" rel="noopener noreferrer">GitHub</a></header>
     <section class="upload-panel">
       <label class="dropzone" id="dropzone">选择 global.dat<input id="file" type="file" accept=".dat" aria-label="选择 global.dat 存档文件"></label>
       <div id="file-status" role="status" aria-live="polite"></div>
       <details class="help"><summary>使用说明</summary><p>存档位置：<code>文档 / My Games / Underrail / Saves / 存档名 / global.dat</code>。</p><p>退出游戏并备份整个存档文件夹。下载后将文件重命名为 <code>global.dat</code>，替换存档副本中的同名文件。</p><p>文件在浏览器本地处理，不上传。最大 32 MiB。已验证格式为 1.3.1.2，其他格式可能不兼容。</p><p>只重分配已投入点数，原有未分配点数不变。等级仅用于校验。实际效果请在游戏内核对。</p></details>
     </section>
     <section id="editor" hidden>
-      <div class="budget-bar"><label class="level-label">角色等级 <input id="level" type="number" min="1" max="30" step="1" placeholder="1–30" inputmode="numeric"></label><div><span>属性待分配</span><strong id="attr-left">0</strong></div><div><span>技能待分配</span><strong id="skill-left">0</strong></div><div><span>技能上限</span><strong id="skill-cap">—</strong></div><button id="reset">还原修改</button></div>
+      <div class="budget-bar"><label class="level-label">角色等级 <input id="level" type="number" min="1" max="30" step="1" placeholder="1–30" inputmode="numeric"></label><div><span>属性待分配</span><strong id="attr-left">0</strong></div><div><span>技能待分配</span><strong id="skill-left">0</strong></div><div><span>技能上限</span><strong id="skill-cap">—</strong></div><label class="unlock-skills"><input id="unlock-skills" type="checkbox"> 解禁技能点校验</label><button id="reset">还原修改</button></div>
       <section class="stat-panel"><h2>基础属性</h2><div id="attributes" class="attributes-grid"></div></section>
       <section class="stat-panel"><h2>技能</h2><div id="skills" class="skills-grid"></div></section>
       <section class="stat-panel"><div class="section-title"><h2>专长</h2><label class="experimental"><input id="experimental" type="checkbox"> 允许替换（实验功能）</label></div><div id="feats" class="feats-grid"></div><details class="help"><summary>专长替换限制</summary><p>仅替换现有槽位，不增减数量。特殊专长和灵能解锁受保护，专精点不支持修改。部分内部 ID 来自上游推断，尚未完成全专长游戏实测；替换可能无法更新专长在其他位置的关联状态。</p><p>前置条件可能不覆盖全部剧情、装备及专精限制。未识别内容原样保留。</p></details></section>
@@ -43,6 +43,7 @@ const status = el("file-status");
 let save: Save | undefined;
 let proposal: Proposal | undefined;
 let enabledFeats = false;
+let unlockSkillChecks = false;
 let loading = false;
 let exporting = false;
 const extraUI = extendedUI(() => ({ save, proposal }), update);
@@ -212,13 +213,16 @@ function update() {
     el(id).textContent = Number.isFinite(remaining) ? String(remaining) : "—";
     el(id).classList.toggle("unbalanced", remaining !== 0);
   }
-  el("skill-cap").textContent =
-    Number.isInteger(proposal.level) &&
-    proposal.level >= 1 &&
-    proposal.level <= 30
+  el("skill-cap").textContent = unlockSkillChecks
+    ? "已解禁"
+    : Number.isInteger(proposal.level) &&
+        proposal.level >= 1 &&
+        proposal.level <= 30
       ? String(proposal.level * 5 + 10)
       : "—";
-  const errors = validate(save, proposal);
+  const errors = validate(save, proposal, {
+    unlockSkills: unlockSkillChecks,
+  });
   const validation = el("validation");
   validation.replaceChildren();
   const heading = document.createElement("strong");
@@ -349,6 +353,10 @@ el<HTMLInputElement>("experimental").addEventListener("change", (event) => {
   renderFeats();
   update();
 });
+el<HTMLInputElement>("unlock-skills").addEventListener("change", (event) => {
+  unlockSkillChecks = (event.target as HTMLInputElement).checked;
+  update();
+});
 el("reset").addEventListener("click", () => {
   if (!save || !proposal) return;
   const level = proposal.level;
@@ -366,7 +374,9 @@ el("export").addEventListener("click", async () => {
   exporting = true;
   update();
   try {
-    const data = await writeSave(save, structuredClone(proposal));
+    const data = await writeSave(save, structuredClone(proposal), {
+      unlockSkills: unlockSkillChecks,
+    });
     download(data, "global-respec.dat");
     const message = document.createElement("p");
     message.textContent =
@@ -378,6 +388,8 @@ el("export").addEventListener("click", async () => {
   } finally {
     exporting = false;
     el<HTMLButtonElement>("export").disabled =
-      !save || !proposal || validate(save, proposal).length > 0;
+      !save ||
+      !proposal ||
+      validate(save, proposal, { unlockSkills: unlockSkillChecks }).length > 0;
   }
 });
