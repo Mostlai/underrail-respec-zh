@@ -1,3 +1,4 @@
+import { structureControls } from "./structure-ui";
 import { relationLabel } from "./extended";
 import type { Save, Proposal } from "./save";
 import type { Scalar } from "./character";
@@ -5,9 +6,9 @@ import catalog from "./data/feat_catalog.json" with { type: "json" };
 import { zh } from "./save";
 
 export const characterMarkup = `
-<section id="character-panel" role="tabpanel" aria-labelledby="tab-character" hidden><h2>角色</h2><p id="character-info" class="table-note"></p><label class="experimental"><input id="edit-character" type="checkbox"> 允许修改角色数值</label><div id="character-fields" class="character-grid"></div><p class="table-note">经验与点数独立修改，不会自动升级或重算等级。生命值不能超过存档中的上限。</p></section>
-<section id="collections-panel" role="tabpanel" aria-labelledby="tab-collections" hidden><h2>奇物记录</h2><div class="table-toolbar"><input id="collection-search" type="search" aria-label="搜索奇物与蓝图" placeholder="搜索记录"><label><input id="edit-collections" type="checkbox"> 允许修改已有奇物计数</label></div><div class="table-scroll"><table><thead><tr><th>奇物 ID</th><th>计数</th></tr></thead><tbody id="oddities"></tbody></table></div><p class="table-note">仅修改已存在的收集计数，不发放物品或经验，不新增记录。</p><h2>已学习蓝图</h2><div class="table-scroll"><ul id="blueprints" class="plain-list"></ul></div></section>
-<section id="variables-panel" role="tabpanel" aria-labelledby="tab-variables" hidden><h2>世界记录</h2><input id="variable-search" type="search" aria-label="搜索世界记录" placeholder="搜索任务、剧情或计数键名"><p class="table-note">只读；显示存档中的已有记录。未出现的记录不代表任务未完成。</p><div class="table-scroll"><table><thead><tr><th>键名</th><th>值</th></tr></thead><tbody id="variables"></tbody></table></div></section>`;
+<section id="character-panel" role="tabpanel" aria-labelledby="tab-character" hidden><h2>角色</h2><p id="character-info" class="table-note"></p><label class="experimental"><input id="edit-character" type="checkbox"> 允许修改角色数值</label><div id="character-fields" class="character-grid"></div>${structureControls.character}<p class="table-note">经验与点数独立修改，不会自动升级或重算等级。生命值不能超过存档中的上限。</p></section>
+<section id="collections-panel" role="tabpanel" aria-labelledby="tab-collections" hidden><h2>奇物记录</h2><div class="table-toolbar"><input id="collection-search" type="search" aria-label="搜索奇物与蓝图" placeholder="搜索记录"><label><input id="edit-collections" type="checkbox"> 允许修改已有奇物计数</label></div><div class="table-scroll"><table><thead><tr><th>奇物 ID</th><th>计数</th></tr></thead><tbody id="oddities"></tbody></table></div><p class="table-note">仅修改已存在的收集计数，不发放物品或经验，不新增记录。</p><h2>蓝图</h2>${structureControls.collections}<div class="table-scroll"><ul id="blueprints" class="plain-list"></ul></div></section>
+<section id="variables-panel" role="tabpanel" aria-labelledby="tab-variables" hidden><h2>世界记录</h2><input id="variable-search" type="search" aria-label="搜索世界记录" placeholder="搜索任务、剧情或计数键名"><p class="table-note">显示存档中的已有记录；可在下方修改布尔值或整数。未出现的记录不代表任务未完成。</p>${structureControls.variables}<div class="table-scroll"><table><thead><tr><th>键名</th><th>值</th></tr></thead><tbody id="variables"></tbody></table></div></section>`;
 const el = <T extends HTMLElement = HTMLElement>(id: string) =>
   document.getElementById(id) as T;
 export function characterUI(
@@ -33,6 +34,22 @@ export function characterUI(
       update();
     });
     return control;
+  }
+  function buttonForBlueprint(id: string, p: Proposal) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = p.structure.removeBlueprints.includes(id)
+      ? "撤销遗忘"
+      : "遗忘";
+    button.setAttribute("aria-label", `遗忘蓝图 ${id}`);
+    button.addEventListener("click", () => {
+      p.structure.removeBlueprints = p.structure.removeBlueprints.includes(id)
+        ? p.structure.removeBlueprints.filter((n) => n !== id)
+        : [...p.structure.removeBlueprints, id];
+      renderCollections();
+      update();
+    });
+    return button;
   }
   function renderCharacter() {
     const { save } = state();
@@ -98,6 +115,8 @@ export function characterUI(
         .map((name) => {
           const li = document.createElement("li");
           li.textContent = name;
+          const p = state().proposal;
+          if (p) li.append(buttonForBlueprint(name, p));
           return li;
         }),
     );

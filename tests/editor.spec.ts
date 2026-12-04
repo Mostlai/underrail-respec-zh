@@ -265,3 +265,51 @@ test("skill unlock survives tab changes and all unlock toggles reset for a new f
     page.getByLabel("解禁专长校验", { exact: true }),
   ).not.toBeChecked();
 });
+
+test("add active feat, duplicate item and learn blueprint across tabs", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page
+    .getByLabel("选择 global.dat 存档文件")
+    .setInputFiles(
+      fileURLToPath(new URL("./fixtures/assault_global.dat", import.meta.url)),
+    );
+  await page.getByLabel("角色等级", { exact: true }).fill("6");
+  await page.getByRole("tab", { name: "专长与专精", exact: true }).click();
+  await page.getByLabel("新增专长", { exact: true }).selectOption("Blitz");
+  await page.getByRole("button", { name: "添加专长", exact: true }).click();
+  await page.getByLabel("解禁专长校验", { exact: true }).check();
+  await page.getByRole("tab", { name: "背包", exact: true }).click();
+  await page.getByLabel("允许修改背包（实验功能）", { exact: true }).check();
+  await page
+    .getByRole("button", { name: "复制物品槽位 0", exact: true })
+    .click();
+  await page.getByRole("tab", { name: "奇物与蓝图", exact: true }).click();
+  await page.getByRole("button", { name: "学习蓝图", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "下载修改后的存档" }),
+  ).toBeEnabled();
+  const pending = page.waitForEvent("download");
+  await page.getByRole("button", { name: "下载修改后的存档" }).click();
+  const download = await pending,
+    checked = await readSave(
+      new Uint8Array(await readFile((await download.path())!)),
+    );
+  expect(checked.extended.inventoryCount).toBe(122);
+  expect(checked.feats.some((f) => f.name === "Blitz")).toBe(true);
+  const { readCapabilities } = await import("../src/capabilities");
+  expect(readCapabilities(checked.payload).Abilities).toContain("blitz");
+  const original = await readSave(
+    new Uint8Array(
+      await readFile(
+        fileURLToPath(
+          new URL("./fixtures/assault_global.dat", import.meta.url),
+        ),
+      ),
+    ),
+  );
+  expect(checked.extended.character.blueprints.length).toBe(
+    original.extended.character.blueprints.length + 1,
+  );
+});

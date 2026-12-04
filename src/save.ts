@@ -1,3 +1,12 @@
+import {
+  emptyStructure,
+  verifyStructure,
+  applyStructure,
+  structureErrors,
+  structureChanged,
+  finalFeats,
+  type Structure,
+} from "./structure";
 import { binaryRules, featProblems } from "./feat-rules";
 import { knownPsi } from "./capabilities";
 import { replaceFeats, featCatalog } from "./capabilities";
@@ -91,6 +100,7 @@ export type Proposal = {
   feats: string[];
   level: number;
   extra: ExtraProposal;
+  structure: Structure;
 };
 export const MAX_FILE = 32 * 1024 * 1024;
 const MAX_PAYLOAD = 96 * 1024 * 1024;
@@ -270,6 +280,7 @@ export const initialProposal = (save: Save): Proposal => ({
   feats: save.feats.map((f) => f.name),
   level: 0,
   extra: extraInitial(),
+  structure: emptyStructure(),
 });
 
 // Quest, psi unlocks and special feats may carry state outside the serialized feat slot.
@@ -311,14 +322,18 @@ export function validate(
   options: ValidateOptions = {},
 ): string[] {
   const errors: string[] = [];
-  const { attributes, skills, feats, level } = proposal;
+  const { attributes, skills, feats } = proposal;
+  const level = proposal.structure.level ?? proposal.level;
   if (
     attributes.length !== 7 ||
     skills.length !== 24 ||
     feats.length !== save.feats.length
   )
     return ["记录数量不匹配，无法导出。"];
-  const extraErrors = validateExtra(save.extended, proposal.extra);
+  const extraErrors = validateExtra(save.extended, proposal.extra).concat(
+    structureErrors(save, proposal, FEAT_IDS, options.unlockFeats),
+  );
+  const selectedFeats = finalFeats(save, proposal);
   for (const spec of save.extended.character.scalars.filter(
     (s) => s.group === "specs",
   )) {
@@ -326,9 +341,12 @@ export function validate(
       spec.name
     ]?.feat;
     if (
-      (proposal.extra.scalars[spec.id] ?? spec.field.value) > 0 &&
+      !proposal.structure.removeSpecs.includes(spec.name) &&
+      (proposal.structure.addSpecs[spec.name] ??
+        proposal.extra.scalars[spec.id] ??
+        spec.field.value) > 0 &&
       parent &&
-      !feats.some((name) => FEAT_IDS[name] === parent)
+      !selectedFeats.some((name) => FEAT_IDS[name] === parent)
     )
       extraErrors.push(`专精 ${spec.name} 仍有点数，不能移除对应专长。`);
   }
@@ -339,7 +357,15 @@ export function validate(
   const extraChanged = Object.values(proposal.extra).some(
     (values) => Object.keys(values).length > 0,
   );
-  if (characterUnchanged && (extraChanged || options.repairAbilities))
+  if (
+    characterUnchanged &&
+    (extraChanged ||
+      options.repairAbilities ||
+      structureChanged(proposal.structure)) &&
+    !proposal.structure.addFeats.length &&
+    !proposal.structure.removeFeats.length &&
+    proposal.structure.level === undefined
+  )
     return extraErrors;
   errors.push(...extraErrors);
   const psi = save.psi;
@@ -372,7 +398,8 @@ export function validate(
           );
       });
   }
-  if (new Set(feats).size !== feats.length) errors.push("不能选择重复专长。");
+  if (new Set(selectedFeats).size !== selectedFeats.length)
+    errors.push("不能选择重复专长。");
   const attrMap: Record<string, number> = Object.fromEntries(
     ATTRS.map((n, i) => [n, attributes[i]]),
   );
@@ -380,6 +407,7 @@ export function validate(
     SKILLS.map((n, i) => [n, skills[i]]),
   );
   feats.forEach((name, i) => {
+    if (proposal.structure.removeFeats.includes(i)) return;
     if (!FEAT_IDS[name]) {
       if (name !== save.feats[i].name) errors.push("包含未知专长。");
       return;
@@ -398,7 +426,7 @@ export function validate(
         attrMap,
         skillMap,
         level,
-        feats.map((n) => FEAT_IDS[n]).filter(Boolean),
+        selectedFeats.map((n) => FEAT_IDS[n]).filter(Boolean),
         psi,
         zh,
         Object.fromEntries(Object.entries(FEAT_IDS).map(([n, id]) => [id, n])),
@@ -428,13 +456,32 @@ export function validate(
       (rule.any_skill_groups ?? []).some(
         (g) => !g.skills.some((k) => (skillMap[k] ?? 0) >= g.min),
       ) ||
-      (rule.other_feats ?? []).some((f) => !feats.includes(f)) ||
+      (rule.other_feats ?? []).some((f) => !selectedFeats.includes(f)) ||
       (level > 0 && !!rule.level_min && level < rule.level_min);
     if (failed)
       errors.push(
         `${zh(name)}不满足前置条件：${requirements(name).join("；")}。`,
       );
   });
+  if (!options.unlockFeats)
+    for (const name of proposal.structure.addFeats) {
+      if (!canReplace(name)) {
+        errors.push(`${zh(name)}不是常规可学习专长`);
+        continue;
+      }
+      const problems = featProblems(
+        name,
+        attrMap,
+        skillMap,
+        proposal.structure.level ?? level,
+        selectedFeats.map((n) => FEAT_IDS[n]).filter(Boolean),
+        save.psi,
+        zh,
+        Object.fromEntries(Object.entries(FEAT_IDS).map(([n, id]) => [id, n])),
+      );
+      if (problems.length)
+        errors.push(`${zh(name)}不满足前置条件：${problems.join("；")}`);
+    }
   return errors;
 }
 
@@ -468,15 +515,31 @@ export async function writeSave(
     FEAT_IDS,
     options.repairAbilities,
   );
+  if (structureChanged(proposal.structure)) {
+    payload = applyStructure(payload, save, proposal, FEAT_IDS);
+    const current = parsePayload(save.header, payload);
+    payload = replaceFeats(
+      payload,
+      current.feats,
+      current.feats.map((f) => f.name),
+      FEAT_IDS,
+      true,
+      save.feats,
+    );
+  }
   // Reparse the output before it can be offered for download.
   const checked = parsePayload(save.header, payload);
   if (
     checked.attributes.some((s, i) => s.base !== proposal.attributes[i]) ||
     checked.skills.some((s, i) => s.base !== proposal.skills[i]) ||
-    checked.feats.map((f) => f.name).join("|") !== proposal.feats.join("|") ||
-    !checkExtra(save.extended, checked.extended, proposal.extra)
+    checked.feats.map((f) => f.name).join("|") !==
+      finalFeats(save, proposal).join("|") ||
+    (!structureChanged(proposal.structure) &&
+      !checkExtra(save.extended, checked.extended, proposal.extra))
   )
     throw new Error("导出回读校验失败，未生成文件。");
+  if (structureChanged(proposal.structure))
+    verifyStructure(save, proposal, checked);
   const compressed = await transform(payload, false);
   const result = new Uint8Array(24 + compressed.length);
   result.set(save.header);

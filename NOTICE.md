@@ -46,3 +46,5 @@ Underrail 为 Stygian Software 的游戏。此工具不包含游戏资产，不�
 - `src/capabilities.ts`、`src/feat-rules.ts`、角色字段及阵营可选浮点读取按其文档和实现重新表达为浏览器端函数。
 - 能力修改采用按字段补丁：更新专长字符串、重定向能力 SortedList 的 keys/values，追加新 CR/数组并更新 \_size/version。不会修改被其他记录共享的字符串。
 - 这不是完整游戏模拟；专长可能涉及主动能力之外的其他效果，所有改动仍应在完整存档副本中实测。
+
+`src/graph-writer.ts`、`src/structure.ts` 的值类型写入、对象复制、扁平序列和 SortedList 更新策略参考 Chromdioxyde 的 `nrbf.py` 与 `underrail_save.py`，按 GPL-3.0-or-later 移植。蓝图英文排序键来自公开参考存档，汉化名称来自 C 版汉化短名称文件。

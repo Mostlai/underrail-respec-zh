@@ -107,6 +107,7 @@ export function replaceFeats(
   selected: string[],
   ids: Record<string, string>,
   repair = false,
+  previousFeats = feats,
 ) {
   const changed = feats.some((f, i) => f.name !== selected[i]);
   if (!changed && !repair) return payload;
@@ -149,7 +150,7 @@ export function replaceFeats(
     );
   });
   const before = new Set(
-    feats.flatMap((f) =>
+    previousFeats.flatMap((f) =>
       (grants[byName(f.name)] ?? []).map(([id, name]) => `${name}:${id}`),
     ),
   );

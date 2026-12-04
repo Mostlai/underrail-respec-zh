@@ -557,3 +557,33 @@ td select {
     columns: 1;
   }
 }
+.table-toolbar select {
+  max-width: 100%;
+  padding: 6px 9px;
+  min-width: 140px;
+}
+.pending-list {
+  font-size: 12px;
+  color: #b7c8df;
+}
+.pending-list > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 0;
+}
+.pending-list button,
+.feat-card > button,
+.plain-list button,
+td button {
+  font-size: 11px;
+  padding: 3px 7px;
+  margin-right: 5px;
+}
+.character-grid input[type="text"] {
+  padding: 7px 10px;
+  width: 100%;
+}
+#inventory-panel table {
+  min-width: 770px;
+}

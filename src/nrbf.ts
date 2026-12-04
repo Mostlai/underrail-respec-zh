@@ -7,7 +7,8 @@ export type Value =
   | string
   | { ref: number }
   | NObject
-  | NArray;
+  | NArray
+  | { boxed: Field };
 export type Field = {
   value: Value;
   offset: number;
@@ -19,24 +20,34 @@ export type NObject = {
   name: string;
   fields: Map<string, Field>;
   metadataId?: number;
+  schema?: {
+    types: Map<string, number>;
+    extra: Map<string, Uint8Array>;
+    library?: number;
+  };
 };
 export type NArray = {
   id: number;
   values: Value[] | Uint8Array;
   offset: number;
   type?: number;
+  header?: Uint8Array;
 };
 type Metadata = {
   name: string;
   names: string[];
   types: number[];
   additional: (number | undefined)[];
+  extra: Uint8Array[];
+  library?: number;
 };
 export type Graph = {
   root: Value;
   objects: Map<number, Value>;
   strings: Map<number, { offset: number; length: number; prefixBytes: number }>;
   messageEnd: number;
+  libraries: Map<number, string>;
+  source: Uint8Array;
 };
 export const isObject = (v: Value | undefined): v is NObject =>
   !!v && typeof v === "object" && "fields" in v;
@@ -49,6 +60,7 @@ export const resolve = (g: Graph, v: Value | undefined): Value | undefined => {
     seen.add(v.ref);
     v = g.objects.get(v.ref);
   }
+  if (v && typeof v === "object" && "boxed" in v) return v.boxed.value;
   return v;
 };
 export const member = (g: Graph, v: Value | undefined, key: string) => {
@@ -62,6 +74,7 @@ export function parseGraph(data: Uint8Array): Graph {
   const objects = new Map<number, Value>(),
     metadata = new Map<number, Metadata>();
   const strings: Graph["strings"] = new Map();
+  const libraries = new Map<number, string>();
   let p = 0,
     work = 0,
     allocated = 0;
@@ -158,7 +171,17 @@ export function parseGraph(data: Uint8Array): Graph {
     metadataId = id,
   ): Value {
     const fields = new Map<string, Field>();
-    const ref = put(id, { id, name: meta.name, fields, metadataId });
+    const ref = put(id, {
+      id,
+      name: meta.name,
+      fields,
+      metadataId,
+      schema: {
+        types: new Map(meta.names.map((n, i) => [n, meta.types[i]])),
+        extra: new Map(meta.names.map((n, i) => [n, meta.extra[i]])),
+        library: meta.library,
+      },
+    });
     meta.names.forEach((name, index) => {
       if (fields.has(name)) fail("成员名称重复");
       if (meta.types[index] === 0)
@@ -198,15 +221,16 @@ export function parseGraph(data: Uint8Array): Graph {
   }
   function record(depth: number): Value {
     if (depth > 180 || ++work > 1000000) fail("对象嵌套或数量超限");
-    const tag = u8();
+    const start = p,
+      tag = u8();
     if (tag === 12) {
-      i32();
-      string();
+      const id = i32();
+      libraries.set(id, string());
       return record(depth);
     }
     if (tag === 9) return { ref: i32() };
     if (tag === 10) return null;
-    if (tag === 8) return primitive(u8()).value;
+    if (tag === 8) return { boxed: primitive(u8()) };
     if (tag === 6) {
       const id = i32(),
         prefix = p,
@@ -233,9 +257,15 @@ export function parseGraph(data: Uint8Array): Graph {
         n = count(i32());
       const names = Array.from({ length: n }, string),
         types = Array.from({ length: n }, u8),
-        info = types.map(additional);
-      if (tag === 5) i32();
-      const meta = { name, names, types, additional: info };
+        extra: Uint8Array[] = [],
+        info = types.map((t) => {
+          const at = p;
+          const value = additional(t);
+          extra.push(data.slice(at, p));
+          return value;
+        });
+      const library = tag === 5 ? i32() : undefined;
+      const meta = { name, names, types, additional: info, extra, library };
       metadata.set(id, meta);
       return classValues(id, meta, depth);
     }
@@ -258,7 +288,13 @@ export function parseGraph(data: Uint8Array): Graph {
         length = i32();
         type = tag === 15 ? u8() : undefined;
       }
-      const array: NArray = { id, values: [], offset: p, type };
+      const array: NArray = {
+        id,
+        values: [],
+        offset: p,
+        type,
+        header: data.slice(start, p),
+      };
       const ref = put(id, array);
       Object.assign(array, elements(length, type, depth));
       return ref;
@@ -273,5 +309,12 @@ export function parseGraph(data: Uint8Array): Graph {
   const messageEnd = p;
   if (u8() !== 11) fail("缺少结束记录");
   if (!objects.has(rootId)) fail("缺少根对象");
-  return { root: { ref: rootId }, objects, strings, messageEnd };
+  return {
+    root: { ref: rootId },
+    objects,
+    strings,
+    messageEnd,
+    libraries,
+    source: data,
+  };
 }
