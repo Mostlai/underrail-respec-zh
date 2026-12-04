@@ -1,3 +1,6 @@
+import { factionToolsUI } from "./faction-tools-ui";
+import { gameDataMarkup, gameDataUI } from "./game-data-ui";
+import { puzzleMarkup, puzzleUI } from "./puzzle-ui";
 import { structureControls, structuralUI } from "./structure-ui";
 import { version } from "../package.json";
 import { tabsMarkup, initTabs } from "./tabs";
@@ -40,6 +43,8 @@ root.innerHTML = `
       <section id="feats-panel" role="tabpanel" aria-labelledby="tab-feats" hidden><section class="stat-panel"><div class="section-title"><h2>专长</h2><label class="experimental"><input id="experimental" type="checkbox"> 允许替换（实验功能）</label></div><div id="feats" class="feats-grid"></div>${structureControls.feats}<details class="help"><summary>专长替换限制</summary><p>仅替换现有槽位，不增减数量。特殊专长和灵能解锁受保护；已有专精可在下方修改。按实际 ID 替换并同步主动能力，仍未完成所有专长的游戏内实测。</p><p>前置条件可能不覆盖全部剧情、装备及专精限制。未识别内容原样保留。</p></details></section>
       <label class="experimental"><input id="unlock-feats" type="checkbox"> 解禁专长校验</label><label class="experimental"><input id="repair-abilities" type="checkbox"> 补齐已有专长缺失的主动能力</label><p class="table-note">替换会同步主动攻击与能力。解禁仅跳过前置要求，仍禁止重复、未知 ID 和灵能解锁类特殊专长。</p><h2>已有专精</h2><label class="experimental"><input id="edit-specs" type="checkbox"> 允许修改已有专精</label><div id="specs" class="character-grid"></div>${structureControls.specs}</section>
       ${extendedMarkup}
+      ${puzzleMarkup}
+      ${gameDataMarkup}
       <section class="export-panel"><div id="validation" role="status" aria-live="polite"></div><details id="changes"><summary>修改记录</summary><ul id="change-list"></ul></details><div class="export-actions"><button id="backup">下载原文件</button><button id="export" class="primary" disabled>下载修改后的存档</button></div></section>
     </section>
     <footer><a href="https://github.com/MotionCorrect/underrail-respec-editor" target="_blank" rel="noopener noreferrer">上游编辑器</a><a href="https://github.com/1899-000/Underrail_Chinese_translation_C" target="_blank" rel="noopener noreferrer">C 版汉化</a></footer>
@@ -59,6 +64,12 @@ let exporting = false;
 const selectTab = initTabs();
 const charUI = characterUI(() => ({ save, proposal }), update);
 const structureUI = structuralUI(() => ({ save, proposal }), update);
+gameDataUI(() => {
+  renderStats();
+  update();
+});
+const puzzles = puzzleUI(() => save);
+const factionTools = factionToolsUI(() => ({ save, proposal }), update);
 const extraUI = extendedUI(() => ({ save, proposal }), update);
 const total = (values: number[]) => values.reduce((a, b) => a + b, 0);
 
@@ -165,6 +176,7 @@ function renderStats() {
   extraUI.render();
   charUI.render();
   structureUI.render();
+  factionTools.render();
 }
 
 function renderFeats() {
@@ -378,6 +390,7 @@ async function load(file?: File) {
     repairAbilities = false;
     for (const id of ["unlock-skills", "unlock-feats", "repair-abilities"])
       el<HTMLInputElement>(id).checked = false;
+    puzzles.reset();
     selectTab("stats");
     el<HTMLInputElement>("experimental").checked = false;
     el<HTMLInputElement>("level").value = "";

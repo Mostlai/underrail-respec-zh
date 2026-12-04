@@ -228,8 +228,9 @@ test("tabs isolate content, preserve cross-tab edits, and support keyboard navig
   ).toHaveAttribute("aria-selected", "true");
   await page.keyboard.press("End");
   await expect(
-    page.getByRole("tab", { name: "世界记录", exact: true }),
+    page.getByRole("tab", { name: "游戏数据", exact: true }),
   ).toHaveAttribute("aria-selected", "true");
+  await page.getByRole("tab", { name: "世界记录", exact: true }).click();
   await page.getByLabel("搜索世界记录").fill("SelectedBlueprint");
   await expect(page.locator("#variables")).toContainText("SelectedBlueprint");
   expect(await page.locator('[role="tabpanel"]:visible').count()).toBe(1);
@@ -312,4 +313,26 @@ test("add active feat, duplicate item and learn blueprint across tabs", async ({
   expect(checked.extended.character.blueprints.length).toBe(
     original.extended.character.blueprints.length + 1,
   );
+});
+
+test("puzzle tools run locally and the mutagen worker returns a usable sequence", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByLabel("选择 global.dat 存档文件").setInputFiles(path);
+  await page.getByRole("tab", { name: "谜题", exact: true }).click();
+  await page.locator("#cipher-intervals").fill("0, 0, 0");
+  await page.locator("#cipher-lines").fill("C D E");
+  await page.locator("#cipher-keys").fill("135111");
+  await page.getByRole("button", { name: "解密", exact: true }).click();
+  await expect(page.locator("#cipher-result")).toContainText("a c e");
+  await page.getByText("诱变剂", { exact: true }).click();
+  await page.locator("#mutagen-target").fill("GP S2");
+  await page.locator("#mutagen-reagents").fill("Io-1: GP DW\nIo-2: -DW S2");
+  await page.getByRole("button", { name: "计算最短顺序", exact: true }).click();
+  await expect(page.locator("#mutagen-result")).toContainText("Io-2");
+  await page
+    .getByRole("button", { name: "从存档填入线索", exact: true })
+    .click();
+  await expect(page.locator("#puzzle-status")).toContainText("已填入");
 });

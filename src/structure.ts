@@ -1,3 +1,9 @@
+import {
+  gameItems,
+  gameBlueprints,
+  instanceClass,
+  maximumDurability,
+} from "./game-data";
 import blueprintKeys from "./data/blueprint_keys.json" with { type: "json" };
 import {
   parseGraph,
@@ -152,7 +158,10 @@ export function structureErrors(
   )
     errors.push("修改等级必须为 1–30");
   for (const id of s.addBlueprints)
-    if (!(blueprintKeys as Record<string, string>)[canonicalBlueprint(id)])
+    if (
+      !(blueprintKeys as Record<string, string>)[canonicalBlueprint(id)] &&
+      !gameBlueprints.has(canonicalBlueprint(id))
+    )
       errors.push(`未知蓝图：${id}`);
   for (const id of s.removeBlueprints)
     if (!save.extended.character.blueprints.includes(id))
@@ -261,15 +270,55 @@ export function applyStructure(
           member(graph, member(graph, o, "II:DP"), "LIDP:P") ?? "",
         ).toLowerCase() === path.toLowerCase(),
     );
-    if (!same)
-      throw new Error(
-        `存档中没有 ${path} 的模板；请先导入对应 .item 文件或选择已有物品复制`,
-      );
-    const item = deepClone(graph, same, allocate);
+    const imported = gameItems.get(path.toLowerCase());
+    if (!same && !imported)
+      throw new Error(`存档中没有 ${path} 的模板；请先导入游戏物品文件`);
+    if (imported && request.count > imported.maxStack)
+      throw new Error(`物品数量超过游戏上限 ${imported.maxStack}`);
+    const targetClass = imported ? instanceClass[imported.cls] : same!.name;
+    const template =
+      same ?? allItems.find((o) => o.name === targetClass) ?? allItems[0];
+    if (!template) throw new Error("没有可复用的物品实例");
+    const item = deepClone(graph, template, allocate);
+    if (item.name !== targetClass) {
+      for (const key of [...item.fields.keys()])
+        if (!key.startsWith("II:")) {
+          item.fields.delete(key);
+          item.schema?.types.delete(key);
+          item.schema?.extra.delete(key);
+        }
+      item.name = targetClass;
+      if (targetClass === "CII") setMember(item, "CII:QL", 0, 8);
+      if (targetClass === "WII") setMember(item, "WII:A:Count", 0, 8);
+    }
+    if (imported && !same) {
+      const lidp = allItems
+        .map((o) => member(graph, o, "II:DP"))
+        .filter(isObject)
+        .find((o) => o.fields.has("LIDP:P"));
+      if (!lidp) throw new Error("没有可复用的物品路径类型");
+      const dp = shallowClone(graph, lidp, allocate);
+      dp.name = `LIDP#G1>${imported.cls}#-`;
+      setMember(dp, "LIDP:P", imported.path);
+      setMember(item, "II:DP", { ref: dp.id });
+    }
+    if (imported) {
+      setMember(item, "II:B", imported.battery, 6);
+      setMember(item, "II:D", maximumDurability(imported) ?? 0, 6);
+      const cp = member(graph, item, "II:CP");
+      if (isObject(cp) && cp.fields.has("PC:P:Count")) sequence(cp, "PC:P", []);
+      if (item.fields.has("II:F:Count")) sequence(item, "II:F", []);
+      if (item.fields.has("WII:A:Count")) sequence(item, "WII:A", []);
+    }
     freshGuid(item);
     setMember(item, "II:S", request.count, 8);
     if (item.fields.has("CII:QL") && request.quality > 0)
-      setMember(item, "CII:QL", request.quality, 8);
+      setMember(
+        item,
+        "CII:QL",
+        imported?.quality === false ? 0 : request.quality,
+        8,
+      );
     itemEntries.push({ ref: item.id });
   }
   if (op.removeItems.length || op.duplicateItems.length || op.addItems.length)
@@ -323,7 +372,8 @@ export function applyStructure(
           key = canonicalBlueprint(add);
         setMember(obj, "IBR:IBFTN", key);
         keep.push([
-          (blueprintKeys as Record<string, string>)[key],
+          gameBlueprints.get(key) ??
+            (blueprintKeys as Record<string, string>)[key],
           { ref: obj.id },
         ]);
       }

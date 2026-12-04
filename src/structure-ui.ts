@@ -1,3 +1,4 @@
+import { gameItems, gameBlueprints } from "./game-data";
 import { FEAT_IDS, canReplace, zh, type Save, type Proposal } from "./save";
 import catalog from "./data/feat_catalog.json" with { type: "json" };
 import blueprintKeys from "./data/blueprint_keys.json" with { type: "json" };
@@ -144,11 +145,14 @@ export function structuralUI(
         .filter((i) => !i.path.startsWith("custom:"))
         .map((i) => [i.path.toLowerCase(), i.name]),
     );
+    for (const [path, item] of gameItems) paths.set(path, item.name);
     selectOptions(
       el("add-item-select"),
       [...paths].map(([path, name]) => [path, name]),
     );
-    const bp = Object.entries(blueprintKeys).filter(
+    const bp = [
+      ...new Map([...Object.entries(blueprintKeys), ...gameBlueprints]),
+    ].filter(
       ([id]) =>
         (!save.extended.character.blueprints.includes(id) ||
           p.structure.removeBlueprints.includes(id)) &&

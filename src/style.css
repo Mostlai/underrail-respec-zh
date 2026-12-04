@@ -587,3 +587,41 @@ td button {
 #inventory-panel table {
   min-width: 770px;
 }
+.puzzle {
+  margin: 18px 0;
+  border-top: 1px solid #353940;
+  padding-top: 16px;
+}
+.puzzle > summary {
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+.puzzle > label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 13px;
+  margin: 10px 0;
+}
+.puzzle input,
+.puzzle textarea {
+  padding: 7px 10px;
+  max-width: 100%;
+}
+.puzzle textarea {
+  resize: vertical;
+  font:
+    13px ui-monospace,
+    monospace;
+  color: inherit;
+  background: #24272b;
+  border: 1px solid #43474e;
+  border-radius: 4px;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font:
+    13px/1.7 ui-monospace,
+    monospace;
+}

@@ -1,3 +1,4 @@
+import { gameItems, maximumDurability } from "./game-data";
 import {
   readCharacter,
   emptyCharacter,
@@ -49,6 +50,7 @@ export type Extended = {
   inventoryCount: number;
   factions: Faction[];
   factionCount: number;
+  relations: Record<string, Record<string, number>>;
   errors: string[];
   character: Character;
 };
@@ -131,22 +133,27 @@ function inventory(graph: Graph): { items: Item[]; inventoryCount: number } {
     const path = def.path;
     // Only confirmed primitive fields are writable; unidentified records stay untouched.
     const stack = field(item.fields.get("II:S"), 1, 999999);
+    const library = gameItems.get(normalizePath(path));
     const stackable =
       (stack?.value ?? 0) > 1 || /^(currency|ammo)\\/i.test(path);
-    const maxStack = def.object ? member(graph, def.object, "I:MS") : undefined;
+    const maxStack =
+      library?.maxStack ??
+      (def.object ? member(graph, def.object, "I:MS") : undefined);
     if (stack && typeof maxStack === "number" && maxStack > 0)
       stack.max = maxStack;
     else if (stack && !stackable) stack.max = stack.value;
     const quality =
-      item.name === "CII" ? field(item.fields.get("CII:QL"), 0, 300) : null;
+      item.name === "CII" ? field(item.fields.get("CII:QL"), 0, 999) : null;
     if (quality && quality.value > 0) quality.min = 1;
-    const batteryCapacity = numeric(member(graph, item, "II:MB"));
+    const batteryCapacity =
+      library?.battery ?? numeric(member(graph, item, "II:MB"));
     const durabilityValue = numeric(member(graph, item, "II:D"));
     const level = def.object ? numeric(member(graph, def.object, "I:L")) : null;
     const durable =
       def.object && ["WI", "ASI", "HI", "BI", "SEI"].includes(def.object.name);
-    const durabilityMax =
-      durable && level !== null
+    const durabilityMax = library
+      ? maximumDurability(library)
+      : durable && level !== null
         ? (level > 0 ? 120 + 60 * level + 30 * Math.max(0, level - 5) : 200) *
           ([9, 10].includes(Number(member(graph, def.object, "WI:WT"))) ? 2 : 1)
         : null;
@@ -155,9 +162,11 @@ function inventory(graph: Graph): { items: Item[]; inventoryCount: number } {
       objectId: item.id,
       path,
       name:
+        library?.name ??
         (def.name
           ? ((names as Record<string, string>)["name:" + def.name] ?? def.name)
-          : (names as Record<string, string>)[normalizePath(path)]) ?? path,
+          : (names as Record<string, string>)[normalizePath(path)]) ??
+        path,
       stack,
       quality,
       durability: numeric(member(graph, item, "II:D")),
@@ -181,7 +190,11 @@ function inventory(graph: Graph): { items: Item[]; inventoryCount: number } {
   return { items, inventoryCount: count };
 }
 
-function factions(graph: Graph): { factions: Faction[]; factionCount: number } {
+function factions(graph: Graph): {
+  factions: Faction[];
+  factionCount: number;
+  relations: Extended["relations"];
+} {
   const wrapper = member(graph, graph.root, "TG:F");
   const fs = member(graph, wrapper, "FSW:FS");
   const array = member(graph, fs, "FS1:D");
@@ -223,6 +236,7 @@ function factions(graph: Graph): { factions: Faction[]; factionCount: number } {
   };
   const factionCount = i32();
   if (factionCount < 1 || factionCount > 10000) throw new Error("阵营数量无效");
+  const relations: Extended["relations"] = {};
   const rows: Faction[] = [],
     seen = new Set<string>();
   for (let i = 0; i < factionCount; i++) {
@@ -232,6 +246,7 @@ function factions(graph: Graph): { factions: Faction[]; factionCount: number } {
     if (!id || id !== repeatedId || seen.has(id))
       throw new Error("阵营标识重复或不匹配");
     seen.add(id);
+    relations[id] = {};
     // The final metadata boolean controls an optional float in newer faction records.
     need(19);
     const hasFloat = data[p + 18];
@@ -252,6 +267,7 @@ function factions(graph: Graph): { factions: Faction[]; factionCount: number } {
       const offset = array.offset + p,
         value = i32(),
         extra = i32();
+      relations[id][target] = value;
       if (target === "player")
         rows.push({
           id,
@@ -264,7 +280,7 @@ function factions(graph: Graph): { factions: Faction[]; factionCount: number } {
     if (data[p++] > 1) throw new Error("阵营记录结尾不匹配");
   }
   if (p !== data.length) throw new Error("阵营数据长度不匹配");
-  return { factions: rows, factionCount };
+  return { factions: rows, factionCount, relations };
 }
 
 export function readExtended(
@@ -276,6 +292,7 @@ export function readExtended(
     inventoryCount: 0,
     factions: [],
     factionCount: 0,
+    relations: {},
     errors: [],
     character: emptyCharacter(),
   };

@@ -251,12 +251,15 @@ export function parseGraph(data: Uint8Array): Graph {
       if (!meta) fail("缺少类型信息");
       return classValues(id, meta!, depth, metadataId);
     }
-    if (tag === 4 || tag === 5) {
+    if (tag === 2 || tag === 3 || tag === 4 || tag === 5) {
       const id = i32(),
         name = string(),
         n = count(i32());
       const names = Array.from({ length: n }, string),
-        types = Array.from({ length: n }, u8),
+        types =
+          tag >= 4
+            ? Array.from({ length: n }, u8)
+            : new Array<number>(n).fill(2),
         extra: Uint8Array[] = [],
         info = types.map((t) => {
           const at = p;
@@ -264,7 +267,7 @@ export function parseGraph(data: Uint8Array): Graph {
           extra.push(data.slice(at, p));
           return value;
         });
-      const library = tag === 5 ? i32() : undefined;
+      const library = tag === 3 || tag === 5 ? i32() : undefined;
       const meta = { name, names, types, additional: info, extra, library };
       metadata.set(id, meta);
       return classValues(id, meta, depth);
