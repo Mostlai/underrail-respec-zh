@@ -37,6 +37,7 @@ export type Item = {
   durability: number | null;
   battery: number | null;
   durabilityField: Editable | null;
+  durabilityKnown: boolean;
   batteryField: Editable | null;
 };
 export type Faction = {
@@ -171,6 +172,7 @@ function inventory(graph: Graph): { items: Item[]; inventoryCount: number } {
       quality,
       durability: numeric(member(graph, item, "II:D")),
       battery: numeric(member(graph, item, "II:B")),
+      durabilityKnown: durabilityMax !== null,
       durabilityField:
         durabilityMax !== null ||
         ["WII", "ASII", "HII", "BII", "SEII"].includes(item.name) ||

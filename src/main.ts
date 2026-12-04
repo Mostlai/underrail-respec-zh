@@ -18,6 +18,7 @@ import {
   canReplace,
   initialProposal,
   readSave,
+  parsePayload,
   replacementNames,
   requirements,
   validate,
@@ -34,7 +35,7 @@ root.innerHTML = `
     <section class="upload-panel">
       <label class="dropzone" id="dropzone">选择 global.dat<input id="file" type="file" accept=".dat" aria-label="选择 global.dat 存档文件"></label>
       <div id="file-status" role="status" aria-live="polite"></div>
-      <details class="help"><summary>使用说明</summary><p>存档位置：<code>文档 / My Games / Underrail / Saves / 存档名 / global.dat</code>。</p><p>退出游戏并备份整个存档文件夹。下载后将文件重命名为 <code>global.dat</code>，替换存档副本中的同名文件。</p><p>文件在浏览器本地处理，不上传。最大 32 MiB。已验证格式为 1.3.1.2，其他格式可能不兼容。</p><p>只重分配已投入点数，原有未分配点数不变。等级仅用于校验。实际效果请在游戏内核对。</p></details>
+      <details class="help"><summary>使用说明</summary><p>存档位置：<code>文档 / My Games / Underrail / Saves / 存档名 / global.dat</code>。</p><p>退出游戏并备份整个存档文件夹。下载后将文件重命名为 <code>global.dat</code>，替换存档副本中的同名文件。</p><p>文件在浏览器本地处理，不上传。最大 32 MiB。已验证格式为 1.3.1.2，其他格式可能不兼容。</p><p>只重分配已投入点数，原有未分配点数不变。此处等级从存档自动读取，仅用于校验。实际效果请在游戏内核对。</p></details>
     </section>
     <section id="editor" hidden>
       <div class="budget-bar"><label class="level-label">角色等级 <input id="level" type="number" min="1" max="30" step="1" placeholder="1–30" inputmode="numeric"></label><div><span>属性待分配</span><strong id="attr-left">0</strong></div><div><span>技能待分配</span><strong id="skill-left">0</strong></div><div><span>技能上限</span><strong id="skill-cap">—</strong></div><label class="unlock-skills"><input id="unlock-skills" type="checkbox"> 解禁技能点校验</label><button id="reset">还原修改</button></div>
@@ -70,6 +71,7 @@ const selectTab = initTabs();
 const charUI = characterUI(() => ({ save, proposal }), update);
 const structureUI = structuralUI(() => ({ save, proposal }), update);
 gameDataUI(() => {
+  if (save) save = parsePayload(save.header, save.payload, save.original);
   renderStats();
   update();
 });
@@ -403,7 +405,9 @@ async function load(file?: File) {
     puzzles.reset();
     selectTab("stats");
     el<HTMLInputElement>("experimental").checked = false;
-    el<HTMLInputElement>("level").value = "";
+    el<HTMLInputElement>("level").value = proposal.level
+      ? String(proposal.level)
+      : "";
     status.textContent = `已载入 ${file.name} · ${(file.size / 1024).toFixed(1)} KiB · ${next.feats.length} 项已识别专长`;
     status.className = "loaded";
     el("editor").hidden = false;

@@ -152,6 +152,7 @@ test("changing character stats along with inventory still requires level and poi
   const save = await load(),
     p = initialProposal(save);
   p.extra.stacks["0"] = 5000;
+  p.level = 0;
   p.attributes[0]--;
   p.attributes[1]++;
   assert(validate(save, p).some((e) => e.includes("等级")));

@@ -68,7 +68,9 @@ export function structuralUI(
   );
   el("all-blueprints").addEventListener("click", () =>
     ready((s, p) => {
-      p.structure.addBlueprints = Object.keys(blueprintKeys).filter(
+      p.structure.addBlueprints = [
+        ...new Set([...Object.keys(blueprintKeys), ...gameBlueprints.keys()]),
+      ].filter(
         (id) =>
           !s.extended.character.blueprints.includes(id) ||
           p.structure.removeBlueprints.includes(id),

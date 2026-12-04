@@ -27,9 +27,10 @@ test("local upload, balanced edit and download work without sending any save dat
   });
   await page.getByLabel("选择 global.dat 存档文件").setInputFiles(path);
   await expect(page.locator("#file-status")).toContainText("已载入");
+  await expect(page.getByLabel("角色等级", { exact: true })).toHaveValue("11");
   await expect(
     page.getByRole("button", { name: "下载修改后的存档" }),
-  ).toBeDisabled();
+  ).toBeEnabled();
   await page.getByLabel("角色等级").fill("12");
   await expect(
     page.getByRole("button", { name: "下载修改后的存档" }),

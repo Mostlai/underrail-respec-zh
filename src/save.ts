@@ -160,7 +160,7 @@ async function transform(data: Uint8Array, decompress: boolean) {
 export function parsePayload(
   header: Uint8Array,
   payload: Uint8Array,
-  original = new Uint8Array(),
+  original: Uint8Array = new Uint8Array(),
 ): Save {
   const view = new DataView(
     payload.buffer,
@@ -278,7 +278,7 @@ export const initialProposal = (save: Save): Proposal => ({
   attributes: save.attributes.map((s) => s.base),
   skills: save.skills.map((s) => s.base),
   feats: save.feats.map((f) => f.name),
-  level: 0,
+  level: save.extended.character.level ?? 0,
   extra: extraInitial(),
   structure: emptyStructure(),
 });
