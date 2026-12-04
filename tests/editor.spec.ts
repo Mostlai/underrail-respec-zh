@@ -99,7 +99,6 @@ test("experimental feat replacement requires opt-in and can be reset", async ({
   await page.getByLabel("允许替换", { exact: false }).check();
   await expect(feat).toBeEnabled();
   await feat.selectOption("Conditioning");
-  await page.getByLabel("角色等级").fill("12");
   await expect(
     page.getByRole("button", { name: "下载修改后的存档" }),
   ).toBeEnabled();
@@ -364,4 +363,58 @@ test("equipment and world tabs stay compact and custom portrait generation works
   await page.locator("#download-portrait").click();
   const downloaded = await pending;
   expect(downloaded.suggestedFilename()).toMatch(/custom_portrait_[hls]\.png/);
+});
+
+test("navigation fits its viewport and leaves export actions accessible on each panel", async ({
+  page,
+}, info) => {
+  await page.goto("/");
+  await page.getByLabel("选择 global.dat 存档文件").setInputFiles(path);
+  await expect(page.locator(".upload-panel")).toHaveClass(/has-file/);
+  const nav = await page.getByRole("tablist").boundingBox(),
+    mainPanel = await page.locator("#stats-panel").boundingBox();
+  expect(nav).not.toBeNull();
+  expect(mainPanel).not.toBeNull();
+  if (info.project.name === "mobile") {
+    await expect(page.getByRole("tablist")).toHaveAttribute(
+      "aria-orientation",
+      "horizontal",
+    );
+    expect(nav!.y + nav!.height).toBeLessThan(mainPanel!.y);
+  } else {
+    await expect(page.getByRole("tablist")).toHaveAttribute(
+      "aria-orientation",
+      "vertical",
+    );
+    expect(nav!.x + nav!.width).toBeLessThan(mainPanel!.x);
+  }
+  await page.getByRole("tab", { name: "角色", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "下载修改后的存档" }),
+  ).toBeVisible();
+  await page.screenshot({
+    path: info.outputPath("ui-character.png"),
+    fullPage: true,
+  });
+  await page.getByRole("tab", { name: "专长与专精", exact: true }).click();
+  await expect(page.locator("#unlock-feats")).toBeVisible();
+  await page.screenshot({
+    path: info.outputPath("ui-feats.png"),
+    fullPage: true,
+  });
+  await page.getByRole("tab", { name: "背包", exact: true }).click();
+  await expect(page.getByLabel("搜索背包")).toBeVisible();
+  await expect(page.locator("#add-item-select")).toBeHidden();
+  await page.getByText("添加物品", { exact: true }).click();
+  await expect(page.locator("#add-item-select")).toBeVisible();
+  await page.screenshot({
+    path: info.outputPath("ui-inventory.png"),
+    fullPage: true,
+  });
+  expect(await page.locator('[role="tabpanel"]:visible').count()).toBe(1);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBe(true);
 });

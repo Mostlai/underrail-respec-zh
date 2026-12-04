@@ -38,20 +38,24 @@ root.innerHTML = `
       <details class="help"><summary>使用说明</summary><p>存档位置：<code>文档 / My Games / Underrail / Saves / 存档名 / global.dat</code>。</p><p>退出游戏并备份整个存档文件夹。下载后将文件重命名为 <code>global.dat</code>，替换存档副本中的同名文件。</p><p>文件在浏览器本地处理，不上传。最大 32 MiB。已验证格式为 1.3.1.2，其他格式可能不兼容。</p><p>只重分配已投入点数，原有未分配点数不变。此处等级从存档自动读取，仅用于校验。实际效果请在游戏内核对。</p></details>
     </section>
     <section id="editor" hidden>
-      <div class="budget-bar"><label class="level-label">角色等级 <input id="level" type="number" min="1" max="30" step="1" placeholder="1–30" inputmode="numeric"></label><div><span>属性待分配</span><strong id="attr-left">0</strong></div><div><span>技能待分配</span><strong id="skill-left">0</strong></div><div><span>技能上限</span><strong id="skill-cap">—</strong></div><label class="unlock-skills"><input id="unlock-skills" type="checkbox"> 解禁技能点校验</label><button id="reset">还原修改</button></div>
+      <div class="editor-layout">
       ${tabsMarkup}
-      <section id="stats-panel" role="tabpanel" aria-labelledby="tab-stats"><section class="stat-panel"><h2>基础属性</h2><div id="attributes" class="attributes-grid"></div></section>
+      <div class="editor-content">
+      <div class="editor-actions"><span id="edit-summary">未修改</span><button id="reset">还原修改</button></div>
+      <section id="stats-panel" role="tabpanel" aria-labelledby="tab-stats">      <div class="budget-bar"><label class="level-label">角色等级 <input id="level" type="number" min="1" max="30" step="1" placeholder="1–30" inputmode="numeric"></label><div><span>属性待分配</span><strong id="attr-left">0</strong></div><div><span>技能待分配</span><strong id="skill-left">0</strong></div><div><span>技能上限</span><strong id="skill-cap">—</strong></div><label class="unlock-skills"><input id="unlock-skills" type="checkbox"> 解禁技能点校验</label></div>
+<section class="stat-panel"><h2>基础属性</h2><div id="attributes" class="attributes-grid"></div></section>
       <section class="stat-panel"><h2>技能</h2><div id="skills" class="skills-grid"></div></section>
       </section>
       ${characterMarkup}
-      <section id="feats-panel" role="tabpanel" aria-labelledby="tab-feats" hidden><section class="stat-panel"><div class="section-title"><h2>专长</h2><label class="experimental"><input id="experimental" type="checkbox"> 允许替换（实验功能）</label></div><div id="feats" class="feats-grid"></div>${structureControls.feats}<details class="help"><summary>专长替换限制</summary><p>仅替换现有槽位，不增减数量。特殊专长和灵能解锁受保护；已有专精可在下方修改。按实际 ID 替换并同步主动能力，仍未完成所有专长的游戏内实测。</p><p>前置条件可能不覆盖全部剧情、装备及专精限制。未识别内容原样保留。</p></details></section>
-      <label class="experimental"><input id="unlock-feats" type="checkbox"> 解禁专长校验</label><label class="experimental"><input id="repair-abilities" type="checkbox"> 补齐已有专长缺失的主动能力</label><p class="table-note">替换会同步主动攻击与能力。解禁仅跳过前置要求，仍禁止重复、未知 ID 和灵能解锁类特殊专长。</p><h2>已有专精</h2><label class="experimental"><input id="edit-specs" type="checkbox"> 允许修改已有专精</label><div id="specs" class="character-grid"></div>${structureControls.specs}</section>
+      <section id="feats-panel" role="tabpanel" aria-labelledby="tab-feats" hidden><section class="stat-panel"><div class="section-title"><h2>专长</h2><div class="inline-controls"><label class="experimental"><input id="experimental" type="checkbox"> 允许替换（实验功能）</label><label class="experimental"><input id="unlock-feats" type="checkbox"> 解禁专长校验</label></div></div><div id="feats" class="feats-grid"></div>${structureControls.feats}<details class="help"><summary>专长替换限制</summary><p>替换保留现有槽位；也可以单独添加或删除普通专长。特殊专长和灵能解锁受保护；已有专精可在下方修改。按实际 ID 替换并同步主动能力，仍未完成所有专长的游戏内实测。</p><p>前置条件可能不覆盖全部剧情、装备及专精限制。未识别内容原样保留。</p></details></section>
+      <details class="help"><summary>修复旧存档的专长能力</summary><label class="experimental"><input id="repair-abilities" type="checkbox"> 补齐已有专长缺失的主动能力</label><p>用于修复旧版编辑器只替换 ID、未添加主动能力的存档。</p></details><div class="section-title specs-heading"><h2>专精</h2><label class="experimental"><input id="edit-specs" type="checkbox"> 允许修改已有专精</label></div><div id="specs" class="character-grid"></div>${structureControls.specs}</section>
       ${extendedMarkup}
       ${puzzleMarkup}
       ${gameDataMarkup}
       ${advisorMarkup}
       ${worldMarkup}
-      <section class="export-panel"><div id="validation" role="status" aria-live="polite"></div><details id="changes"><summary>修改记录</summary><ul id="change-list"></ul></details><div class="export-actions"><button id="backup">下载原文件</button><button id="export" class="primary" disabled>下载修改后的存档</button></div></section>
+      <section class="export-panel"><div class="export-status"><div id="validation" role="status" aria-live="polite"></div><details id="changes"><summary>修改记录</summary><ul id="change-list"></ul></details></div><div class="export-actions"><button id="backup">下载原文件</button><button id="export" class="primary" disabled>下载修改后的存档</button></div></section>
+      </div></div>
     </section>
     <footer><a href="https://github.com/MotionCorrect/underrail-respec-editor" target="_blank" rel="noopener noreferrer">上游编辑器</a><a href="https://github.com/1899-000/Underrail_Chinese_translation_C" target="_blank" rel="noopener noreferrer">C 版汉化</a></footer>
   </main>`;
@@ -217,13 +221,11 @@ function renderFeats() {
       select.value = proposal!.feats[i];
       const help = document.createElement("p");
       help.className = "feat-requirements";
-      help.textContent =
-        requirements(proposal!.feats[i]).join(" · ") || "无已映射前置条件";
+      help.textContent = requirements(proposal!.feats[i]).join(" · ");
       select.addEventListener("change", () => {
         if (proposal) {
           proposal.feats[i] = select.value;
-          help.textContent =
-            requirements(select.value).join(" · ") || "无已映射前置条件";
+          help.textContent = requirements(select.value).join(" · ");
           update();
         }
       });
@@ -372,6 +374,12 @@ function update() {
   if (op.level !== undefined) changes.push(`存档等级 → ${op.level}`);
   if (op.portrait !== undefined) changes.push(`头像 ID → ${op.portrait}`);
   if (repairAbilities) changes.push("补齐已有专长缺失的主动能力");
+  el("edit-summary").textContent = changes.length
+    ? `${changes.length} 项修改未导出`
+    : "未修改";
+  el("changes").querySelector("summary")!.textContent = changes.length
+    ? `修改记录（${changes.length}）`
+    : "修改记录";
   el("change-list").replaceChildren(
     ...(changes.length ? changes : ["尚未修改任何数值"]).map((text) => {
       const li = document.createElement("li");
@@ -410,6 +418,9 @@ async function load(file?: File) {
       : "";
     status.textContent = `已载入 ${file.name} · ${(file.size / 1024).toFixed(1)} KiB · ${next.feats.length} 项已识别专长`;
     status.className = "loaded";
+    el("dropzone").classList.add("compact");
+    el("dropzone").firstChild!.textContent = "更换存档";
+    document.querySelector(".upload-panel")!.classList.add("has-file");
     el("editor").hidden = false;
     renderStats();
     extraUI.render(true);
@@ -500,6 +511,7 @@ el("export").addEventListener("click", async () => {
       repairAbilities,
     });
     download(data, "global-respec.dat");
+    el("edit-summary").textContent = "当前修改已导出";
     const message = document.createElement("p");
     message.textContent =
       "已生成下载文件。请放入完整存档副本，并在游戏中核对角色面板。";
