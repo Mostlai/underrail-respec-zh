@@ -8,18 +8,19 @@ import {
 import type { Save, Proposal } from "./save";
 
 export const extendedMarkup = `
-  <details class="stat-panel extended-panel" id="inventory-panel"><summary>背包</summary>
+  <section class="stat-panel extended-panel" id="inventory-panel" role="tabpanel" aria-labelledby="tab-inventory" hidden><h2>背包</h2>
     <div class="table-toolbar"><input id="item-search" type="search" placeholder="搜索物品名称或路径" aria-label="搜索背包"><label><input type="checkbox" id="edit-items"> 允许修改背包（实验功能）</label></div>
     <div id="inventory-status" class="table-note"></div>
-    <div class="table-scroll"><table><thead><tr><th>槽位</th><th>物品</th><th>数量</th><th>品质</th><th>耐久 / 电量</th></tr></thead><tbody id="items"></tbody></table></div>
-    <details class="help"><summary>修改范围</summary><p>修改已有堆叠的数量和已识别组件的品质（1–300）。不新增、删除或更换物品，不修改装备属性。品质为 0 的组件保持原值；数量不代表游戏允许的单堆上限，改动后需在游戏中核对。耐久与电量仅供查看。</p><p>自制物品优先显示存档中的名称。未能识别的槽位原样保留。</p></details>
-  </details>
-  <details class="stat-panel extended-panel" id="faction-panel"><summary>阵营关系</summary>
+    <div class="table-scroll"><table><thead><tr><th>槽位</th><th>物品</th><th>数量</th><th>品质</th><th>耐久</th><th>电量</th></tr></thead><tbody id="items"></tbody></table></div>
+    <details class="help"><summary>修改范围</summary><p>修改已有堆叠的数量和已识别组件的品质（1–300）。不新增、删除或更换物品，不修改装备属性。品质为 0 的组件保持原值；数量不代表游戏允许的单堆上限，改动后需在游戏中核对。耐久和电量可独立修改；已知电量上限会限制输入，自制装备按其等级计算耐久上限。</p><p>自制物品优先显示存档中的名称。未能识别的槽位原样保留。</p></details>
+  </section>
+  <section class="stat-panel extended-panel" id="faction-panel" role="tabpanel" aria-labelledby="tab-faction" hidden><h2>阵营关系</h2>
     <div class="table-toolbar"><input id="faction-search" type="search" placeholder="搜索阵营名称或 ID" aria-label="搜索阵营"><label><input type="checkbox" id="edit-factions"> 允许修改关系（实验功能）</label></div>
     <div id="faction-status" class="table-note"></div>
     <div class="table-scroll"><table><thead><tr><th>阵营</th><th>对玩家的关系</th></tr></thead><tbody id="factions"></tbody></table></div>
-    <details class="help"><summary>关系修改限制</summary><p>仅修改阵营对玩家的显式关系：敌对、中立或友好。特殊值和带附加状态的记录只读。不会反向修改玩家关系、复活 NPC 或重置任务；剧情和地图中的 NPC 状态可能再次覆盖关系。</p></details>
-  </details>`;
+    <details class="help"><summary>关系修改限制</summary><p>仅修改阵营对玩家的显式关系：敌对、警惕、中立、友好或同盟。带附加状态的记录只读。不会反向修改玩家关系、复活 NPC 或重置任务；剧情和地图中的 NPC 状态可能再次覆盖关系。</p></details>
+    <h3>玩家的个人关系覆盖</h3><label class="experimental"><input id="edit-attitudes" type="checkbox"> 允许修改已有个人关系</label><p class="table-note">个人关系优先于阵营关系；仅修改已存在的覆盖记录。</p><div class="table-scroll"><table><thead><tr><th>阵营 ID</th><th>玩家态度</th></tr></thead><tbody id="personal-attitudes"></tbody></table></div>
+  </section>`;
 
 const el = <T extends HTMLElement = HTMLElement>(id: string) =>
   document.getElementById(id) as T;
@@ -49,7 +50,7 @@ export function extendedUI(
   }
   function numberCell(
     f: Editable | null,
-    kind: "stacks" | "qualities",
+    kind: "stacks" | "qualities" | "durability" | "batteries",
     slot: number,
     enabled: boolean,
     name: string,
@@ -64,7 +65,7 @@ export function extendedUI(
     input.type = "number";
     input.min = String(f.min);
     input.max = String(f.max);
-    input.step = "1";
+    input.step = f.type === 8 ? "1" : "any";
     input.value = String(proposal?.extra[kind][slot] ?? f.value);
     input.disabled =
       !enabled ||
@@ -72,7 +73,7 @@ export function extendedUI(
       (kind === "qualities" && f.value === 0);
     input.setAttribute(
       "aria-label",
-      `${name}${kind === "stacks" ? "数量" : "品质"}（槽位 ${slot}）`,
+      `${name}${{ stacks: "数量", qualities: "品质", durability: "耐久", batteries: "电量" }[kind]}（槽位 ${slot}）`,
     );
     input.addEventListener("input", () =>
       edit(
@@ -109,7 +110,24 @@ export function extendedUI(
           name,
           numberCell(item.stack, "stacks", item.slot, enabled, item.name),
           numberCell(item.quality, "qualities", item.slot, enabled, item.name),
-          textCell(`${fmt(item.durability)} / ${fmt(item.battery)}`),
+          item.durabilityField
+            ? numberCell(
+                item.durabilityField,
+                "durability",
+                item.slot,
+                enabled,
+                item.name,
+              )
+            : textCell(fmt(item.durability)),
+          item.batteryField
+            ? numberCell(
+                item.batteryField,
+                "batteries",
+                item.slot,
+                enabled,
+                item.name,
+              )
+            : textCell(fmt(item.battery)),
         );
         return row;
       }),
@@ -138,7 +156,7 @@ export function extendedUI(
         const td = document.createElement("td"),
           select = document.createElement("select");
         select.setAttribute("aria-label", `${f.id} 对玩家的关系`);
-        for (const value of new Set([f.relation.value, 0, 1, 2])) {
+        for (const value of new Set([f.relation.value, 0, 1, 2, 3, 4])) {
           const option = document.createElement("option");
           option.value = String(value);
           option.textContent = relationLabel(value);

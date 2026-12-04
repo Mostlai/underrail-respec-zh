@@ -1,4 +1,12 @@
 import {
+  readCharacter,
+  emptyCharacter,
+  numericField,
+  readNumber,
+  writeNumber,
+  type Character,
+} from "./character";
+import {
   isArray,
   isObject,
   member,
@@ -27,6 +35,8 @@ export type Item = {
   quality: Editable | null;
   durability: number | null;
   battery: number | null;
+  durabilityField: Editable | null;
+  batteryField: Editable | null;
 };
 export type Faction = {
   id: string;
@@ -40,11 +50,15 @@ export type Extended = {
   factions: Faction[];
   factionCount: number;
   errors: string[];
+  character: Character;
 };
 export type ExtraProposal = {
   stacks: Record<string, number>;
   qualities: Record<string, number>;
   relations: Record<string, number>;
+  scalars: Record<string, number>;
+  durability: Record<string, number>;
+  batteries: Record<string, number>;
 };
 export const factionName = (f: Faction) =>
   (factionNames as Record<string, string>)[f.id] ?? f.name;
@@ -55,7 +69,7 @@ export const normalizePath = (path: string) =>
     .replace(/\.item$/i, "")
     .toLowerCase();
 export const relationLabel = (value: number) =>
-  ({ 0: "敌对", 1: "中立", 2: "友好", 3: "同盟", 4: "特殊" })[value] ??
+  ({ 0: "敌对", 1: "警惕", 2: "中立", 3: "友好", 4: "同盟" })[value] ??
   `未知（${value}）`;
 const numeric = (value: Value | undefined) =>
   typeof value === "number" && Number.isFinite(value) ? value : null;
@@ -74,14 +88,16 @@ const field = (
 function definition(
   graph: Graph,
   value: Value | undefined,
-): { path: string; name?: string } | undefined {
+):
+  | { path: string; name?: string; object?: import("./nrbf").NObject }
+  | undefined {
   for (let depth = 0; depth < 8; depth++) {
     const o = resolve(graph, value);
     if (typeof o === "string") return { path: o };
     if (!isObject(o)) return;
     const name = member(graph, o, "I:N");
     if (typeof name === "string" && name)
-      return { path: `custom:${o.name}`, name };
+      return { path: `custom:${o.name}`, name, object: o };
     value = o.fields.get("LIDP:P")?.value ?? o.fields.get("IIDP:D")?.value;
   }
 }
@@ -117,10 +133,23 @@ function inventory(graph: Graph): { items: Item[]; inventoryCount: number } {
     const stack = field(item.fields.get("II:S"), 1, 999999);
     const stackable =
       (stack?.value ?? 0) > 1 || /^(currency|ammo)\\/i.test(path);
-    if (stack && !stackable) stack.max = stack.value;
+    const maxStack = def.object ? member(graph, def.object, "I:MS") : undefined;
+    if (stack && typeof maxStack === "number" && maxStack > 0)
+      stack.max = maxStack;
+    else if (stack && !stackable) stack.max = stack.value;
     const quality =
       item.name === "CII" ? field(item.fields.get("CII:QL"), 0, 300) : null;
     if (quality && quality.value > 0) quality.min = 1;
+    const batteryCapacity = numeric(member(graph, item, "II:MB"));
+    const durabilityValue = numeric(member(graph, item, "II:D"));
+    const level = def.object ? numeric(member(graph, def.object, "I:L")) : null;
+    const durable =
+      def.object && ["WI", "ASI", "HI", "BI", "SEI"].includes(def.object.name);
+    const durabilityMax =
+      durable && level !== null
+        ? (level > 0 ? 120 + 60 * level + 30 * Math.max(0, level - 5) : 200) *
+          ([9, 10].includes(Number(member(graph, def.object, "WI:WT"))) ? 2 : 1)
+        : null;
     items.push({
       slot,
       objectId: item.id,
@@ -133,6 +162,20 @@ function inventory(graph: Graph): { items: Item[]; inventoryCount: number } {
       quality,
       durability: numeric(member(graph, item, "II:D")),
       battery: numeric(member(graph, item, "II:B")),
+      durabilityField:
+        durabilityMax !== null ||
+        ["WII", "ASII", "HII", "BII", "SEII"].includes(item.name) ||
+        (durabilityValue ?? 0) > 0
+          ? numericField(
+              item.fields.get("II:D"),
+              0,
+              durabilityMax ?? Math.max(100000, durabilityValue ?? 0),
+            )
+          : null,
+      batteryField:
+        batteryCapacity && batteryCapacity > 0
+          ? numericField(item.fields.get("II:B"), 0, batteryCapacity)
+          : null,
     });
   }
   return { items, inventoryCount: count };
@@ -189,9 +232,16 @@ function factions(graph: Graph): { factions: Faction[]; factionCount: number } {
     if (!id || id !== repeatedId || seen.has(id))
       throw new Error("阵营标识重复或不匹配");
     seen.add(id);
-    // Both reference saves exhaust FS1:D exactly with this fixed framing.
+    // The final metadata boolean controls an optional float in newer faction records.
     need(19);
+    const hasFloat = data[p + 18];
+    if (hasFloat > 1 || data[p + 4] > 1 || data[p + 17] > 1)
+      throw new Error("阵营元数据无效");
     p += 19;
+    if (hasFloat) {
+      need(4);
+      p += 4;
+    }
     const count = i32();
     if (count < 0 || count > 10000) throw new Error("阵营关系数量无效");
     const targets = new Set<string>();
@@ -206,7 +256,7 @@ function factions(graph: Graph): { factions: Faction[]; factionCount: number } {
         rows.push({
           id,
           name,
-          relation: { value, offset, type: 8, min: 0, max: 2 },
+          relation: { value, offset, type: 8, min: 0, max: 4 },
           extra,
         });
     }
@@ -227,6 +277,7 @@ export function readExtended(
     factions: [],
     factionCount: 0,
     errors: [],
+    character: emptyCharacter(),
   };
   let graph: Graph;
   try {
@@ -237,6 +288,7 @@ export function readExtended(
     );
     return out;
   }
+  out.character = readCharacter(graph);
   try {
     Object.assign(out, inventory(graph));
   } catch (error) {
@@ -258,6 +310,9 @@ export const extraInitial = (): ExtraProposal => ({
   stacks: {},
   qualities: {},
   relations: {},
+  scalars: {},
+  durability: {},
+  batteries: {},
 });
 export function extraFields(
   extra: Extended,
@@ -271,11 +326,22 @@ export function extraFields(
         .filter((i) => i.quality)
         .map((i) => [String(i.slot), i.quality!]),
     ),
+    scalars: new Map(extra.character.scalars.map((s) => [s.id, s.field])),
+    durability: new Map(
+      extra.items
+        .filter((i) => i.durabilityField)
+        .map((i) => [String(i.slot), i.durabilityField!]),
+    ),
+    batteries: new Map(
+      extra.items
+        .filter((i) => i.batteryField)
+        .map((i) => [String(i.slot), i.batteryField!]),
+    ),
     relations: new Map(
       extra.factions
         .filter(
           (f) =>
-            f.extra === -1 && f.relation.value >= 0 && f.relation.value <= 2,
+            f.extra === -1 && f.relation.value >= 0 && f.relation.value <= 4,
         )
         .map((f) => [f.id, f.relation]),
     ),
@@ -284,7 +350,7 @@ export function extraFields(
 export function validateExtra(extra: Extended, proposal: ExtraProposal) {
   const fields = extraFields(extra),
     errors: string[] = [];
-  for (const kind of ["stacks", "qualities", "relations"] as const) {
+  for (const kind of Object.keys(fields) as (keyof ExtraProposal)[]) {
     for (const [id, value] of Object.entries(proposal[kind])) {
       const f = fields[kind].get(id);
       if (!f) {
@@ -294,9 +360,14 @@ export function validateExtra(extra: Extended, proposal: ExtraProposal) {
         continue;
       }
       if (value === f.value) continue;
-      if (!Number.isInteger(value) || value < f.min || value > f.max)
+      if (
+        !Number.isFinite(value) ||
+        (f.type === 8 && !Number.isInteger(value)) ||
+        value < f.min ||
+        value > f.max
+      )
         errors.push(
-          `${kind === "stacks" ? "物品数量" : kind === "qualities" ? "组件品质" : "阵营关系"}必须是 ${f.min}–${f.max} 的整数（${id}）。`,
+          `${{ stacks: "物品数量", qualities: "组件品质", relations: "阵营关系", scalars: "角色或收集数值", durability: "物品耐久", batteries: "物品电量" }[kind]}必须是 ${f.min}–${f.max} 范围内的${f.type === 8 ? "整数" : "有效数值"}（${id}）。`,
         );
       if (kind === "qualities" && f.value === 0 && value !== 0)
         errors.push(`槽位 ${id} 的组件没有有效品质，不能增加品质。`);
@@ -313,13 +384,15 @@ export function applyExtra(
   if (errors.length) throw new Error(errors.join("\n"));
   const fields = extraFields(extra),
     view = new DataView(payload.buffer, payload.byteOffset, payload.byteLength);
-  for (const kind of ["stacks", "qualities", "relations"] as const)
+  for (const kind of Object.keys(fields) as (keyof ExtraProposal)[])
     for (const [id, value] of Object.entries(proposal[kind])) {
       const f = fields[kind].get(id)!;
       if (value === f.value) continue;
-      if (view.getInt32(f.offset, true) !== f.value)
-        throw new Error("待修改字段与原存档不匹配");
-      view.setInt32(f.offset, value, true);
+      writeNumber(view, f, value);
+      if (kind === "scalars")
+        for (const mirror of extra.character.scalars.find((s) => s.id === id)
+          ?.same ?? [])
+          writeNumber(view, mirror, value);
     }
 }
 export function checkExtra(
@@ -332,23 +405,32 @@ export function checkExtra(
     before.inventoryCount !== after.inventoryCount ||
     before.factionCount !== after.factionCount ||
     before.items.length !== after.items.length ||
-    before.factions.length !== after.factions.length
+    before.factions.length !== after.factions.length ||
+    before.character.scalars.length !== after.character.scalars.length ||
+    JSON.stringify(before.character.blueprints) !==
+      JSON.stringify(after.character.blueprints) ||
+    JSON.stringify(before.character.variables) !==
+      JSON.stringify(after.character.variables)
   )
     return false;
   const oldFields = extraFields(before),
     newFields = extraFields(after);
-  for (const kind of ["stacks", "qualities", "relations"] as const)
+  for (const kind of Object.keys(oldFields) as (keyof ExtraProposal)[])
     for (const [id, f] of oldFields[kind]) {
       if (newFields[kind].get(id)?.value !== (proposal[kind][id] ?? f.value))
         return false;
     }
+  for (const scalar of after.character.scalars)
+    if (scalar.same.some((f) => f.value !== scalar.field.value)) return false;
   return (
     before.items.every(
       (item, i) =>
         item.path === after.items[i].path &&
         item.objectId === after.items[i].objectId &&
-        item.durability === after.items[i].durability &&
-        item.battery === after.items[i].battery,
+        (proposal.durability[item.slot] ?? item.durability) ===
+          after.items[i].durability &&
+        (proposal.batteries[item.slot] ?? item.battery) ===
+          after.items[i].battery,
     ) &&
     before.factions.every(
       (f, i) =>

@@ -1,3 +1,6 @@
+import { version } from "../package.json";
+import { tabsMarkup, initTabs } from "./tabs";
+import { characterMarkup, characterUI } from "./character-ui";
 import { extendedMarkup, extendedUI } from "./extended-ui";
 import { relationLabel } from "./extended";
 import "./style.css";
@@ -20,7 +23,7 @@ import {
 const root = document.querySelector<HTMLDivElement>("#app")!;
 root.innerHTML = `
   <main>
-    <header><h1>Underrail 洗点<span class="version-badge" title="当前版本">v1.0.2</span></h1><a href="https://github.com/Mostlai/underrail-respec-zh" target="_blank" rel="noopener noreferrer">GitHub</a></header>
+    <header><h1>Underrail 存档编辑器<span class="version-badge" title="当前版本">v${version}</span></h1><a href="https://github.com/Mostlai/underrail-respec-zh" target="_blank" rel="noopener noreferrer">GitHub</a></header>
     <section class="upload-panel">
       <label class="dropzone" id="dropzone">选择 global.dat<input id="file" type="file" accept=".dat" aria-label="选择 global.dat 存档文件"></label>
       <div id="file-status" role="status" aria-live="polite"></div>
@@ -28,9 +31,13 @@ root.innerHTML = `
     </section>
     <section id="editor" hidden>
       <div class="budget-bar"><label class="level-label">角色等级 <input id="level" type="number" min="1" max="30" step="1" placeholder="1–30" inputmode="numeric"></label><div><span>属性待分配</span><strong id="attr-left">0</strong></div><div><span>技能待分配</span><strong id="skill-left">0</strong></div><div><span>技能上限</span><strong id="skill-cap">—</strong></div><label class="unlock-skills"><input id="unlock-skills" type="checkbox"> 解禁技能点校验</label><button id="reset">还原修改</button></div>
-      <section class="stat-panel"><h2>基础属性</h2><div id="attributes" class="attributes-grid"></div></section>
+      ${tabsMarkup}
+      <section id="stats-panel" role="tabpanel" aria-labelledby="tab-stats"><section class="stat-panel"><h2>基础属性</h2><div id="attributes" class="attributes-grid"></div></section>
       <section class="stat-panel"><h2>技能</h2><div id="skills" class="skills-grid"></div></section>
-      <section class="stat-panel"><div class="section-title"><h2>专长</h2><label class="experimental"><input id="experimental" type="checkbox"> 允许替换（实验功能）</label></div><div id="feats" class="feats-grid"></div><details class="help"><summary>专长替换限制</summary><p>仅替换现有槽位，不增减数量。特殊专长和灵能解锁受保护，专精点不支持修改。部分内部 ID 来自上游推断，尚未完成全专长游戏实测；替换可能无法更新专长在其他位置的关联状态。</p><p>前置条件可能不覆盖全部剧情、装备及专精限制。未识别内容原样保留。</p></details></section>
+      </section>
+      ${characterMarkup}
+      <section id="feats-panel" role="tabpanel" aria-labelledby="tab-feats" hidden><section class="stat-panel"><div class="section-title"><h2>专长</h2><label class="experimental"><input id="experimental" type="checkbox"> 允许替换（实验功能）</label></div><div id="feats" class="feats-grid"></div><details class="help"><summary>专长替换限制</summary><p>仅替换现有槽位，不增减数量。特殊专长和灵能解锁受保护；已有专精可在下方修改。按实际 ID 替换并同步主动能力，仍未完成所有专长的游戏内实测。</p><p>前置条件可能不覆盖全部剧情、装备及专精限制。未识别内容原样保留。</p></details></section>
+      <label class="experimental"><input id="unlock-feats" type="checkbox"> 解禁专长校验</label><label class="experimental"><input id="repair-abilities" type="checkbox"> 补齐已有专长缺失的主动能力</label><p class="table-note">替换会同步主动攻击与能力。解禁仅跳过前置要求，仍禁止重复、未知 ID 和灵能解锁类特殊专长。</p><h2>已有专精</h2><label class="experimental"><input id="edit-specs" type="checkbox"> 允许修改已有专精</label><div id="specs" class="character-grid"></div></section>
       ${extendedMarkup}
       <section class="export-panel"><div id="validation" role="status" aria-live="polite"></div><details id="changes"><summary>修改记录</summary><ul id="change-list"></ul></details><div class="export-actions"><button id="backup">下载原文件</button><button id="export" class="primary" disabled>下载修改后的存档</button></div></section>
     </section>
@@ -44,8 +51,12 @@ let save: Save | undefined;
 let proposal: Proposal | undefined;
 let enabledFeats = false;
 let unlockSkillChecks = false;
+let unlockFeatChecks = false;
+let repairAbilities = false;
 let loading = false;
 let exporting = false;
+const selectTab = initTabs();
+const charUI = characterUI(() => ({ save, proposal }), update);
 const extraUI = extendedUI(() => ({ save, proposal }), update);
 const total = (values: number[]) => values.reduce((a, b) => a + b, 0);
 
@@ -150,6 +161,7 @@ function renderStats() {
   );
   renderFeats();
   extraUI.render();
+  charUI.render();
 }
 
 function renderFeats() {
@@ -164,8 +176,7 @@ function renderFeats() {
       label.title = `${feat.name}\n${requirements(feat.name).join("；")}`;
       const select = document.createElement("select");
       select.id = label.htmlFor;
-      select.disabled =
-        !enabledFeats || !canReplace(feat.name) || feat.writable === false;
+      select.disabled = !enabledFeats || !canReplace(feat.name);
       select.hidden = !enabledFeats;
       for (const name of [
         feat.name,
@@ -222,6 +233,8 @@ function update() {
       : "—";
   const errors = validate(save, proposal, {
     unlockSkills: unlockSkillChecks,
+    unlockFeats: unlockFeatChecks,
+    repairAbilities,
   });
   const validation = el("validation");
   validation.replaceChildren();
@@ -278,6 +291,23 @@ function update() {
         `${faction.name} → 玩家：${relationLabel(faction.relation.value)} → ${relationLabel(value)}`,
       );
   }
+  for (const scalar of save.extended.character.scalars) {
+    const value = proposal.extra.scalars[scalar.id];
+    if (value !== undefined && value !== scalar.field.value)
+      changes.push(`${scalar.name}：${scalar.field.value} → ${value}`);
+  }
+  for (const item of save.extended.items)
+    for (const [kind, label, value] of [
+      ["durability", "耐久", item.durability],
+      ["batteries", "电量", item.battery],
+    ] as const) {
+      const next = proposal.extra[kind][item.slot];
+      if (next !== undefined && next !== value)
+        changes.push(
+          `${item.name}（槽位 ${item.slot}）${label}：${value} → ${next}`,
+        );
+    }
+  if (repairAbilities) changes.push("补齐已有专长缺失的主动能力");
   el("change-list").replaceChildren(
     ...(changes.length ? changes : ["尚未修改任何数值"]).map((text) => {
       const li = document.createElement("li");
@@ -303,6 +333,12 @@ async function load(file?: File) {
     save = next;
     proposal = initialProposal(next);
     enabledFeats = false;
+    unlockSkillChecks = false;
+    unlockFeatChecks = false;
+    repairAbilities = false;
+    for (const id of ["unlock-skills", "unlock-feats", "repair-abilities"])
+      el<HTMLInputElement>(id).checked = false;
+    selectTab("stats");
     el<HTMLInputElement>("experimental").checked = false;
     el<HTMLInputElement>("level").value = "";
     status.textContent = `已载入 ${file.name} · ${(file.size / 1024).toFixed(1)} KiB · ${next.feats.length} 项已识别专长`;
@@ -310,6 +346,7 @@ async function load(file?: File) {
     el("editor").hidden = false;
     renderStats();
     extraUI.render(true);
+    charUI.render(true);
   } catch (error) {
     status.className = "error";
     status.textContent =
@@ -357,6 +394,14 @@ el<HTMLInputElement>("unlock-skills").addEventListener("change", (event) => {
   unlockSkillChecks = (event.target as HTMLInputElement).checked;
   update();
 });
+el<HTMLInputElement>("unlock-feats").addEventListener("change", (event) => {
+  unlockFeatChecks = (event.target as HTMLInputElement).checked;
+  update();
+});
+el<HTMLInputElement>("repair-abilities").addEventListener("change", (event) => {
+  repairAbilities = (event.target as HTMLInputElement).checked;
+  update();
+});
 el("reset").addEventListener("click", () => {
   if (!save || !proposal) return;
   const level = proposal.level;
@@ -364,6 +409,12 @@ el("reset").addEventListener("click", () => {
   proposal.level = level;
   renderStats();
   extraUI.render(true);
+  charUI.render(true);
+  unlockSkillChecks = false;
+  unlockFeatChecks = false;
+  repairAbilities = false;
+  for (const id of ["unlock-skills", "unlock-feats", "repair-abilities"])
+    el<HTMLInputElement>(id).checked = false;
   update();
 });
 el("backup").addEventListener("click", () => {
@@ -376,6 +427,8 @@ el("export").addEventListener("click", async () => {
   try {
     const data = await writeSave(save, structuredClone(proposal), {
       unlockSkills: unlockSkillChecks,
+      unlockFeats: unlockFeatChecks,
+      repairAbilities,
     });
     download(data, "global-respec.dat");
     const message = document.createElement("p");
@@ -390,6 +443,10 @@ el("export").addEventListener("click", async () => {
     el<HTMLButtonElement>("export").disabled =
       !save ||
       !proposal ||
-      validate(save, proposal, { unlockSkills: unlockSkillChecks }).length > 0;
+      validate(save, proposal, {
+        unlockSkills: unlockSkillChecks,
+        unlockFeats: unlockFeatChecks,
+        repairAbilities,
+      }).length > 0;
   }
 });

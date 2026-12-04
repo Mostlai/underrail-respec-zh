@@ -4,7 +4,7 @@
 
 - 项目：<https://github.com/MotionCorrect/underrail-respec-editor>
 - 参考提交：`8077cb3910ba6e0370d5ccb742eadcd12db336c2`
-- 许可证：MIT，版权声明保存在根目录 `LICENSE`。
+- 许可证：MIT，版权声明保存在 `licenses/upstream-editor-MIT.txt`。
 - 改编：`save_tool.py` 的属性/技能定位、头部保留与数值加值策略；`web_app.py` 的专长记录定位及变长 ID 替换策略。
 - 数据：`feat_ids.json`、`feat_rules.json` 与两份公开参考存档。上游规则来源为 Underrail Wiki；部分专长 ID 为推断值，继承其限制。
 - `tests/fixtures/expected.json` 使用上游 Python `Save` 实现独立读取生成，用于验证 TypeScript 移植结果。
@@ -36,3 +36,13 @@
 ## 游戏
 
 Underrail 为 Stygian Software 的游戏。此工具不包含游戏资产，不是官方产品。
+
+## Chromdioxyde 参考实现（v1.1.0）
+
+- 项目：<https://github.com/Chromdioxyde/underrail-save-editor>
+- 参考提交：`b7f0ca94613d3f19e702440e4dd19861c872f8f9`
+- Copyright (C) Chromdioxyde，GPL-3.0-or-later。整合后的本项目自 v1.1.0 按 GPL-3.0-or-later 发布，完整许可证见根目录 LICENSE。之前的 MIT 文件保留原版权声明。
+- `src/data/feat_catalog.json` 改编自参考项目的 `data/feat_requirements.json` 与 `data/feat_abilities.json`，包含实际专长 ID、能力授予与排序、专精上限和前置条件。未打包游戏描述、图标、字体或可执行文件。
+- `src/capabilities.ts`、`src/feat-rules.ts`、角色字段及阵营可选浮点读取按其文档和实现重新表达为浏览器端函数。
+- 能力修改采用按字段补丁：更新专长字符串、重定向能力 SortedList 的 keys/values，追加新 CR/数组并更新 \_size/version。不会修改被其他记录共享的字符串。
+- 这不是完整游戏模拟；专长可能涉及主动能力之外的其他效果，所有改动仍应在完整存档副本中实测。

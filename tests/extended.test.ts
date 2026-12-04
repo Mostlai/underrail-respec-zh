@@ -132,8 +132,8 @@ test("bad quantities, qualities, faction codes and unknown IDs cannot be exporte
     ["stacks", "0", 1000000],
     ["stacks", "99999", 5],
     ["qualities", String(component.slot), 301],
-    ["relations", "campHathor", 3],
-    ["relations", "campHathor", 4],
+    ["relations", "campHathor", -1],
+    ["relations", "campHathor", 5],
     ["relations", "nonexistent", 2],
     ["relations", "playerHouse", 2],
   ] as const) {

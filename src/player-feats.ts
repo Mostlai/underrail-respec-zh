@@ -1,3 +1,4 @@
+import catalog from "./data/feat_catalog.json" with { type: "json" };
 import { isArray, isObject, member, type Graph, type Value } from "./nrbf";
 
 export type FeatSlot = {
@@ -7,6 +8,7 @@ export type FeatSlot = {
   writable: boolean;
 };
 export const FEAT_ALIASES: Record<string, string> = {
+  ...catalog.aliases,
   opportunist: "Opportunist",
 };
 

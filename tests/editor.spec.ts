@@ -19,7 +19,7 @@ test("local upload, balanced edit and download work without sending any save dat
   });
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "Underrail 洗点",
+    "Underrail 存档编辑器",
   );
   await page.screenshot({
     path: info.outputPath("landing.png"),
@@ -92,6 +92,7 @@ test("experimental feat replacement requires opt-in and can be reset", async ({
 }) => {
   await page.goto("/");
   await page.getByLabel("选择 global.dat 存档文件").setInputFiles(path);
+  await page.getByRole("tab", { name: "专长与专精", exact: true }).click();
   const feat = page.getByLabel("高速代谢", { exact: true });
   await expect(feat).toBeHidden();
   await page.getByLabel("允许替换", { exact: false }).check();
@@ -120,7 +121,7 @@ test("inventory and faction edits export together without requiring a character 
     .setInputFiles(
       fileURLToPath(new URL("./fixtures/assault_global.dat", import.meta.url)),
     );
-  await page.locator("#inventory-panel > summary").click();
+  await page.getByRole("tab", { name: "背包", exact: true }).click();
   await expect(page.locator("#inventory-status")).toContainText(
     "已识别 121 项",
   );
@@ -131,7 +132,7 @@ test("inventory and faction edits export together without requiring a character 
   await page.getByLabel("搜索背包").fill("rathoundleather");
   const quality = page.locator('#items input[aria-label$="品质（槽位 40）"]');
   await quality.fill("150");
-  await page.locator("#faction-panel > summary").click();
+  await page.getByRole("tab", { name: "阵营", exact: true }).click();
   await page.getByLabel("搜索阵营").fill("campHathor");
   const relation = page.getByLabel("campHathor 对玩家的关系", { exact: true });
   await expect(relation).toBeDisabled();
@@ -167,4 +168,100 @@ test("inventory and faction edits export together without requiring a character 
       () => document.documentElement.scrollWidth <= window.innerWidth,
     ),
   ).toBe(true);
+});
+
+test("tabs isolate content, preserve cross-tab edits, and support keyboard navigation", async ({
+  page,
+}, info) => {
+  await page.goto("/");
+  await page.getByLabel("选择 global.dat 存档文件").setInputFiles(path);
+  await expect(
+    page.getByRole("tabpanel", { name: "属性与技能", exact: true }),
+  ).toBeVisible();
+  await expect(page.locator("#character-panel")).toBeHidden();
+  await page.getByLabel("角色等级", { exact: true }).fill("12");
+  await page.getByRole("button", { name: "减少力量", exact: true }).click();
+  await page.getByRole("button", { name: "增加灵巧", exact: true }).click();
+  await page.getByRole("tab", { name: "角色", exact: true }).click();
+  await expect(page.locator("#stats-panel")).toBeHidden();
+  await page.getByLabel("允许修改角色数值", { exact: true }).check();
+  await page.getByLabel("经验", { exact: true }).fill("30000");
+  await page.getByLabel("未分配专长点", { exact: true }).fill("2");
+  await page.getByRole("tab", { name: "专长与专精", exact: true }).click();
+  await page.getByLabel("允许替换（实验功能）", { exact: true }).check();
+  await page.getByLabel("高速代谢", { exact: true }).selectOption("Blitz");
+  await expect(
+    page.getByRole("button", { name: "下载修改后的存档" }),
+  ).toBeDisabled();
+  await page.getByLabel("解禁专长校验", { exact: true }).check();
+  await expect(
+    page.getByRole("button", { name: "下载修改后的存档" }),
+  ).toBeEnabled();
+  await page.screenshot({
+    path: info.outputPath("tabs-feats.png"),
+    fullPage: true,
+  });
+  await page.getByRole("tab", { name: "属性与技能", exact: true }).click();
+  await expect(page.locator("#attributes-0")).toHaveValue("6");
+  const pending = page.waitForEvent("download");
+  await page.getByRole("button", { name: "下载修改后的存档" }).click();
+  const downloaded = await pending,
+    checked = await readSave(
+      new Uint8Array(await readFile((await downloaded.path())!)),
+    );
+  expect(checked.attributes[0].base).toBe(6);
+  expect(
+    checked.extended.character.scalars.find((s) => s.id === "PC1:E")!.field
+      .value,
+  ).toBe(30000);
+  expect(
+    checked.extended.character.scalars.find((s) => s.id === "PC1:FC")!.field
+      .value,
+  ).toBe(2);
+  expect(checked.feats.some((f) => f.name === "Blitz")).toBe(true);
+  const { readCapabilities } = await import("../src/capabilities");
+  expect(readCapabilities(checked.payload).Abilities).toContain("blitz");
+  await page.getByRole("tab", { name: "属性与技能", exact: true }).focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(
+    page.getByRole("tab", { name: "角色", exact: true }),
+  ).toHaveAttribute("aria-selected", "true");
+  await page.keyboard.press("End");
+  await expect(
+    page.getByRole("tab", { name: "世界记录", exact: true }),
+  ).toHaveAttribute("aria-selected", "true");
+  await page.getByLabel("搜索世界记录").fill("SelectedBlueprint");
+  await expect(page.locator("#variables")).toContainText("SelectedBlueprint");
+  expect(await page.locator('[role="tabpanel"]:visible').count()).toBe(1);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBe(true);
+});
+
+test("skill unlock survives tab changes and all unlock toggles reset for a new file", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByLabel("选择 global.dat 存档文件").setInputFiles(path);
+  await page.getByLabel("角色等级", { exact: true }).fill("12");
+  await page.getByLabel("解禁技能点校验", { exact: true }).check();
+  await page.locator("#skills-0").fill("300");
+  await expect(
+    page.getByRole("button", { name: "下载修改后的存档" }),
+  ).toBeEnabled();
+  await page.getByRole("tab", { name: "专长与专精", exact: true }).click();
+  await page.getByLabel("解禁专长校验", { exact: true }).check();
+  await page.getByRole("tab", { name: "属性与技能", exact: true }).click();
+  await expect(page.locator("#skills-0")).toHaveValue("300");
+  await page.getByLabel("选择 global.dat 存档文件").setInputFiles(path);
+  await expect(
+    page.getByLabel("解禁技能点校验", { exact: true }),
+  ).not.toBeChecked();
+  await expect(page.locator("#skills-0")).toHaveValue("0");
+  await page.getByRole("tab", { name: "专长与专精", exact: true }).click();
+  await expect(
+    page.getByLabel("解禁专长校验", { exact: true }),
+  ).not.toBeChecked();
 });

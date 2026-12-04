@@ -1,3 +1,6 @@
+import { binaryRules, featProblems } from "./feat-rules";
+import { knownPsi } from "./capabilities";
+import { replaceFeats, featCatalog } from "./capabilities";
 import { parseGraph, type Graph } from "./nrbf";
 import { playerFeats, FEAT_ALIASES } from "./player-feats";
 import {
@@ -80,6 +83,7 @@ export type Save = {
   skills: Stat[];
   feats: Feat[];
   extended: Extended;
+  psi: string[];
 };
 export type Proposal = {
   attributes: number[];
@@ -234,6 +238,7 @@ export function parsePayload(
     skills,
     feats,
     extended: readExtended(payload, graph),
+    psi: graph ? knownPsi(graph) : [],
   };
 }
 
@@ -269,9 +274,10 @@ export const initialProposal = (save: Save): Proposal => ({
 
 // Quest, psi unlocks and special feats may carry state outside the serialized feat slot.
 export const canReplace = (name: string) =>
-  name !== "Psi Empathy" &&
-  name !== "Advanced Psi Empathy" &&
-  Boolean(RULES[name]?.raw_requirements?.length);
+  Boolean(FEAT_IDS[name]) &&
+  !["Psi Empathy", "Advanced Psi Empathy"].includes(name) &&
+  ((featCatalog.selectable as Record<string, boolean>)[name] === true ||
+    Boolean(RULES[name]?.raw_requirements?.length));
 export const replacementNames = Object.keys(FEAT_IDS)
   .filter(canReplace)
   .sort((a, b) => zh(a).localeCompare(zh(b), "zh-CN"));
@@ -293,8 +299,10 @@ export function requirements(name: string): string[] {
 }
 
 export interface ValidateOptions {
-  /** 解禁技能点校验：跳过「技能点总数与原存档一致」和「等级技能上限」两条检查。 */
+  // Skill budgets can be bypassed explicitly while binary field limits remain enforced.
   unlockSkills?: boolean;
+  unlockFeats?: boolean;
+  repairAbilities?: boolean;
 }
 
 export function validate(
@@ -311,6 +319,19 @@ export function validate(
   )
     return ["记录数量不匹配，无法导出。"];
   const extraErrors = validateExtra(save.extended, proposal.extra);
+  for (const spec of save.extended.character.scalars.filter(
+    (s) => s.group === "specs",
+  )) {
+    const parent = (featCatalog.specs as Record<string, { feat: string }>)[
+      spec.name
+    ]?.feat;
+    if (
+      (proposal.extra.scalars[spec.id] ?? spec.field.value) > 0 &&
+      parent &&
+      !feats.some((name) => FEAT_IDS[name] === parent)
+    )
+      extraErrors.push(`专精 ${spec.name} 仍有点数，不能移除对应专长。`);
+  }
   const characterUnchanged =
     attributes.every((v, i) => v === save.attributes[i].base) &&
     skills.every((v, i) => v === save.skills[i].base) &&
@@ -318,9 +339,18 @@ export function validate(
   const extraChanged = Object.values(proposal.extra).some(
     (values) => Object.keys(values).length > 0,
   );
-  if (characterUnchanged && extraChanged) return extraErrors;
+  if (characterUnchanged && (extraChanged || options.repairAbilities))
+    return extraErrors;
   errors.push(...extraErrors);
-  if (!Number.isInteger(level) || level < 1 || level > 30)
+  const psi = save.psi;
+  const onlyUnlockedFeats =
+    options.unlockFeats &&
+    attributes.every((v, i) => v === save.attributes[i].base) &&
+    skills.every((v, i) => v === save.skills[i].base);
+  if (
+    !onlyUnlockedFeats &&
+    (!Number.isInteger(level) || level < 1 || level > 30)
+  )
     errors.push(
       "请填写角色的真实等级（1–30），用于检查技能上限；此处不会修改角色等级。",
     );
@@ -356,13 +386,36 @@ export function validate(
     }
     if (
       name !== save.feats[i].name &&
-      (!canReplace(name) ||
-        !canReplace(save.feats[i].name) ||
-        save.feats[i].writable === false)
+      (!canReplace(name) || !canReplace(save.feats[i].name))
     )
       errors.push(
         `${zh(save.feats[i].name)}不能替换为${zh(name)}：特殊专长受保护。`,
       );
+    if (options.unlockFeats) return;
+    if (binaryRules[name]) {
+      const problems = featProblems(
+        name,
+        attrMap,
+        skillMap,
+        level,
+        feats.map((n) => FEAT_IDS[n]).filter(Boolean),
+        psi,
+        zh,
+        Object.fromEntries(Object.entries(FEAT_IDS).map(([n, id]) => [id, n])),
+        Object.fromEntries(
+          save.attributes.map((s, i) => [
+            s.name,
+            s.effective + attributes[i] - s.base,
+          ]),
+        ),
+        Object.fromEntries(
+          save.skills.map((s, i) => [s.name, s.effective + skills[i] - s.base]),
+        ),
+      );
+      if (problems.length)
+        errors.push(`${zh(name)}不满足前置条件：${problems.join("；")}。`);
+      return;
+    }
     const rule = RULES[name];
     if (!rule) return;
     const failed =
@@ -392,7 +445,7 @@ export async function writeSave(
 ) {
   const errors = validate(save, proposal, options);
   if (errors.length) throw new Error(errors.join("\n"));
-  let payload = save.payload.slice();
+  let payload: Uint8Array = save.payload.slice();
   const view = new DataView(payload.buffer);
   for (const [records, values] of [
     [save.attributes, proposal.attributes],
@@ -408,22 +461,13 @@ export async function writeSave(
     });
   }
   applyExtra(payload, save.extended, proposal.extra);
-  // Descending offsets keep earlier records valid when replacement IDs differ in length.
-  for (const { feat: old, index: i } of save.feats
-    .map((feat, index) => ({ feat, index }))
-    .sort((a, b) => b.feat.offset - a.feat.offset)) {
-    if (proposal.feats[i] === old.name) continue;
-    const newId = FEAT_IDS[proposal.feats[i]];
-    const next = new Uint8Array(payload.length - old.id.length + newId.length);
-    next.set(payload.subarray(0, old.offset));
-    next[old.offset - 1] = newId.length;
-    next.set(encoder.encode(newId), old.offset);
-    next.set(
-      payload.subarray(old.offset + old.id.length),
-      old.offset + newId.length,
-    );
-    payload = next;
-  }
+  payload = replaceFeats(
+    payload,
+    save.feats,
+    proposal.feats,
+    FEAT_IDS,
+    options.repairAbilities,
+  );
   // Reparse the output before it can be offered for download.
   const checked = parsePayload(save.header, payload);
   if (

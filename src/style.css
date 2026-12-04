@@ -467,3 +467,93 @@ td select {
     min-width: 400px;
   }
 }
+.editor-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  border-bottom: 1px solid #43474e;
+  margin: 18px 0 0;
+}
+.editor-tabs button {
+  border: 0;
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  padding: 10px 14px;
+  color: #a5abb2;
+}
+.editor-tabs button[aria-selected="true"] {
+  color: #f0f3f6;
+  border-bottom-color: #b7c8df;
+}
+[role="tabpanel"] {
+  padding-top: 20px;
+}
+[role="tabpanel"] > h2 {
+  margin-top: 0;
+}
+#stats-panel {
+  padding-top: 0;
+}
+.character-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px 26px;
+  padding: 18px 0;
+}
+.character-grid label {
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+  gap: 7px;
+}
+.character-grid input[type="number"] {
+  width: 100%;
+  text-align: left;
+  padding: 7px 10px;
+}
+.plain-list {
+  list-style: none;
+  padding: 0 14px;
+  columns: 3;
+}
+.plain-list li {
+  padding: 6px 0;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+#variables-panel td {
+  overflow-wrap: anywhere;
+  max-width: 550px;
+}
+#variable-search {
+  padding: 7px 10px;
+  width: 300px;
+  max-width: 100%;
+}
+.export-panel {
+  padding: 16px 0;
+  border-top: 1px solid #353940;
+  margin-top: 18px;
+}
+#feats-panel > .experimental {
+  display: block;
+  margin: 10px 0;
+}
+@media (max-width: 600px) {
+  .editor-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+  .editor-tabs button {
+    white-space: nowrap;
+    padding: 9px 11px;
+    font-size: 12px;
+  }
+  .character-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .plain-list {
+    columns: 1;
+  }
+}

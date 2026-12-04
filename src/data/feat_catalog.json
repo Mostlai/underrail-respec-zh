@@ -1,0 +1,6013 @@
+{
+  "aliases": {
+    "aimedshot": "Aimed Shot",
+    "cryogenicinduction": "Cryogenic Induction",
+    "conditioning": "Conditioning",
+    "cerebraltrauma": "Cerebral Trauma",
+    "empoweredmetathermics": "Empowered Metathermics",
+    "empoweredpsychokinesis": "Empowered Psychokinesis",
+    "empoweredtemporalmanipulation": "Empowered Temporal Manipulation",
+    "empoweredthoughtcontrol": "Empowered Thought Control",
+    "forcefulinnervation": "Forceful Innervation",
+    "gunslinger": "Gunslinger",
+    "hypothermia": "Hypothermia",
+    "interloper": "Interloper",
+    "execute": "Execute",
+    "expertdodging": "Expert Dodging",
+    "expertevasion": "Expert Evasion",
+    "expertthrowing": "Expert Throwing",
+    "jetnjab": "Jet 'n' Jab",
+    "kneecapshot": "Kneecap Shot",
+    "mentalsubversion": "Mental Subversion",
+    "philosophy": "Philosophy",
+    "philosophyii": "Philosophy II",
+    "philosophyiii": "Philosophy III",
+    "pyromaniac": "Pyromaniac",
+    "snipe": "Snipe",
+    "sprint": "Sprint",
+    "sharpshooter": "Sharpshooter",
+    "thermodynamicity": "Thermodynamicity"
+  },
+  "grants": {
+    "as": [
+      [
+        "aimedshot",
+        "Attacks"
+      ]
+    ],
+    "blitz": [
+      [
+        "blitz",
+        "Abilities"
+      ]
+    ],
+    "bullettime": [
+      [
+        "bullettime",
+        "Abilities"
+      ]
+    ],
+    "cohesivemucusglands": [
+      [
+        "acidblobattack",
+        "Abilities"
+      ]
+    ],
+    "cookedshot": [
+      [
+        "cookedshot",
+        "Attacks"
+      ]
+    ],
+    "cripplingstrike": [
+      [
+        "cripplingstrike",
+        "Attacks"
+      ]
+    ],
+    "cutthroat": [
+      [
+        "cutthroat",
+        "Attacks"
+      ]
+    ],
+    "decapitate": [
+      [
+        "decapitate",
+        "Attacks"
+      ]
+    ],
+    "dirtykick": [
+      [
+        "dirtykick",
+        "Attacks"
+      ]
+    ],
+    "escapeartist": [
+      [
+        "escapebonds",
+        "Abilities"
+      ]
+    ],
+    "evasivemaneuvers": [
+      [
+        "evasivemaneuvers",
+        "Abilities"
+      ]
+    ],
+    "eviscerate": [
+      [
+        "eviscerate",
+        "Attacks"
+      ]
+    ],
+    "exposeweakness": [
+      [
+        "exposeweakness",
+        "Attacks"
+      ]
+    ],
+    "fend": [
+      [
+        "fend",
+        "Abilities"
+      ]
+    ],
+    "flurry": [
+      [
+        "flurry",
+        "Attacks"
+      ]
+    ],
+    "heavypunch": [
+      [
+        "heavypunch",
+        "Attacks"
+      ]
+    ],
+    "hemopsychosis": [
+      [
+        "hemopsychosis",
+        "Abilities"
+      ]
+    ],
+    "im": [
+      [
+        "execute",
+        "Attacks"
+      ]
+    ],
+    "impale": [
+      [
+        "impale",
+        "Attacks"
+      ]
+    ],
+    "kcs": [
+      [
+        "kcs",
+        "Attacks"
+      ]
+    ],
+    "laststand": [
+      [
+        "laststand",
+        "Abilities"
+      ]
+    ],
+    "locusofcontrol": [
+      [
+        "locusofcontrol",
+        "Abilities"
+      ]
+    ],
+    "pointshot": [
+      [
+        "pointshot",
+        "Attacks"
+      ]
+    ],
+    "premeditation": [
+      [
+        "premeditation",
+        "Abilities"
+      ]
+    ],
+    "psionicmania": [
+      [
+        "psionicmania",
+        "Abilities"
+      ]
+    ],
+    "pummel": [
+      [
+        "pummel",
+        "Attacks"
+      ]
+    ],
+    "quicktinkering": [
+      [
+        "quicktinkering",
+        "Abilities"
+      ]
+    ],
+    "rapidfire": [
+      [
+        "rapidfire",
+        "Attacks"
+      ]
+    ],
+    "riposte": [
+      [
+        "riposte",
+        "Attacks"
+      ]
+    ],
+    "s": [
+      [
+        "snipeattack",
+        "Attacks"
+      ]
+    ],
+    "s2": [
+      [
+        "sprint",
+        "Abilities"
+      ]
+    ],
+    "sap": [
+      [
+        "sap",
+        "Attacks"
+      ]
+    ],
+    "shieldbash": [
+      [
+        "shieldbash",
+        "Attacks"
+      ]
+    ],
+    "shootingspree": [
+      [
+        "shootingspree",
+        "Abilities"
+      ]
+    ],
+    "spearthrow": [
+      [
+        "throwspear",
+        "Attacks"
+      ],
+      [
+        "pickupthrownspear",
+        "Abilities"
+      ]
+    ],
+    "specialtactics": [
+      [
+        "specialtactics",
+        "Abilities"
+      ]
+    ],
+    "superslam": [
+      [
+        "superslam",
+        "Attacks"
+      ]
+    ],
+    "sweep": [
+      [
+        "sweep",
+        "Attacks"
+      ]
+    ],
+    "uncannydodge": [
+      [
+        "uncannydodge",
+        "Abilities"
+      ]
+    ],
+    "yell": [
+      [
+        "yell",
+        "Abilities"
+      ]
+    ]
+  },
+  "abilityOrder": {
+    "acidblobattack": [
+      1,
+      "Acid Blob Attack"
+    ],
+    "acidspay": [
+      1,
+      "Acid Spray"
+    ],
+    "adrenalineshotconsumation": [
+      0,
+      "Adrenaline Shot"
+    ],
+    "aegisconsumation": [
+      0,
+      "Aegis"
+    ],
+    "aimedshot": [
+      1001,
+      "Aimed Shot"
+    ],
+    "antidoteconsumation": [
+      0,
+      "Antidote"
+    ],
+    "applygearbooster": [
+      0,
+      "ApplyGearBooster"
+    ],
+    "autoattack": [
+      -2147483648,
+      "Attack"
+    ],
+    "bandageconsumation": [
+      0,
+      "Bandage"
+    ],
+    "bilocation": [
+      null,
+      "Bilocation"
+    ],
+    "bioluminousswamphoneyconsumption": [
+      0,
+      "Bioluminous Swamp Honey"
+    ],
+    "blackdragonpoisonknifethrow": [
+      0,
+      "Throw Knife"
+    ],
+    "blindingpoisoncaltropsthrow": [
+      0,
+      "Throw Blinding Poison Caltrops"
+    ],
+    "blindingpoisonknifethrow": [
+      0,
+      "Throw Knife"
+    ],
+    "blitz": [
+      3,
+      "Blitz"
+    ],
+    "blueprintconsumation": [
+      0,
+      "Blueprint"
+    ],
+    "branding": [
+      1,
+      "Branding"
+    ],
+    "bullettime": [
+      2,
+      "Bullet Time"
+    ],
+    "bullheadconsumation": [
+      0,
+      "Bullhead"
+    ],
+    "burrowerpoisoncaltropsthrow": [
+      0,
+      "Throw Burrower Poison Caltrops"
+    ],
+    "burrowerpoisonknifethrow": [
+      0,
+      "Throw Knife"
+    ],
+    "burst": [
+      1001,
+      "Burst"
+    ],
+    "catlaser": [
+      1,
+      "Cat Laser"
+    ],
+    "caveearpoisoncaltropsthrow": [
+      0,
+      "Throw Cave Ear Poison Caltrops"
+    ],
+    "caveearpoisonknifethrow": [
+      0,
+      "Throw Knife"
+    ],
+    "chainsaw": [
+      3,
+      "Chainsaw"
+    ],
+    "changetrigger": [
+      2,
+      "Change Trigger"
+    ],
+    "charge": [
+      1,
+      "Charge"
+    ],
+    "chemhazegrenadethrow": [
+      0,
+      "Throw Chemhaze Grenade"
+    ],
+    "cigarconsumation": [
+      0,
+      "Cigar"
+    ],
+    "cleave": [
+      1,
+      "Cleave"
+    ],
+    "closevent": [
+      0,
+      "Close Ventilation Shaft"
+    ],
+    "coagulationshotconsumation": [
+      0,
+      "Coagulation Shot"
+    ],
+    "combatexoskeletonaura": [
+      5000,
+      "Exoskeleton Power"
+    ],
+    "compass": [
+      -2147483648,
+      "Compass"
+    ],
+    "consumingbite": [
+      1,
+      "Consuming Bite"
+    ],
+    "cookedshot": [
+      1002,
+      "Cooked Shot"
+    ],
+    "coretechtrackingdeviceactivation": [
+      0,
+      "coretechTrackingDeviceActivation"
+    ],
+    "corrosiveacidvialthrow": [
+      0,
+      "Throw Corrosive Acid Vial"
+    ],
+    "crawlerpoisoncaltropsthrow": [
+      0,
+      "Throw Crawler Poison Caltrops"
+    ],
+    "crawlerpoisonknifethrow": [
+      0,
+      "Throw Knife"
+    ],
+    "crawlersting": [
+      1,
+      "Crawler Sting"
+    ],
+    "cripplingstrike": [
+      3,
+      "Crippling Strike"
+    ],
+    "cryogasgrenade": [
+      0,
+      "Throw Cryogas Grenade"
+    ],
+    "cryogenicbarrier": [
+      null,
+      "Cryogenic Barrier"
+    ],
+    "cryokinesis": [
+      null,
+      "Cryokinesis"
+    ],
+    "cryokineticorb": [
+      null,
+      "Cryokinetic Orb"
+    ],
+    "cryoshield": [
+      null,
+      "Cryo-Shield"
+    ],
+    "cryostasis": [
+      null,
+      "Cryostasis"
+    ],
+    "cutthroat": [
+      3,
+      "Cut Throat"
+    ],
+    "decapitate": [
+      5,
+      "Decapitate"
+    ],
+    "delayedentityuse": [
+      0,
+      "Use"
+    ],
+    "detonateepionelabcharges": [
+      0,
+      "DetonateEpioneLabCharges"
+    ],
+    "dfr": [
+      0,
+      "Deploy Fishing Rod"
+    ],
+    "dirtykick": [
+      2,
+      "Dirty Kick"
+    ],
+    "disarmgasgrenade": [
+      0,
+      "Disarm Gas Grenade"
+    ],
+    "disarmtrap": [
+      0,
+      "Disarm Trap"
+    ],
+    "disembark": [
+      2147483647,
+      "Disembark"
+    ],
+    "dismountdreadnought": [
+      0,
+      "Dismount Dreadnought"
+    ],
+    "disruptivefield": [
+      null,
+      "Disruptive Field"
+    ],
+    "doubleshot": [
+      1001,
+      "Double Shot"
+    ],
+    "electrictorchaura": [
+      -2147483648,
+      "Electric Lantern"
+    ],
+    "electrokinesis": [
+      null,
+      "Electrokinesis"
+    ],
+    "electrokineticimprint": [
+      null,
+      "Electrokinetic Imprint"
+    ],
+    "electromagneticburst": [
+      null,
+      "Electromagnetic Burst"
+    ],
+    "electroshockaura": [
+      -2147483648,
+      "Electroshock Aura"
+    ],
+    "emittertrackernecklaceactivation": [
+      0,
+      "emitterTrackerNecklaceActivation"
+    ],
+    "empgrenade": [
+      0,
+      "Throw EMP Grenade"
+    ],
+    "empoweredinvocation": [
+      5,
+      "Empowered Invocation"
+    ],
+    "energyshieldempowerment": [
+      -2147483647,
+      "Energy Shield Empowerment"
+    ],
+    "energysiphon": [
+      1,
+      "Energy Siphon"
+    ],
+    "enrage": [
+      null,
+      "Enrage"
+    ],
+    "entropicrecurrence": [
+      null,
+      "Entropic Recurrence"
+    ],
+    "escapebonds": [
+      2,
+      "Escape Bonds"
+    ],
+    "etherealtorchattack": [
+      0,
+      "Ethereal Torch Blast"
+    ],
+    "evasivemaneuvers": [
+      3,
+      "Evasive Maneuvers"
+    ],
+    "eviscerate": [
+      4,
+      "Eviscerate"
+    ],
+    "execute": [
+      1002,
+      "Execute"
+    ],
+    "exoskeletondrillattack": [
+      3392,
+      "Mounted Drill Attack"
+    ],
+    "exothermicaura": [
+      null,
+      "Exothermic Aura"
+    ],
+    "exposeweakness": [
+      3,
+      "Expose Weakness"
+    ],
+    "exsurge": [
+      1,
+      "Exsurge"
+    ],
+    "fend": [
+      2,
+      "Fend"
+    ],
+    "flashbangthrow": [
+      0,
+      "Throw Flashbang"
+    ],
+    "flurry": [
+      5,
+      "Flurry"
+    ],
+    "focusstimconsumation": [
+      0,
+      "Focus Stim"
+    ],
+    "foodconsumation": [
+      0,
+      "Food"
+    ],
+    "forceemission": [
+      null,
+      "Force Emission"
+    ],
+    "forcefield": [
+      null,
+      "Force Field"
+    ],
+    "forcevent": [
+      0,
+      "Force Ventilation Shaft"
+    ],
+    "fragt": [
+      0,
+      "Throw Frag"
+    ],
+    "frighten": [
+      null,
+      "Frighten"
+    ],
+    "fusioncannonattackground": [
+      1001,
+      "Attack Ground (Fusion Cannon)"
+    ],
+    "genericusejobitem": [
+      1,
+      "Use"
+    ],
+    "giantspiderleapattack": [
+      1,
+      "Giant Spider Leap Attack"
+    ],
+    "giantweaverwebshoot": [
+      1,
+      "Web Blob Attack"
+    ],
+    "grenadelauncherattackground": [
+      1001,
+      "Attack Ground (Grenade Launcher)"
+    ],
+    "hackutility": [
+      0,
+      "Hacking"
+    ],
+    "headtrapattack": [
+      1,
+      "Head Trap"
+    ],
+    "healingsalveconsumption": [
+      0,
+      "Healing Salve"
+    ],
+    "healthhypoconsumation": [
+      0,
+      "Health Hypo"
+    ],
+    "heartbreakpoisonknifethrow": [
+      0,
+      "Throw Knife"
+    ],
+    "heavypunch": [
+      2,
+      "Heavy Punch"
+    ],
+    "hegrt": [
+      0,
+      "Throw HE Grenade"
+    ],
+    "helmetlanternaura": [
+      -2147483648,
+      "Headlamp Light"
+    ],
+    "hemopsychosis": [
+      4,
+      "Hemopsychosis"
+    ],
+    "herbicidegasgrenade": [
+      0,
+      "Throw Herbicide Gas Grenade"
+    ],
+    "herculesconsumation": [
+      0,
+      "Hercules"
+    ],
+    "hotwirevehicle": [
+      0,
+      "Hotwire Vehicle"
+    ],
+    "hypercerebrixconsumation": [
+      0,
+      "Hypercerebrix Bean"
+    ],
+    "hypnotize": [
+      1,
+      "Hypnotize"
+    ],
+    "impale": [
+      1,
+      "Impale"
+    ],
+    "implosion": [
+      null,
+      "Implosion"
+    ],
+    "industrialexoskeletonaura": [
+      3391,
+      "Exoskeleton Power"
+    ],
+    "infusionfocus": [
+      2147483647,
+      "Infusion: Focus"
+    ],
+    "infusionreflexes": [
+      2147483647,
+      "Infusion: Reflexes"
+    ],
+    "infusionspeed": [
+      2147483647,
+      "Infusion: Speed"
+    ],
+    "infusionstrength": [
+      2147483647,
+      "Infusion: Strength"
+    ],
+    "injectmedicine": [
+      0,
+      "Inject Medicine"
+    ],
+    "insertskerdergravecrank": [
+      0,
+      "InsertSkerderGraveCrank"
+    ],
+    "irongutconsumation": [
+      0,
+      "Irongut"
+    ],
+    "jumpingbeanconsumation": [
+      0,
+      "Jumping Bean"
+    ],
+    "jumpstarterboost": [
+      1,
+      "Jumpstarter Boost"
+    ],
+    "kcs": [
+      1002,
+      "Kneecap Shot"
+    ],
+    "laststand": [
+      2,
+      "Last Stand"
+    ],
+    "ldsing": [
+      0,
+      "Load Single Bullet"
+    ],
+    "ldsingcur": [
+      0,
+      "Load Single Bullet (Current Weapon)"
+    ],
+    "leperpoisonknifethrow": [
+      0,
+      "Throw Knife"
+    ],
+    "lightfire": [
+      0,
+      "Light a Fire"
+    ],
+    "limitedtemporalincrement": [
+      null,
+      "Limited Temporal Increment"
+    ],
+    "lock": [
+      -2147483645,
+      "Lock"
+    ],
+    "lockpickutility": [
+      0,
+      "Lockpicking"
+    ],
+    "locusofcontrol": [
+      3,
+      "Locus Of Control"
+    ],
+    "mentalbreakdown": [
+      null,
+      "Mental Breakdown"
+    ],
+    "metallineenergization": [
+      -2147483647,
+      "Electroactive Flexibility"
+    ],
+    "minddartconsumation": [
+      0,
+      "Mind Dart"
+    ],
+    "minerock": [
+      0,
+      "Mine Rock"
+    ],
+    "molotovcocktail": [
+      0,
+      "Throw Molotov Cocktail"
+    ],
+    "morphinehypoconsumation": [
+      0,
+      "Morphine Hypo"
+    ],
+    "motionconsumation": [
+      0,
+      "Motion"
+    ],
+    "motorcognitivetransference": [
+      null,
+      "Motor-cognitive Transference"
+    ],
+    "nailbombthrow": [
+      0,
+      "Nail Bomb Throw"
+    ],
+    "nervosomniferconsumation": [
+      0,
+      "Nervosomnifer"
+    ],
+    "neuraloverload": [
+      null,
+      "Neural Overload"
+    ],
+    "neurovisualdisruption": [
+      null,
+      "Neurovisual Disruption"
+    ],
+    "nightvision": [
+      -2147483648,
+      "Night Vision"
+    ],
+    "openvent": [
+      0,
+      "Open Ventilation Shaft"
+    ],
+    "personalcloaking": [
+      -2147483648,
+      "Personal Cloaking"
+    ],
+    "pickpocket": [
+      -2147483647,
+      "Pickpocket"
+    ],
+    "pickupthrownspear": [
+      1,
+      "Rearm"
+    ],
+    "piercingshot": [
+      1001,
+      "Piercing Shot"
+    ],
+    "pistolburst": [
+      1002,
+      "Pistol Burst"
+    ],
+    "placeacidblobtrap": [
+      0,
+      "Place Acid Blob Trap"
+    ],
+    "placebeartrap": [
+      0,
+      "Place Bear Trap"
+    ],
+    "placeblackdragonpoisonbeartrap": [
+      0,
+      "Place Poisoned Bear Trap"
+    ],
+    "placeblindingpoisonbeartrap": [
+      0,
+      "Place Blinding Poison Bear Trap"
+    ],
+    "placec4explosivecharge": [
+      0,
+      "PlaceC4ExplosiveCharge"
+    ],
+    "placecaveearpoisonbeartrap": [
+      0,
+      "Place Poisoned Bear Trap"
+    ],
+    "placecorrosiveacidblobtrap": [
+      0,
+      "Place Corrosive Acid Blob Trap"
+    ],
+    "placecrawlerpoisonbeartrap": [
+      0,
+      "Place Poisoned Bear Trap"
+    ],
+    "placecryoliquidblobtrap": [
+      0,
+      "Place Cryoliquid Blob Trap"
+    ],
+    "placeempmine": [
+      0,
+      "Place EMP Mine"
+    ],
+    "placefragmine": [
+      0,
+      "Place Frag Mine"
+    ],
+    "placeheartbreakpoisonbeartrap": [
+      0,
+      "Place Heartbreak Poison Bear Trap"
+    ],
+    "placehemine": [
+      0,
+      "Place HE Mine"
+    ],
+    "placehoppertrap": [
+      0,
+      "Place Hopper Trap"
+    ],
+    "placeincendiaryblobtrap": [
+      0,
+      "Place Incendiary Blob Trap"
+    ],
+    "placeleperpoisonbeartrap": [
+      0,
+      "Place Leper Poison Bear Trap"
+    ],
+    "placeplasmamine": [
+      0,
+      "Place Plasma Mine"
+    ],
+    "placepoisonedbeartrap": [
+      0,
+      "Place Poisoned Bear Trap"
+    ],
+    "placepsiamplifier": [
+      0,
+      "placePsiAmplifier"
+    ],
+    "placerustingacidblobtrap": [
+      0,
+      "Place Rusting Acid Blob Trap"
+    ],
+    "placespiritpoisonbeartrap": [
+      0,
+      "Place Poisoned Bear Trap"
+    ],
+    "plasmabeam": [
+      null,
+      "Plasma Beam"
+    ],
+    "plasmathrow": [
+      0,
+      "Throw Plasma Grenade"
+    ],
+    "pointshot": [
+      1002,
+      "Point Shot"
+    ],
+    "precognition": [
+      null,
+      "Precognition"
+    ],
+    "premeditation": [
+      3,
+      "Premeditation"
+    ],
+    "pseudospatialprojection": [
+      null,
+      "Pseudo-spatial Projection"
+    ],
+    "psibeetlebrainpsi": [
+      0,
+      "Invoke Random Psi"
+    ],
+    "psiboosterconsumation": [
+      0,
+      "Psi Booster"
+    ],
+    "psicognitiveinterruption": [
+      null,
+      "Psi-cognitive Interruption"
+    ],
+    "psimentorconsumation": [
+      0,
+      "PsiMentorConsumation"
+    ],
+    "psimorphicbiocidegrenade": [
+      0,
+      "Throw Psimorphic Biocide Grenade"
+    ],
+    "psionicaccelerator": [
+      0,
+      "Psionic Accelerator"
+    ],
+    "psionicinhalantconsumation": [
+      0,
+      "Psionic Inhalant"
+    ],
+    "psionicmania": [
+      4,
+      "Psionic Mania"
+    ],
+    "psireconstructivepillconsumation": [
+      0,
+      "Psycho-neural Reconstructive Agent"
+    ],
+    "psireinvigoratorconsumation": [
+      0,
+      "Psi Reinvigorator"
+    ],
+    "psychokineticchain": [
+      null,
+      "Psychokinetic Chain"
+    ],
+    "psychosomaticpredation": [
+      null,
+      "Psychosomatic Predation"
+    ],
+    "psychotemporalcontraction": [
+      null,
+      "Psycho-temporal Contraction"
+    ],
+    "psychotemporaldilation": [
+      null,
+      "Psycho-temporal Dilation"
+    ],
+    "ptnt": [
+      0,
+      "Place TNT charge"
+    ],
+    "pummel": [
+      1,
+      "Pummel"
+    ],
+    "pyrokinesis": [
+      null,
+      "Pyrokinesis"
+    ],
+    "pyrokineticstream": [
+      null,
+      "Pyrokinetic Stream"
+    ],
+    "quickdrawattack": [
+      1002,
+      "Quick Draw"
+    ],
+    "quicktinkering": [
+      2,
+      "Quick Tinkering"
+    ],
+    "rahmslasereye": [
+      1,
+      "Third Eye"
+    ],
+    "rapidfire": [
+      1002,
+      "Rapid Fire"
+    ],
+    "rcurwep": [
+      0,
+      "Reload Current Weapon"
+    ],
+    "rcw": [
+      0,
+      "Recharge Current Weapon"
+    ],
+    "rechargeobject": [
+      0,
+      "Recharge Object"
+    ],
+    "rechargeshieldemitterfull": [
+      0,
+      "Fully Recharge Shield Emitter"
+    ],
+    "refuelfireplace": [
+      0,
+      "Refuel Fire"
+    ],
+    "regenerativemixture": [
+      0,
+      "Regenerative Mixture"
+    ],
+    "regularacidvialthrow": [
+      0,
+      "Throw Acid Vial"
+    ],
+    "regularcaltropsthrow": [
+      0,
+      "Throw Caltrops"
+    ],
+    "regularknifethrow": [
+      0,
+      "Throw Knife"
+    ],
+    "releaseabramscyberneticspawn": [
+      0,
+      "releaseAbramsCyberneticSpawn"
+    ],
+    "remotescancalloverload": [
+      1,
+      "Remote Scan Call Overload"
+    ],
+    "rend": [
+      1,
+      "Rend"
+    ],
+    "repaircoilspiderweb": [
+      0,
+      "RepairCoilSpiderWeb"
+    ],
+    "repairkit": [
+      0,
+      "RepairKit"
+    ],
+    "rie": [
+      0,
+      "Recharge Item"
+    ],
+    "rigoldjunkyardcavern": [
+      0,
+      "rigOldJunkyardCavern"
+    ],
+    "riposte": [
+      4,
+      "Riposte"
+    ],
+    "rocketlauncherattackground": [
+      1001,
+      "Attack Ground (Rocket Launcher)"
+    ],
+    "rustingacidvialthrow": [
+      0,
+      "Throw Rusting Acid Vial"
+    ],
+    "rwep": [
+      0,
+      "Reload Weapon"
+    ],
+    "sap": [
+      4,
+      "Sap"
+    ],
+    "savagekingshieldbash": [
+      2,
+      "Savage Bash"
+    ],
+    "scramblecortex": [
+      0,
+      "Scramble Cortex"
+    ],
+    "searchskerdercorpse": [
+      0,
+      "SearchSkerderCorpse"
+    ],
+    "shieldbash": [
+      1,
+      "Shield Bash"
+    ],
+    "shockshurikenthrow": [
+      0,
+      "Throw Shock Shuriken"
+    ],
+    "shootacidbolt": [
+      1001,
+      "Shoot Acid Bolt"
+    ],
+    "shootblackdragonpoisonbolt": [
+      1001,
+      "Shoot Poison Bolt"
+    ],
+    "shootblindingpoisonbolt": [
+      1001,
+      "Shoot Blinding Poison Bolt"
+    ],
+    "shootbroadheadbolt": [
+      1001,
+      "Shoot Broadhead Bolt"
+    ],
+    "shootcaveearpoisonbolt": [
+      1001,
+      "Shoot Poison Bolt"
+    ],
+    "shootcorrosiveacidbolt": [
+      1001,
+      "Shoot Corrosive Acid Bolt"
+    ],
+    "shootcrawlerpoisonbolt": [
+      1001,
+      "Shoot Poison Bolt"
+    ],
+    "shootdevastatorfusioncannon": [
+      1,
+      "Shoot Fusion Cannon"
+    ],
+    "shootdreadnoughtrocket": [
+      1,
+      "Shoot Rocket"
+    ],
+    "shootglowjetskilasergun": [
+      1,
+      "Laser Bursts"
+    ],
+    "shootharp1rocket": [
+      1,
+      "Shoot Rocket"
+    ],
+    "shootheartbreakpoisonbolt": [
+      1001,
+      "Shoot Heartbreak Poison Bolt"
+    ],
+    "shootincendiarybolt": [
+      1001,
+      "Shoot Incendiary Bolt"
+    ],
+    "shootingspree": [
+      2,
+      "Shooting Spree"
+    ],
+    "shootlemurianspear": [
+      1,
+      "Shoot Lemurian Spear"
+    ],
+    "shootleperpoisonbolt": [
+      1001,
+      "Shoot Leper Poison Bolt"
+    ],
+    "shootleviatorplasmacannon": [
+      1,
+      "Shoot Plasma Cannon"
+    ],
+    "shootplasmaflare": [
+      1,
+      "Shoot Plasma Flare"
+    ],
+    "shootpoisonbolt": [
+      1001,
+      "Shoot Poison Bolt"
+    ],
+    "shootputrefyingbolt": [
+      1002,
+      "Shoot Putrefying Bolt"
+    ],
+    "shootrustingacidbolt": [
+      1001,
+      "Shoot Rusting Acid Bolt"
+    ],
+    "shootserratedbolt": [
+      1001,
+      "Shoot Serrated Bolt"
+    ],
+    "shootshockbolt": [
+      1001,
+      "Shoot Shock Bolt"
+    ],
+    "shootspiritpoisonbolt": [
+      1001,
+      "Shoot Poison Bolt"
+    ],
+    "shoottranquilizingbolt": [
+      1002,
+      "Shoot Tranquilizing Bolt"
+    ],
+    "shootvoidbolt": [
+      1001,
+      "Shoot Void Bolt"
+    ],
+    "shotgunburst": [
+      1002,
+      "Shotgun Burst"
+    ],
+    "shrc": [
+      0,
+      "Shield Recharger"
+    ],
+    "siphonblood": [
+      1,
+      "Siphon Blood"
+    ],
+    "siphonerheadbuttattack": [
+      1,
+      "Headbutt"
+    ],
+    "skerderacidbloblaunchershoot": [
+      1,
+      "Acid Blob Attack"
+    ],
+    "skerdermacehandslam": [
+      1,
+      "Mace-hand Smash"
+    ],
+    "skerdershieldhandbash": [
+      1,
+      "Shield-hand Bash"
+    ],
+    "skerderswordhandslash": [
+      1,
+      "Sword-hand Slash"
+    ],
+    "skerdertentacleshandslap": [
+      1,
+      "Tentacles-hand Slap"
+    ],
+    "snipeattack": [
+      1002,
+      "Snipe"
+    ],
+    "soldierexoskeletonwristbladestab": [
+      10,
+      "Wristblade Stab"
+    ],
+    "soundgunamplifiedwave": [
+      1001,
+      "Amplified Wave"
+    ],
+    "soundgundisruptivewave": [
+      1001,
+      "Disruptive Wave"
+    ],
+    "soundgunresonatingwave": [
+      1001,
+      "Resonating Wave"
+    ],
+    "specialtactics": [
+      2,
+      "Special Tactics"
+    ],
+    "spiritpoisonknifethrow": [
+      0,
+      "Throw Knife"
+    ],
+    "spiritpotionconsumption": [
+      0,
+      "Spirit Potion"
+    ],
+    "sprint": [
+      1,
+      "Sprint"
+    ],
+    "spyunderdoor": [
+      0,
+      "Spy"
+    ],
+    "startinterfacing": [
+      0,
+      "StartInterfacing"
+    ],
+    "stasis": [
+      null,
+      "Stasis"
+    ],
+    "statboosterconsumation": [
+      0,
+      "Stat Booster"
+    ],
+    "stealthmode": [
+      -2147483648,
+      "Stealth Mode"
+    ],
+    "stingballgrenadethrow": [
+      0,
+      "Throw Stingball Grenade"
+    ],
+    "stoptowingjetski": [
+      2,
+      "Stop Towing"
+    ],
+    "strangemedallion": [
+      0,
+      "Strange Medallion"
+    ],
+    "stunningpulse": [
+      1002,
+      "Stunning Pulse"
+    ],
+    "superslam": [
+      3,
+      "Super Slam"
+    ],
+    "supersoldierdrugconsumation": [
+      0,
+      "Supersoldier Drug"
+    ],
+    "sweep": [
+      5,
+      "Sweep"
+    ],
+    "tasertase": [
+      0,
+      "Tase"
+    ],
+    "taze": [
+      0,
+      "Taze"
+    ],
+    "tchortgoospray": [
+      1,
+      "Tchort Goo Spray"
+    ],
+    "technomedicexoskeletonrecharge": [
+      11,
+      "Equipment Wireless Recharge"
+    ],
+    "technomedicexoskeletonregenerativeinjection": [
+      11,
+      "Parafibrotic Regenerative Injection"
+    ],
+    "telekineticgrounding": [
+      null,
+      "Telekinetic Grounding"
+    ],
+    "telekineticproxy": [
+      null,
+      "Telekinetic Proxy"
+    ],
+    "telekineticpunch": [
+      null,
+      "Telekinetic Punch"
+    ],
+    "temporaldistorsion": [
+      null,
+      "Temporal Distortion"
+    ],
+    "temporaryrewind": [
+      null,
+      "Temporary Rewind"
+    ],
+    "thejuice": [
+      0,
+      "The Juice"
+    ],
+    "thermodynamicdestabilization": [
+      null,
+      "Thermodynamic Destabilization"
+    ],
+    "thirdeyeconsumation": [
+      0,
+      "Third Eye"
+    ],
+    "threadbotflamethrowerattack": [
+      1,
+      "Flamethrower"
+    ],
+    "throwbarbednet": [
+      0,
+      "Throw Net"
+    ],
+    "throwcarriedobject": [
+      1,
+      "Throw Carried Object"
+    ],
+    "throwflare": [
+      0,
+      "Throw Flare"
+    ],
+    "throwspear": [
+      1,
+      "Throw Spear"
+    ],
+    "throwstonebolas": [
+      0,
+      "Throw Stone Bolas"
+    ],
+    "tnet": [
+      0,
+      "Throw Net"
+    ],
+    "towjetski": [
+      1,
+      "Tow"
+    ],
+    "toxicgasgrenade": [
+      0,
+      "Throw Toxic Gas Grenade"
+    ],
+    "tranceconsumation": [
+      0,
+      "Trance"
+    ],
+    "twitchconsumation": [
+      0,
+      "Twitch"
+    ],
+    "udc": [
+      0,
+      "Capture"
+    ],
+    "uncannydodge": [
+      3,
+      "Uncanny Dodge"
+    ],
+    "usecharm": [
+      99,
+      "Kiss the Charm"
+    ],
+    "usesuicidebomberbelt": [
+      0,
+      "Boom!"
+    ],
+    "utilitybotmove": [
+      0,
+      "Utility Bot: Move"
+    ],
+    "utilitybotoperate": [
+      0,
+      "Utility Bot: Operate"
+    ],
+    "uwep": [
+      0,
+      "Unload Weapon"
+    ],
+    "vanish": [
+      0,
+      "Vanish"
+    ],
+    "vehiclerepairkit": [
+      0,
+      "VehicleRepairKit"
+    ],
+    "vehicleturbo": [
+      1,
+      "Turbo"
+    ],
+    "vitalitypowderconsumption": [
+      0,
+      "Vitality Powder"
+    ],
+    "wildpsionicinnervation": [
+      1,
+      "Escalated Psionic Innervation"
+    ],
+    "wirelesschargingaura": [
+      -2147483648,
+      "Wireless Charging Aura"
+    ],
+    "yell": [
+      1,
+      "Yell"
+    ]
+  },
+  "selectable": {
+    "Assassinate": false,
+    "Advanced Psi Empathy": true,
+    "Ambush": true,
+    "Armor Sloping": true,
+    "Aimed Shot": true,
+    "Ballistics": true,
+    "Barrel Stare": true,
+    "Beast of Burden": true,
+    "Beyond Cold": false,
+    "Blindsiding": true,
+    "Blitz": true,
+    "Boarding Up": true,
+    "Bodybuilding": true,
+    "Body Horror": false,
+    "Body Weight Training": true,
+    "Bone Breaker": true,
+    "Bowyer": true,
+    "Brutality": true,
+    "Brute Aim": true,
+    "Bullet Time": true,
+    "Bullet Trance": true,
+    "Burglar": true,
+    "Capacitor": false,
+    "Cheap Shots": true,
+    "Cryogenic Induction": true,
+    "Clothier": true,
+    "Conditioning": true,
+    "Cohesive Mucus Glands": false,
+    "Combo": true,
+    "Commando": true,
+    "Concentrated Fire": true,
+    "Concussive Shots": true,
+    "Continuum Ripple": true,
+    "Cooked Shot": true,
+    "Corporeal Projection": true,
+    "Crippling Strike": true,
+    "Critical Power": true,
+    "Cerebral Trauma": true,
+    "Cut-throat": true,
+    "Deadly Snares": true,
+    "Decapitate": true,
+    "Decommissioner": true,
+    "Deflection": true,
+    "Demolition Man": true,
+    "Dirty Kick": true,
+    "Disassemble": true,
+    "Doctor": true,
+    "Marksman": true,
+    "Echoing Soliloquy": false,
+    "Elemental Bolts": true,
+    "Empowered Metathermics": true,
+    "Empowered Psychokinesis": true,
+    "Empowered Temporal Manipulation": true,
+    "Empowered Thought Control": true,
+    "Escape Artist": true,
+    "Evasive Maneuvers": true,
+    "Eviscerate": true,
+    "Expanded Psi Capacitance": true,
+    "Expertise": true,
+    "Expert Sprint": true,
+    "Expert Unarmed Combat": true,
+    "Expose Weakness": true,
+    "Fancy Footwork": true,
+    "Fast Metabolism": true,
+    "Fatal Throw": true,
+    "Fend": true,
+    "Fight Response": true,
+    "Fine Tuned": false,
+    "Firebranded": false,
+    "Fisherman": false,
+    "Flight Response": true,
+    "Flurry": true,
+    "Forceful Innervation": false,
+    "Force User": true,
+    "Fragmented Chaos": true,
+    "Full-Auto": true,
+    "Future Orientation": true,
+    "Gunslinger": true,
+    "Grenadier": true,
+    "Guard": true,
+    "Gun-Fu": true,
+    "Gunner's High": true,
+    "Gun Nut": true,
+    "Hypothermia": true,
+    "Heavy Metal": true,
+    "Heavy Punch": true,
+    "Heavyweight": true,
+    "Hemopsychosis": false,
+    "High-Technicalities": true,
+    "Hit and Run": true,
+    "Hunter": false,
+    "Hypertoxicity": true,
+    "Interloper": true,
+    "Execute": true,
+    "Impale": true,
+    "Expert Dodging": true,
+    "Expert Evasion": true,
+    "Improved Naval Combat": false,
+    "Expert Throwing": true,
+    "Improved Unarmed Combat": true,
+    "Increased Agility": true,
+    "Increased Constitution": true,
+    "Increased Dexterity": true,
+    "Increased Intelligence": true,
+    "Increased Perception": true,
+    "Increased Strength": true,
+    "Increased Will": true,
+    "Iron Grip": true,
+    "Iron Will": true,
+    "Jet 'n' Jab": false,
+    "Juggernaut": true,
+    "Kneecap Shot": true,
+    "Last Stand": true,
+    "Leading Shot": true,
+    "Lightning Punches": true,
+    "Locus of Control": true,
+    "Mad Chemist": true,
+    "Mag Dump": true,
+    "Major Supplier": true,
+    "Mantra": true,
+    "Meditation": true,
+    "Monster Slayer": true,
+    "Monstrous Yell": false,
+    "Motioner": false,
+    "Mental Subversion": true,
+    "Naval Combat": false,
+    "Naval Jousting": false,
+    "Neural Overclocking": true,
+    "Neurology": true,
+    "Nimble": true,
+    "Ninja Looter": true,
+    "Opportunist": true,
+    "Onslaught": true,
+    "Outer Visions": false,
+    "Pack Rathound": true,
+    "Paranoia": true,
+    "Parry": true,
+    "Psi Empathy": false,
+    "Pellet Mayhem": true,
+    "Perfect Scattering": true,
+    "Philosophy": false,
+    "Philosophy II": false,
+    "Philosophy III": false,
+    "Pinning": true,
+    "Pyromaniac": true,
+    "Point Shot": true,
+    "Polymath": true,
+    "Power Management": true,
+    "Practical Physicist": true,
+    "Practiced Parabola": true,
+    "Premeditation": true,
+    "Psionic Mania": true,
+    "Psychokinetic Elasticity": true,
+    "Psycho-neural Flexibility": true,
+    "Psycho-neural Optimization": true,
+    "Psychosis": true,
+    "Psychostatic Electricity": true,
+    "Psycho-temporal Acceleration": true,
+    "Pummel": true,
+    "Quick Pockets": true,
+    "Quick Tinkering": true,
+    "Rapid Fire": true,
+    "Recklessness": true,
+    "Remote Surgeon": true,
+    "Riposte": true,
+    "Ripper": true,
+    "Snipe": true,
+    "Sprint": true,
+    "Salesman": true,
+    "Sap": true,
+    "Scrutinous": true,
+    "Sea Dog": true,
+    "Serial Killer": true,
+    "Shell Shock": true,
+    "Shield Arm": true,
+    "Shield Bash": true,
+    "Shoemaker": false,
+    "Shooting Spree": true,
+    "Shroomhead": true,
+    "Sixth Shell": true,
+    "Skinner": true,
+    "Snooping": true,
+    "Spear Guardian": true,
+    "Spear Throw": true,
+    "Specialist": true,
+    "Special Tactics": true,
+    "Spec Ops": true,
+    "Split Spare": true,
+    "Sharpshooter": true,
+    "Steadfast Aim": true,
+    "Stoicism": true,
+    "Strafe": true,
+    "Strider": true,
+    "Stuntman": true,
+    "Super Slam": true,
+    "Suppressive Fire": true,
+    "Sure Step": true,
+    "Survival Instincts": true,
+    "Sweep": true,
+    "Taste for Blood": true,
+    "Tattoo: Abomination": false,
+    "Tattoo: Aegis Incorporated": false,
+    "Tattoo: Anarchy": false,
+    "Tattoo: Balor's Eye": false,
+    "Tattoo: Black Crawler": false,
+    "Tattoo: Coretech": false,
+    "Tattoo: Drifter": false,
+    "Tattoo: Fatso": false,
+    "Tattoo: Jet Eater": false,
+    "Tattoo: JKK": false,
+    "Tattoo: Magnar's Ghost": false,
+    "Tattoo: The Pirate": false,
+    "Tattoo: Praetorian Security": false,
+    "Tattoo: Protectorate": false,
+    "Tattoo: South Gate Station": false,
+    "Tattoo: Shadowlith": false,
+    "Tattoo: Skulljacked": false,
+    "Tattoo: Tchort": false,
+    "Tattoo: The Institute of Tchort": false,
+    "Tattoo: The Beast": false,
+    "Tattoo: Void Battle": false,
+    "Thermodynamicity": true,
+    "Telekinetic Undulation": true,
+    "Tempered: Acid": true,
+    "Tempered: Cold": true,
+    "Tempered: Electricity": true,
+    "Tempered: Heat": true,
+    "Thick Skull": true,
+    "Three-Pointer": true,
+    "Tranquility": true,
+    "Trap Expert": true,
+    "Tricky Trajectory": true,
+    "Trigger Happy": true,
+    "Uncanny Dodge": true,
+    "Versatility": true,
+    "Vile Weaponry": true,
+    "Weaponsmith": true,
+    "Wrestling": true,
+    "Yell": true
+  },
+  "specs": {
+    "AimedShotCritDamage": {
+      "feat": "as",
+      "name": "Aimed Shot",
+      "max": 10
+    },
+    "AmbushCritChance": {
+      "feat": "ambush",
+      "name": "Ambush",
+      "max": 10
+    },
+    "ArmorSloping": {
+      "feat": "armorsloping",
+      "name": "Armor Sloping",
+      "max": 2
+    },
+    "Ballistics": {
+      "feat": "ballistics",
+      "name": "Ballistics",
+      "max": 3
+    },
+    "BarrelStareDamage": {
+      "feat": "barrelstare",
+      "name": "Barrel Stare",
+      "max": 10
+    },
+    "BeastOfBurdenCarryCapacity": {
+      "feat": "beastofburden",
+      "name": "Beast of Burden",
+      "max": 5
+    },
+    "BlindsidingDamage": {
+      "feat": "blindsiding",
+      "name": "Blindsiding",
+      "max": 10
+    },
+    "BlitzCooldown": {
+      "feat": "blitz",
+      "name": "Blitz: Cooldown",
+      "max": 5
+    },
+    "BlitzMaxAp": {
+      "feat": "blitz",
+      "name": "Blitz: Max Action Points",
+      "max": 3
+    },
+    "BoardingUp": {
+      "feat": "boardingup",
+      "name": "Boarding Up",
+      "max": 10
+    },
+    "BoneBreakerDamage": {
+      "feat": "bonebreaker",
+      "name": "Bone Breaker",
+      "max": 5
+    },
+    "BowyerCritDamage": {
+      "feat": "bowyer",
+      "name": "Bowyer",
+      "max": 10
+    },
+    "BrutalityFearChance": {
+      "feat": "brutality",
+      "name": "Brutality",
+      "max": 10
+    },
+    "BulletTime": {
+      "feat": "bullettime",
+      "name": "Bullet Time",
+      "max": 5
+    },
+    "BulletTranceDamage": {
+      "feat": "bullettrance",
+      "name": "Bullet Trance: Damage",
+      "max": 5
+    },
+    "BulletTranceDuration": {
+      "feat": "bullettrance",
+      "name": "Bullet Trance: Duration",
+      "max": 2
+    },
+    "BulletTranceMaxStacks": {
+      "feat": "bullettrance",
+      "name": "Bullet Trance: Max Stacks",
+      "max": 5
+    },
+    "BurglarSpeed": {
+      "feat": "burglar",
+      "name": "Burglar: Speed",
+      "max": 2
+    },
+    "BurglarStealth": {
+      "feat": "burglar",
+      "name": "Burglar: Stealth",
+      "max": 3
+    },
+    "CerebralTraumaDamage": {
+      "feat": "ct",
+      "name": "Cerebral Trauma: Damage",
+      "max": 10
+    },
+    "CerebralTraumaPsiBurn": {
+      "feat": "ct",
+      "name": "Cerebral Trauma: Psi Reduction",
+      "max": 4
+    },
+    "CheapShotsCritDamage": {
+      "feat": "cheapshots",
+      "name": "Cheap Shots: Damage",
+      "max": 10
+    },
+    "CheapShotsIncapacitationChance": {
+      "feat": "cheapshots",
+      "name": "Cheap Shots: Incapacitation",
+      "max": 5
+    },
+    "Clothier": {
+      "feat": "clothier",
+      "name": "Clothier",
+      "max": 5
+    },
+    "ComboDamage": {
+      "feat": "combo",
+      "name": "Combo: Damage",
+      "max": 10
+    },
+    "ComboStunChance": {
+      "feat": "combo",
+      "name": "Combo: Stun Chance",
+      "max": 5
+    },
+    "CommandoApGain": {
+      "feat": "commando",
+      "name": "Commando",
+      "max": 3
+    },
+    "ConcentratedFireDamage": {
+      "feat": "concentratedfire",
+      "name": "Concentrated Fire",
+      "max": 10
+    },
+    "ConcussiveShotsDazeChance": {
+      "feat": "concussiveshots",
+      "name": "Concussive Shots",
+      "max": 5
+    },
+    "Conditioning": {
+      "feat": "co",
+      "name": "Conditioning",
+      "max": 5
+    },
+    "ContinuumRippleJumpChance": {
+      "feat": "continuumripple",
+      "name": "Continuum Ripple",
+      "max": 10
+    },
+    "CookedShotApCostReduction": {
+      "feat": "cookedshot",
+      "name": "Cooked Shot: Action Point Cost",
+      "max": 5
+    },
+    "CookedShotDamage": {
+      "feat": "cookedshot",
+      "name": "Cooked Shot: Damage",
+      "max": 10
+    },
+    "CorporealProjectionDamage": {
+      "feat": "corporealprojection",
+      "name": "Corporeal Projection",
+      "max": 6
+    },
+    "CripplingStrikeDamage": {
+      "feat": "cripplingstrike",
+      "name": "Crippling Strike",
+      "max": 10
+    },
+    "CriticalPowerCritDamage": {
+      "feat": "criticalpower",
+      "name": "Critical Power",
+      "max": 10
+    },
+    "CryogenicInductionBarrierHealth": {
+      "feat": "ci",
+      "name": "Cryogenic Induction: Barrier Health",
+      "max": 5
+    },
+    "CryogenicInductionThreshold": {
+      "feat": "ci",
+      "name": "Cryogenic Induction",
+      "max": 4
+    },
+    "CutthroatCooldown": {
+      "feat": "cutthroat",
+      "name": "Cut-throat: Cooldown",
+      "max": 3
+    },
+    "CutthroatDamage": {
+      "feat": "cutthroat",
+      "name": "Cut-throat: Damage",
+      "max": 10
+    },
+    "DeadlySnaresCritDamage": {
+      "feat": "deadlysnares",
+      "name": "Deadly Snares",
+      "max": 10
+    },
+    "DecapitateDamage": {
+      "feat": "decapitate",
+      "name": "Decapitate: Damage",
+      "max": 5
+    },
+    "DecapitateThreshold": {
+      "feat": "decapitate",
+      "name": "Decapitate: Threshold",
+      "max": 5
+    },
+    "DeflectionDodge": {
+      "feat": "deflection",
+      "name": "Deflection",
+      "max": 5
+    },
+    "DemolitionManDamageBonus": {
+      "feat": "demolitionman",
+      "name": "Demolition Man: Damage Bonus",
+      "max": 5
+    },
+    "DemolitionManDuration": {
+      "feat": "demolitionman",
+      "name": "Demolition Man: Duration",
+      "max": 4
+    },
+    "DemolitionManMaxStacks": {
+      "feat": "demolitionman",
+      "name": "Demolition Man: Max Stacks",
+      "max": 3
+    },
+    "DirtyKickDamage": {
+      "feat": "dirtykick",
+      "name": "Dirty Kick",
+      "max": 5
+    },
+    "DisassembleQuality": {
+      "feat": "disassemble",
+      "name": "Disassemble",
+      "max": 5
+    },
+    "DoctorHealingBonus": {
+      "feat": "doctor",
+      "name": "Doctor",
+      "max": 10
+    },
+    "ElementalBoltsDamage": {
+      "feat": "elementalbolts",
+      "name": "Elemental Bolts",
+      "max": 10
+    },
+    "EscapeBondsMpGain": {
+      "feat": "escapeartist",
+      "name": "Escape Artist",
+      "max": 3
+    },
+    "EvasiveManeuversConversion": {
+      "feat": "evasivemaneuvers",
+      "name": "Evasive Maneuvers",
+      "max": 2
+    },
+    "EviscerateDamage": {
+      "feat": "eviscerate",
+      "name": "Eviscerate",
+      "max": 10
+    },
+    "ExecuteCooldown": {
+      "feat": "im",
+      "name": "Execute: Cooldown",
+      "max": 2
+    },
+    "ExecuteDamage": {
+      "feat": "im",
+      "name": "Execute: Damage",
+      "max": 10
+    },
+    "ExpandedPsiCapacitance": {
+      "feat": "expandedpsicapacitance",
+      "name": "Expanded Psi Capacitance",
+      "max": 2
+    },
+    "ExpertiseMaxBonus": {
+      "feat": "expertise",
+      "name": "Expertise",
+      "max": 5
+    },
+    "ExposeWeaknessDuration": {
+      "feat": "exposeweakness",
+      "name": "Expose Weakness: Duration",
+      "max": 1
+    },
+    "ExposeWeaknessResistReduction": {
+      "feat": "exposeweakness",
+      "name": "Expose Weakness: Resistance Reduction",
+      "max": 5
+    },
+    "FancyFootworkMovementPoints": {
+      "feat": "fancyfootwork",
+      "name": "Fancy Footwork",
+      "max": 4
+    },
+    "FastMetabolismHealing": {
+      "feat": "fastmetabolism",
+      "name": "Fast Metabolism: Healing",
+      "max": 10
+    },
+    "FastMetabolismPsi": {
+      "feat": "fastmetabolism",
+      "name": "Fast Metabolism: Psi",
+      "max": 10
+    },
+    "FatalThrowActionPoints": {
+      "feat": "fatalthrow",
+      "name": "Fatal Throw: Action Points",
+      "max": 3
+    },
+    "FatalThrowHealthThreshold": {
+      "feat": "fatalthrow",
+      "name": "Fatal Throw: Health Threshold",
+      "max": 5
+    },
+    "FendApCost": {
+      "feat": "fend",
+      "name": "Fend: Action Point Cost",
+      "max": 5
+    },
+    "FendBlockAmount": {
+      "feat": "fend",
+      "name": "Fend: Block Amount",
+      "max": 10
+    },
+    "FlurryApCost": {
+      "feat": "flurry",
+      "name": "Flurry: Action Point Cost",
+      "max": 5
+    },
+    "FlurryCooldown": {
+      "feat": "flurry",
+      "name": "Flurry: Cooldown",
+      "max": 2
+    },
+    "ForceUserDamage": {
+      "feat": "forceuser",
+      "name": "Force User: Damage",
+      "max": 10
+    },
+    "ForceUserForcefieldHealth": {
+      "feat": "forceuser",
+      "name": "Force User: Forcefield Health",
+      "max": 5
+    },
+    "FragmentedChaosCritDamage": {
+      "feat": "fragmentedchaos",
+      "name": "Fragmented Chaos",
+      "max": 10
+    },
+    "FullAutoDamage": {
+      "feat": "fullauto",
+      "name": "Full-Auto: Burst Damage",
+      "max": 5
+    },
+    "FullAutoShotgunDamage": {
+      "feat": "fullauto",
+      "name": "Full-Auto: Shotgun Burst Damage",
+      "max": 5
+    },
+    "FutureOrientationAp": {
+      "feat": "futureorientation",
+      "name": "Future Orientation",
+      "max": 5
+    },
+    "GuardBlockAmount": {
+      "feat": "guard",
+      "name": "Guard: Block Amount",
+      "max": 5
+    },
+    "GuardBlockChance": {
+      "feat": "guard",
+      "name": "Guard: Block Chance",
+      "max": 10
+    },
+    "GunFu": {
+      "feat": "gunfu",
+      "name": "Gun-Fu",
+      "max": 4
+    },
+    "GunNutDamage": {
+      "feat": "gunnut",
+      "name": "Gun Nut",
+      "max": 10
+    },
+    "GunnersHighDuration": {
+      "feat": "gunnershigh",
+      "name": "Gunner's High: Duration",
+      "max": 10
+    },
+    "GunnersHighMaxStacks": {
+      "feat": "gunnershigh",
+      "name": "Gunner's High: Max Stacks",
+      "max": 10
+    },
+    "GunnersHighThreshold": {
+      "feat": "gunnershigh",
+      "name": "Gunner's High: Threshold",
+      "max": 5
+    },
+    "GunslingerInitiative": {
+      "feat": "g",
+      "name": "Gunslinger",
+      "max": 5
+    },
+    "HeavyMetalDamageBonus": {
+      "feat": "heavymetal",
+      "name": "Heavy Metal: Damage Bonus",
+      "max": 5
+    },
+    "HeavyMetalDamageReduction": {
+      "feat": "heavymetal",
+      "name": "Heavy Metal: Damage Reduction",
+      "max": 5
+    },
+    "HeavyPunchActionPoints": {
+      "feat": "heavypunch",
+      "name": "Heavy Punch: Action Point Cost",
+      "max": 5
+    },
+    "HeavyPunchCritDamage": {
+      "feat": "heavypunch",
+      "name": "Heavy Punch: Critical Damage",
+      "max": 10
+    },
+    "HeavyPunchDamage": {
+      "feat": "heavypunch",
+      "name": "Heavy Punch: Damage",
+      "max": 10
+    },
+    "HeavyweightCritDamage": {
+      "feat": "heavyweight",
+      "name": "Heavyweight",
+      "max": 5
+    },
+    "HemopsychosisCooldown": {
+      "feat": "hemopsychosis",
+      "name": "Hemopsychosis: Cooldown",
+      "max": 4
+    },
+    "HemopsychosisHealthCost": {
+      "feat": "hemopsychosis",
+      "name": "Hemopsychosis: Health Cost",
+      "max": 5
+    },
+    "HighTechnicalitiesDamage": {
+      "feat": "hightechnicalities",
+      "name": "High-Technicalities",
+      "max": 5
+    },
+    "HitAndRunMaxMp": {
+      "feat": "hitandrun",
+      "name": "Hit and Run",
+      "max": 5
+    },
+    "HypertoxicityDamage": {
+      "feat": "hypertoxicity",
+      "name": "Hypertoxicity",
+      "max": 10
+    },
+    "HypothermiaMaxStacks": {
+      "feat": "h",
+      "name": "Hypothermia",
+      "max": 2
+    },
+    "ImpaleCritDamage": {
+      "feat": "impale",
+      "name": "Impale",
+      "max": 10
+    },
+    "ImprovedUnarmedCombatDamage": {
+      "feat": "improvedunarmedcombat",
+      "name": "Improved Unarmed Combat: Damage",
+      "max": 5
+    },
+    "ImprovedUnarmedCombatDazeChance": {
+      "feat": "improvedunarmedcombat",
+      "name": "Improved Unarmed Combat: Daze Chance",
+      "max": 3
+    },
+    "InterloperMovement": {
+      "feat": "i",
+      "name": "Interloper",
+      "max": 10
+    },
+    "IronGrip": {
+      "feat": "irongrip",
+      "name": "Iron Grip",
+      "max": 5
+    },
+    "JuggernautHealth": {
+      "feat": "juggernaut",
+      "name": "Juggernaut",
+      "max": 10
+    },
+    "KneecapShotCooldown": {
+      "feat": "kcs",
+      "name": "Kneecap Shot: Cooldown",
+      "max": 4
+    },
+    "KneecapShotDamage": {
+      "feat": "kcs",
+      "name": "Kneecap Shot: Damage",
+      "max": 5
+    },
+    "LastStandCooldown": {
+      "feat": "laststand",
+      "name": "Last Stand: Cooldown",
+      "max": 4
+    },
+    "LastStandDuration": {
+      "feat": "laststand",
+      "name": "Last Stand: Duration",
+      "max": 4
+    },
+    "LeadingShot": {
+      "feat": "leadingshot",
+      "name": "Leading Shot",
+      "max": 5
+    },
+    "LightningPunchesThreshold": {
+      "feat": "lightningpunches",
+      "name": "Lightning Punches",
+      "max": 5
+    },
+    "LocusOfControlCooldown": {
+      "feat": "locusofcontrol",
+      "name": "Locus of Control: Cooldown",
+      "max": 5
+    },
+    "LocusOfControlDuration": {
+      "feat": "locusofcontrol",
+      "name": "Locus of Control: Duration",
+      "max": 2
+    },
+    "MadChemistOnHit": {
+      "feat": "madchemist",
+      "name": "Mad Chemist",
+      "max": 10
+    },
+    "MagDumpLmg": {
+      "feat": "magdump",
+      "name": "Mag Dump: Extra LMG Burst Rounds",
+      "max": 2
+    },
+    "MagDumpMinigun": {
+      "feat": "magdump",
+      "name": "Mag Dump: Extra Minigun Burst Rounds",
+      "max": 5
+    },
+    "MarksmanPrecision": {
+      "feat": "ds",
+      "name": "Marksman",
+      "max": 5
+    },
+    "MeditationPsiPoints": {
+      "feat": "meditation",
+      "name": "Meditation",
+      "max": 10
+    },
+    "NeuralOverclockingCritDamage": {
+      "feat": "neuraloverclocking",
+      "name": "Neural Overclocking",
+      "max": 10
+    },
+    "NeurologyPsiPoints": {
+      "feat": "neurology",
+      "name": "Neurology",
+      "max": 10
+    },
+    "NimbleDodgeAndEvasion": {
+      "feat": "nimble",
+      "name": "Nimble",
+      "max": 5
+    },
+    "NinjaLooterSpeed": {
+      "feat": "ninjalooter",
+      "name": "Ninja Looter: Speed",
+      "max": 3
+    },
+    "NinjaLooterSuspicion": {
+      "feat": "ninjalooter",
+      "name": "Ninja Looter: Suspicion",
+      "max": 5
+    },
+    "OnslaughtDamage": {
+      "feat": "onslaught",
+      "name": "Onslaught",
+      "max": 10
+    },
+    "OpportunistDisabledTarget": {
+      "feat": "o",
+      "name": "Opportunist: Disabled Target",
+      "max": 3
+    },
+    "OpportunistSlowedTarget": {
+      "feat": "o",
+      "name": "Opportunist: Slowed Target",
+      "max": 3
+    },
+    "PackrathoundCarryCapacity": {
+      "feat": "packrathound",
+      "name": "Pack Rathound",
+      "max": 10
+    },
+    "ParanoiaCritChanceReduction": {
+      "feat": "paranoia",
+      "name": "Paranoia: Critical Chance Reduction",
+      "max": 2
+    },
+    "ParanoiaDamage": {
+      "feat": "paranoia",
+      "name": "Paranoia: Damage",
+      "max": 3
+    },
+    "ParanoiaDetectionBonus": {
+      "feat": "paranoia",
+      "name": "Paranoia: Detection",
+      "max": 5
+    },
+    "ParanoiaInitiative": {
+      "feat": "paranoia",
+      "name": "Paranoia: Initiative",
+      "max": 5
+    },
+    "ParryBlockAmount": {
+      "feat": "parry",
+      "name": "Parry: Block Amount",
+      "max": 10
+    },
+    "ParryChance": {
+      "feat": "parry",
+      "name": "Parry: Chance",
+      "max": 5
+    },
+    "PelletMayhemDamage": {
+      "feat": "pelletmayhem",
+      "name": "Pellet Mayhem",
+      "max": 4
+    },
+    "PerfectScattering": {
+      "feat": "perfectscattering",
+      "name": "Perfect Scattering",
+      "max": 2
+    },
+    "PinningChance": {
+      "feat": "pinning",
+      "name": "Pinning",
+      "max": 10
+    },
+    "PointShotApCost": {
+      "feat": "pointshot",
+      "name": "Point Shot",
+      "max": 10
+    },
+    "PowerManagementCapacity": {
+      "feat": "powermanagement",
+      "name": "Power Management",
+      "max": 5
+    },
+    "PracticalPhysicistCritDamage": {
+      "feat": "practicalphysicist",
+      "name": "Practical Physicist",
+      "max": 10
+    },
+    "PracticedParabola": {
+      "feat": "practicedparabola",
+      "name": "Practiced Parabola",
+      "max": 5
+    },
+    "PremeditationCooldown": {
+      "feat": "premeditation",
+      "name": "Premeditation: Cooldown",
+      "max": 2
+    },
+    "PremeditationPsiCostReduction": {
+      "feat": "premeditation",
+      "name": "Premeditation: Psi Cost",
+      "max": 4
+    },
+    "PsionicManiaCooldown": {
+      "feat": "psionicmania",
+      "name": "Psionic Mania: Cooldown",
+      "max": 2
+    },
+    "PsionicManiaHealthCostReduction": {
+      "feat": "psionicmania",
+      "name": "Psionic Mania: Health Cost",
+      "max": 5
+    },
+    "PsychoNeuralOptimization": {
+      "feat": "psychoneuraloptimization",
+      "name": "Psycho-neural Optimization",
+      "max": 5
+    },
+    "PsychosisCritChance": {
+      "feat": "psychosis",
+      "name": "Psychosis: Critical Chance",
+      "max": 10
+    },
+    "PsychosisPsiCostReduction": {
+      "feat": "psychosis",
+      "name": "Psychosis: Psi Cost",
+      "max": 5
+    },
+    "PsychostaticElectricityCritChance": {
+      "feat": "psychostaticelectricity",
+      "name": "Psychostatic Electricity: Critical Chance",
+      "max": 10
+    },
+    "PsychostaticElectricityDuration": {
+      "feat": "psychostaticelectricity",
+      "name": "Psychostatic Electricity: Duration",
+      "max": 1
+    },
+    "PsychotemporalAccelerationActionPoints": {
+      "feat": "psychotemporalacceleration",
+      "name": "Psychotemporal Acceleration",
+      "max": 4
+    },
+    "PummelActionPoints": {
+      "feat": "pummel",
+      "name": "Pummel: Action Point Cost",
+      "max": 5
+    },
+    "PummelDamage": {
+      "feat": "pummel",
+      "name": "Pummel: Damage",
+      "max": 5
+    },
+    "PyromaniacDamage": {
+      "feat": "pm",
+      "name": "Pyromaniac",
+      "max": 10
+    },
+    "QuickPocketsApCost": {
+      "feat": "quickpockets",
+      "name": "Quick Pockets",
+      "max": 5
+    },
+    "QuickTinkeringAp": {
+      "feat": "quicktinkering",
+      "name": "Quick Tinkering: Action Points",
+      "max": 5
+    },
+    "QuickTinkeringCooldown": {
+      "feat": "quicktinkering",
+      "name": "Quick Tinkering: Cooldown",
+      "max": 2
+    },
+    "RapidFireApCost": {
+      "feat": "rapidfire",
+      "name": "Rapid Fire",
+      "max": 3
+    },
+    "RecklessnessCritChance": {
+      "feat": "recklessness",
+      "name": "Recklessness",
+      "max": 10
+    },
+    "RemoteSurgeon": {
+      "feat": "remotesurgeon",
+      "name": "Remote Surgeon",
+      "max": null
+    },
+    "RiposteCritChance": {
+      "feat": "riposte",
+      "name": "Riposte",
+      "max": 10
+    },
+    "RipperCritDamage": {
+      "feat": "ripper",
+      "name": "Ripper",
+      "max": 10
+    },
+    "Salesman": {
+      "feat": "salesman",
+      "name": "Salesman",
+      "max": 10
+    },
+    "SapCooldown": {
+      "feat": "sap",
+      "name": "Sap: Cooldown",
+      "max": 3
+    },
+    "SapDamage": {
+      "feat": "sap",
+      "name": "Sap: Damage",
+      "max": 5
+    },
+    "SapDuration": {
+      "feat": "sap",
+      "name": "Sap: Duration",
+      "max": 3
+    },
+    "SharpshooterCritDamage": {
+      "feat": "ss",
+      "name": "Sharpshooter",
+      "max": 5
+    },
+    "ShellShockDuration": {
+      "feat": "shellshock",
+      "name": "Shell Shock: Duration",
+      "max": 5
+    },
+    "ShellShockMaxStacks": {
+      "feat": "shellshock",
+      "name": "Shell Shock: Max Stacks",
+      "max": 3
+    },
+    "ShellShockSkillReduction": {
+      "feat": "shellshock",
+      "name": "Shell Shock: Skill Reduction",
+      "max": 4
+    },
+    "ShieldArmBlockAmount": {
+      "feat": "shieldarm",
+      "name": "Shield Arm: Block Amount",
+      "max": 10
+    },
+    "ShieldArmBlockChance": {
+      "feat": "shieldarm",
+      "name": "Shield Arm: Block Chance",
+      "max": 5
+    },
+    "ShieldBashApCost": {
+      "feat": "shieldbash",
+      "name": "Shield Bash: Action Point Cost",
+      "max": 3
+    },
+    "ShieldBashCooldown": {
+      "feat": "shieldbash",
+      "name": "Shield Bash: Cooldown",
+      "max": 2
+    },
+    "ShieldBashDamage": {
+      "feat": "shieldbash",
+      "name": "Shield Bash: Damage",
+      "max": 10
+    },
+    "ShootingSpreeCooldown": {
+      "feat": "shootingspree",
+      "name": "Shooting Spree: Cooldown",
+      "max": 4
+    },
+    "ShootingSpreeShots": {
+      "feat": "shootingspree",
+      "name": "Shooting Spree: Shots",
+      "max": 1
+    },
+    "SixthShellDamage": {
+      "feat": "sixthshell",
+      "name": "Sixth Shell",
+      "max": 5
+    },
+    "Skinner": {
+      "feat": "skinner",
+      "name": "Skinner",
+      "max": 5
+    },
+    "SnipeDamage": {
+      "feat": "s",
+      "name": "Snipe",
+      "max": 10
+    },
+    "SnoopingPerception": {
+      "feat": "snooping",
+      "name": "Snooping",
+      "max": 2
+    },
+    "SpearGuardian": {
+      "feat": "spearguardian",
+      "name": "Spear Guardian",
+      "max": 2
+    },
+    "SpearThrowApCost": {
+      "feat": "spearthrow",
+      "name": "Spear Throw: Action Point Cost",
+      "max": 3
+    },
+    "SpearThrowDamage": {
+      "feat": "spearthrow",
+      "name": "Spear Throw: Damage",
+      "max": 10
+    },
+    "SpearThrowRange": {
+      "feat": "spearthrow",
+      "name": "Spear Throw: Range",
+      "max": 3
+    },
+    "SpecOpsFlashbangCooldown": {
+      "feat": "specops",
+      "name": "Spec Ops",
+      "max": 2
+    },
+    "SpecialTacticsCooldown": {
+      "feat": "specialtactics",
+      "name": "Special Tactics",
+      "max": 2
+    },
+    "SplitSpareDamage": {
+      "feat": "splitspare",
+      "name": "Split Spare",
+      "max": 10
+    },
+    "SprintSpeed": {
+      "feat": "s2",
+      "name": "Sprint",
+      "max": 5
+    },
+    "SteadfastAimCritChance": {
+      "feat": "steadfastaim",
+      "name": "Steadfast Aim",
+      "max": 5
+    },
+    "Stoicism": {
+      "feat": "stoicism",
+      "name": "Stoicism",
+      "max": 5
+    },
+    "Strafe": {
+      "feat": "strafe",
+      "name": "Strafe",
+      "max": 10
+    },
+    "SuperSlamDamage": {
+      "feat": "superslam",
+      "name": "Super Slam",
+      "max": 5
+    },
+    "SuppressiveFireActionPoints": {
+      "feat": "suppressivefire",
+      "name": "Suppressive Fire: Action Points",
+      "max": 5
+    },
+    "SuppressiveFireHitChanceRed": {
+      "feat": "suppressivefire",
+      "name": "Suppressive Fire: Hit Chance",
+      "max": 5
+    },
+    "SuppressiveFireMovementPoints": {
+      "feat": "suppressivefire",
+      "name": "Suppressive Fire: Movement Points",
+      "max": 5
+    },
+    "SureStepBearTrap": {
+      "feat": "surestep",
+      "name": "Sure Step",
+      "max": 3
+    },
+    "SurvivalInstinctsCritChance": {
+      "feat": "survivalinstincts",
+      "name": "Survival Instincts: Critical Chance",
+      "max": 10
+    },
+    "SurvivalInstinctsHealthThreshold": {
+      "feat": "survivalinstincts",
+      "name": "Survival Instincts: Health Threshold",
+      "max": 5
+    },
+    "SweepCooldown": {
+      "feat": "sweep",
+      "name": "Sweep: Cooldown",
+      "max": 2
+    },
+    "SweepDamage": {
+      "feat": "sweep",
+      "name": "Sweep: Damage",
+      "max": 5
+    },
+    "SweepDuration": {
+      "feat": "sweep",
+      "name": "Sweep: Duration",
+      "max": 2
+    },
+    "TasteForBloodDamage": {
+      "feat": "tasteforblood",
+      "name": "Taste for Blood",
+      "max": 5
+    },
+    "TelekineticUndulationDazeChance": {
+      "feat": "telekineticundulation",
+      "name": "Telekinetic Undulation",
+      "max": 5
+    },
+    "ThermodynamicityActionPoints": {
+      "feat": "td",
+      "name": "Thermodynamicity",
+      "max": 5
+    },
+    "ThickSkull": {
+      "feat": "thickskull",
+      "name": "Thick Skull",
+      "max": 3
+    },
+    "ThreePointerCritChance": {
+      "feat": "threepointer",
+      "name": "Three-Pointer",
+      "max": 10
+    },
+    "Tranquility": {
+      "feat": "tranquility",
+      "name": "Tranquility",
+      "max": 10
+    },
+    "TrapExpertDetection": {
+      "feat": "trapexpert",
+      "name": "Trap Expert: Detection",
+      "max": 5
+    },
+    "TrapExpertSpeed": {
+      "feat": "trapexpert",
+      "name": "Trap Expert: Speed",
+      "max": 10
+    },
+    "TrickyTrajectoryDamageBonus": {
+      "feat": "trickytrajectory",
+      "name": "Tricky Trajectory: Damage Bonus",
+      "max": 5
+    },
+    "TrickyTrajectoryEvasionIgnore": {
+      "feat": "trickytrajectory",
+      "name": "Tricky Trajectory: Evasion Mitigation",
+      "max": 10
+    },
+    "TriggerHappy": {
+      "feat": "triggerhappy",
+      "name": "Trigger Happy",
+      "max": 10
+    },
+    "UncannyDodge": {
+      "feat": "uncannydodge",
+      "name": "Uncanny Dodge",
+      "max": 5
+    },
+    "Versatility": {
+      "feat": "versatility",
+      "name": "Versatility",
+      "max": 10
+    },
+    "VileWeaponryDamage": {
+      "feat": "vileweaponry",
+      "name": "Vile Weaponry: Damage",
+      "max": 5
+    },
+    "VileWeaponryHealingReduction": {
+      "feat": "vileweaponry",
+      "name": "Vile Weaponry: Healing Reduction",
+      "max": 2
+    },
+    "WeaponsmithCritChance": {
+      "feat": "weaponsmith",
+      "name": "Weaponsmith",
+      "max": 10
+    },
+    "WrestlingApplyChance": {
+      "feat": "wrestling",
+      "name": "Wrestling",
+      "max": 5
+    },
+    "YellReduction": {
+      "feat": "yell",
+      "name": "Yell",
+      "max": 3
+    }
+  },
+  "rules": {
+    "Assassinate": [
+      {
+        "kind": "attribute",
+        "attribute": "Perception",
+        "min": 9,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 45,
+        "modified": false,
+        "skills": [
+          "Guns",
+          "Crossbows"
+        ]
+      },
+      {
+        "kind": "feat",
+        "feats": [
+          "s"
+        ]
+      }
+    ],
+    "Advanced Psi Empathy": [
+      {
+        "kind": "level",
+        "min": 26,
+        "modified": false
+      },
+      {
+        "kind": "any_psi",
+        "min": 100,
+        "modified": false
+      },
+      {
+        "kind": "feat",
+        "feats": [
+          "pe"
+        ]
+      }
+    ],
+    "Ambush": [
+      {
+        "kind": "attribute",
+        "attribute": "Perception",
+        "min": 6,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 40,
+        "modified": false,
+        "skills": [
+          "Stealth"
+        ]
+      }
+    ],
+    "Armor Sloping": [
+      {
+        "kind": "attribute",
+        "attribute": "Intelligence",
+        "min": 6,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 15,
+        "modified": false,
+        "skills": [
+          "Mechanics"
+        ]
+      }
+    ],
+    "Aimed Shot": [
+      {
+        "kind": "attribute",
+        "attribute": "Perception",
+        "min": 6,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 10,
+        "modified": false,
+        "skills": [
+          "Guns",
+          "Crossbows"
+        ]
+      }
+    ],
+    "Ballistics": [
+      {
+        "kind": "attribute",
+        "attribute": "Intelligence",
+        "min": 6,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 35,
+        "modified": false,
+        "skills": [
+          "Tailoring"
+        ]
+      }
+    ],
+    "Barrel Stare": [
+      {
+        "kind": "skill",
+        "min": 50,
+        "modified": false,
+        "skills": [
+          "Guns"
+        ]
+      }
+    ],
+    "Beast of Burden": [
+      {
+        "kind": "attribute",
+        "attribute": "Strength",
+        "min": 10,
+        "modified": false
+      }
+    ],
+    "Beyond Cold": [],
+    "Blindsiding": [
+      {
+        "kind": "skill",
+        "min": 80,
+        "modified": false,
+        "skills": [
+          "Stealth"
+        ]
+      }
+    ],
+    "Blitz": [
+      {
+        "kind": "level",
+        "min": 10,
+        "modified": false
+      },
+      {
+        "kind": "attribute",
+        "attribute": "Agility",
+        "min": 10,
+        "modified": false
+      }
+    ],
+    "Boarding Up": [
+      {
+        "kind": "skill",
+        "min": 60,
+        "modified": false,
+        "skills": [
+          "Melee"
+        ]
+      }
+    ],
+    "Bodybuilding": [
+      {
+        "kind": "level",
+        "min": 26,
+        "modified": false
+      },
+      {
+        "kind": "attribute",
+        "attribute": "Constitution",
+        "min": 12,
+        "modified": false
+      }
+    ],
+    "Body Horror": [],
+    "Body Weight Training": [
+      {
+        "kind": "level",
+        "min": 26,
+        "modified": false
+      },
+      {
+        "kind": "attribute",
+        "attribute": "Strength",
+        "min": 10,
+        "modified": false
+      }
+    ],
+    "Bone Breaker": [
+      {
+        "kind": "attribute",
+        "attribute": "Strength",
+        "min": 7,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 45,
+        "modified": false,
+        "skills": [
+          "Melee"
+        ]
+      }
+    ],
+    "Bowyer": [
+      {
+        "kind": "attribute",
+        "attribute": "Intelligence",
+        "min": 7,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 30,
+        "modified": false,
+        "skills": [
+          "Mechanics"
+        ]
+      }
+    ],
+    "Brutality": [
+      {
+        "kind": "skill",
+        "min": 75,
+        "modified": false,
+        "skills": [
+          "Intimidation"
+        ]
+      },
+      {
+        "kind": "skill",
+        "min": 50,
+        "modified": false,
+        "skills": [
+          "Melee"
+        ]
+      }
+    ],
+    "Brute Aim": [
+      {
+        "kind": "attribute",
+        "attribute": "Strength",
+        "min": 11,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 30,
+        "modified": false,
+        "skills": [
+          "Heavy Guns"
+        ]
+      }
+    ],
+    "Bullet Time": [
+      {
+        "kind": "attribute",
+        "attribute": "Dexterity",
+        "min": 9,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 70,
+        "modified": false,
+        "skills": [
+          "Guns"
+        ]
+      },
+      {
+        "kind": "feat",
+        "feats": [
+          "g"
+        ]
+      }
+    ],
+    "Bullet Trance": [
+      {
+        "kind": "attribute",
+        "attribute": "Will",
+        "min": 5,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 50,
+        "modified": false,
+        "skills": [
+          "Heavy Guns"
+        ]
+      }
+    ],
+    "Burglar": [
+      {
+        "kind": "attribute",
+        "attribute": "Dexterity",
+        "min": 6,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 15,
+        "modified": false,
+        "skills": [
+          "Lockpicking",
+          "Hacking"
+        ]
+      }
+    ],
+    "Capacitor": [],
+    "Cheap Shots": [
+      {
+        "kind": "attribute",
+        "attribute": "Dexterity",
+        "min": 6,
+        "modified": false
+      },
+      {
+        "kind": "attribute",
+        "attribute": "Intelligence",
+        "min": 5,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 40,
+        "modified": false,
+        "skills": [
+          "Melee"
+        ]
+      }
+    ],
+    "Cryogenic Induction": [
+      {
+        "kind": "skill",
+        "min": 50,
+        "modified": false,
+        "skills": [
+          "Metathermics"
+        ]
+      },
+      {
+        "kind": "psi",
+        "abilities": [
+          "Cryostasis",
+          "CryogenicBarrier"
+        ]
+      }
+    ],
+    "Clothier": [
+      {
+        "kind": "attribute",
+        "attribute": "Intelligence",
+        "min": 7,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 15,
+        "modified": false,
+        "skills": [
+          "Tailoring"
+        ]
+      }
+    ],
+    "Conditioning": [
+      {
+        "kind": "attribute",
+        "attribute": "Constitution",
+        "min": 5,
+        "modified": false
+      }
+    ],
+    "Cohesive Mucus Glands": [],
+    "Combo": [
+      {
+        "kind": "skill",
+        "min": 65,
+        "modified": false,
+        "skills": [
+          "Melee"
+        ]
+      },
+      {
+        "kind": "attribute",
+        "attribute": "Dexterity",
+        "min": 8,
+        "modified": false
+      }
+    ],
+    "Commando": [
+      {
+        "kind": "skill",
+        "min": 80,
+        "modified": false,
+        "skills": [
+          "Guns"
+        ]
+      }
+    ],
+    "Concentrated Fire": [
+      {
+        "kind": "attribute",
+        "attribute": "Perception",
+        "min": 8,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 60,
+        "modified": false,
+        "skills": [
+          "Guns",
+          "Heavy Guns"
+        ]
+      }
+    ],
+    "Concussive Shots": [
+      {
+        "kind": "skill",
+        "min": 30,
+        "modified": false,
+        "skills": [
+          "Crossbows"
+        ]
+      }
+    ],
+    "Continuum Ripple": [
+      {
+        "kind": "skill",
+        "min": 30,
+        "modified": false,
+        "skills": [
+          "Temporal Manipulation"
+        ]
+      },
+      {
+        "kind": "psi",
+        "abilities": [
+          "TemporalDistorsion"
+        ]
+      }
+    ],
+    "Cooked Shot": [
+      {
+        "kind": "attribute",
+        "attribute": "Dexterity",
+        "min": 5,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 35,
+        "modified": false,
+        "skills": [
+          "Guns"
+        ]
+      },
+      {
+        "kind": "skill",
+        "min": 25,
+        "modified": false,
+        "skills": [
+          "Chemistry"
+        ]
+      }
+    ],
+    "Corporeal Projection": [
+      {
+        "kind": "attribute",
+        "attribute": "Strength",
+        "min": 6,
+        "modified": false
+      },
+      {
+        "kind": "psi",
+        "abilities": [
+          "TelekineticPunch",
+          "ForceEmission"
+        ]
+      }
+    ],
+    "Crippling Strike": [
+      {
+        "kind": "skill",
+        "min": 30,
+        "modified": false,
+        "skills": [
+          "Melee"
+        ]
+      }
+    ],
+    "Critical Power": [
+      {
+        "kind": "skill",
+        "min": 75,
+        "modified": false,
+        "skills": [
+          "Melee",
+          "Guns",
+          "Heavy Guns",
+          "Crossbows"
+        ]
+      }
+    ],
+    "Cerebral Trauma": [
+      {
+        "kind": "skill",
+        "min": 25,
+        "modified": false,
+        "skills": [
+          "Thought Control"
+        ]
+      },
+      {
+        "kind": "psi",
+        "abilities": [
+          "NeuralOverload"
+        ]
+      }
+    ],
+    "Cut-throat": [
+      {
+        "kind": "attribute",
+        "attribute": "Dexterity",
+        "min": 10,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 55,
+        "modified": false,
+        "skills": [
+          "Melee"
+        ]
+      },
+      {
+        "kind": "skill",
+        "min": 45,
+        "modified": false,
+        "skills": [
+          "Stealth"
+        ]
+      }
+    ],
+    "Deadly Snares": [
+      {
+        "kind": "attribute",
+        "attribute": "Perception",
+        "min": 10,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 75,
+        "modified": false,
+        "skills": [
+          "Crossbows"
+        ]
+      },
+      {
+        "kind": "skill",
+        "min": 50,
+        "modified": false,
+        "skills": [
+          "Traps"
+        ]
+      }
+    ],
+    "Decapitate": [
+      {
+        "kind": "attribute",
+        "attribute": "Strength",
+        "min": 7,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 40,
+        "modified": false,
+        "skills": [
+          "Melee"
+        ]
+      }
+    ],
+    "Decommissioner": [
+      {
+        "kind": "level",
+        "min": 26,
+        "modified": false
+      },
+      {
+        "kind": "not_feat",
+        "feats": [
+          "serialkiller",
+          "monsterslayer"
+        ]
+      }
+    ],
+    "Deflection": [
+      {
+        "kind": "attribute",
+        "attribute": "Dexterity",
+        "min": 6,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 35,
+        "modified": false,
+        "skills": [
+          "Melee"
+        ]
+      }
+    ],
+    "Demolition Man": [
+      {
+        "kind": "attribute",
+        "attribute": "Constitution",
+        "min": 5,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 100,
+        "modified": false,
+        "skills": [
+          "Guns",
+          "Heavy Guns"
+        ]
+      }
+    ],
+    "Dirty Kick": [
+      {
+        "kind": "skill",
+        "min": 25,
+        "modified": false,
+        "skills": [
+          "Melee"
+        ]
+      }
+    ],
+    "Disassemble": [
+      {
+        "kind": "attribute",
+        "attribute": "Intelligence",
+        "min": 7,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 20,
+        "modified": false,
+        "skills": [
+          "Electronics",
+          "Mechanics"
+        ]
+      }
+    ],
+    "Doctor": [
+      {
+        "kind": "skill",
+        "min": 15,
+        "modified": false,
+        "skills": [
+          "Biology"
+        ]
+      }
+    ],
+    "Marksman": [
+      {
+        "kind": "attribute",
+        "attribute": "Dexterity",
+        "min": 5,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 15,
+        "modified": false,
+        "skills": [
+          "Crossbows"
+        ]
+      }
+    ],
+    "Echoing Soliloquy": [],
+    "Elemental Bolts": [
+      {
+        "kind": "skill",
+        "min": 75,
+        "modified": false,
+        "skills": [
+          "Crossbows"
+        ]
+      }
+    ],
+    "Empowered Metathermics": [
+      {
+        "kind": "level",
+        "min": 26,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 100,
+        "modified": false,
+        "skills": [
+          "Metathermics"
+        ]
+      },
+      {
+        "kind": "feat",
+        "feats": [
+          "pe"
+        ]
+      },
+      {
+        "kind": "only_one_empowered_invocation"
+      }
+    ],
+    "Empowered Psychokinesis": [
+      {
+        "kind": "level",
+        "min": 26,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 100,
+        "modified": false,
+        "skills": [
+          "Psychokinesis"
+        ]
+      },
+      {
+        "kind": "feat",
+        "feats": [
+          "pe"
+        ]
+      },
+      {
+        "kind": "only_one_empowered_invocation"
+      }
+    ],
+    "Empowered Temporal Manipulation": [
+      {
+        "kind": "level",
+        "min": 26,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 100,
+        "modified": false,
+        "skills": [
+          "Temporal Manipulation"
+        ]
+      },
+      {
+        "kind": "feat",
+        "feats": [
+          "pe"
+        ]
+      },
+      {
+        "kind": "only_one_empowered_invocation"
+      }
+    ],
+    "Empowered Thought Control": [
+      {
+        "kind": "level",
+        "min": 26,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 100,
+        "modified": false,
+        "skills": [
+          "Thought Control"
+        ]
+      },
+      {
+        "kind": "feat",
+        "feats": [
+          "pe"
+        ]
+      },
+      {
+        "kind": "only_one_empowered_invocation"
+      }
+    ],
+    "Escape Artist": [
+      {
+        "kind": "attribute",
+        "attribute": "Dexterity",
+        "min": 7,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 30,
+        "modified": false,
+        "skills": [
+          "Dodge"
+        ]
+      }
+    ],
+    "Evasive Maneuvers": [
+      {
+        "kind": "attribute",
+        "attribute": "Agility",
+        "min": 6,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 50,
+        "modified": false,
+        "skills": [
+          "Evasion"
+        ]
+      }
+    ],
+    "Eviscerate": [
+      {
+        "kind": "attribute",
+        "attribute": "Dexterity",
+        "min": 8,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 80,
+        "modified": false,
+        "skills": [
+          "Melee"
+        ]
+      }
+    ],
+    "Expanded Psi Capacitance": [
+      {
+        "kind": "attribute",
+        "attribute": "Intelligence",
+        "min": 5,
+        "modified": false
+      },
+      {
+        "kind": "any_psi",
+        "min": 25,
+        "modified": false
+      },
+      {
+        "kind": "feat",
+        "feats": [
+          "pe"
+        ]
+      }
+    ],
+    "Expertise": [],
+    "Expert Sprint": [
+      {
+        "kind": "level",
+        "min": 26,
+        "modified": false
+      },
+      {
+        "kind": "attribute",
+        "attribute": "Agility",
+        "min": 13,
+        "modified": false
+      },
+      {
+        "kind": "feat",
+        "feats": [
+          "s2"
+        ]
+      }
+    ],
+    "Expert Unarmed Combat": [
+      {
+        "kind": "level",
+        "min": 26,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 100,
+        "modified": false,
+        "skills": [
+          "Melee"
+        ]
+      },
+      {
+        "kind": "feat",
+        "feats": [
+          "improvedunarmedcombat"
+        ]
+      }
+    ],
+    "Expose Weakness": [
+      {
+        "kind": "skill",
+        "min": 40,
+        "modified": false,
+        "skills": [
+          "Melee"
+        ]
+      },
+      {
+        "kind": "attribute",
+        "attribute": "Intelligence",
+        "min": 5,
+        "modified": false
+      }
+    ],
+    "Fancy Footwork": [
+      {
+        "kind": "attribute",
+        "attribute": "Agility",
+        "min": 7,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 40,
+        "modified": false,
+        "skills": [
+          "Melee"
+        ]
+      },
+      {
+        "kind": "skill",
+        "min": 40,
+        "modified": false,
+        "skills": [
+          "Dodge"
+        ]
+      }
+    ],
+    "Fast Metabolism": [
+      {
+        "kind": "attribute",
+        "attribute": "Constitution",
+        "min": 6,
+        "modified": false
+      }
+    ],
+    "Fatal Throw": [
+      {
+        "kind": "attribute",
+        "attribute": "Dexterity",
+        "min": 8,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 50,
+        "modified": false,
+        "skills": [
+          "Throwing"
+        ]
+      }
+    ],
+    "Fend": [
+      {
+        "kind": "attribute",
+        "attribute": "Agility",
+        "min": 5,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 30,
+        "modified": false,
+        "skills": [
+          "Melee"
+        ]
+      }
+    ],
+    "Fight Response": [
+      {
+        "kind": "level",
+        "min": 26,
+        "modified": false
+      },
+      {
+        "kind": "attribute",
+        "attribute": "Will",
+        "min": 7,
+        "modified": false
+      },
+      {
+        "kind": "not_feat",
+        "feats": [
+          "flightresponse"
+        ]
+      }
+    ],
+    "Fine Tuned": [],
+    "Firebranded": [],
+    "Fisherman": [],
+    "Flight Response": [
+      {
+        "kind": "level",
+        "min": 26,
+        "modified": false
+      },
+      {
+        "kind": "attribute",
+        "attribute": "Agility",
+        "min": 7,
+        "modified": false
+      },
+      {
+        "kind": "not_feat",
+        "feats": [
+          "fightresponse"
+        ]
+      }
+    ],
+    "Flurry": [
+      {
+        "kind": "attribute",
+        "attribute": "Dexterity",
+        "min": 6,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 30,
+        "modified": false,
+        "skills": [
+          "Melee"
+        ]
+      }
+    ],
+    "Forceful Innervation": [],
+    "Force User": [
+      {
+        "kind": "attribute",
+        "attribute": "Will",
+        "min": 7,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 25,
+        "modified": false,
+        "skills": [
+          "Psychokinesis"
+        ]
+      },
+      {
+        "kind": "psi",
+        "abilities": [
+          "TelekineticPunch",
+          "Forcefield"
+        ]
+      }
+    ],
+    "Fragmented Chaos": [
+      {
+        "kind": "attribute",
+        "attribute": "Perception",
+        "min": 9,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 70,
+        "modified": false,
+        "skills": [
+          "Guns"
+        ]
+      }
+    ],
+    "Full-Auto": [
+      {
+        "kind": "attribute",
+        "attribute": "Strength",
+        "min": 7,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 40,
+        "modified": false,
+        "skills": [
+          "Guns",
+          "Heavy Guns"
+        ]
+      }
+    ],
+    "Future Orientation": [
+      {
+        "kind": "feat",
+        "feats": [
+          "pe"
+        ]
+      },
+      {
+        "kind": "skill",
+        "min": 60,
+        "modified": false,
+        "skills": [
+          "Temporal Manipulation"
+        ]
+      }
+    ],
+    "Gunslinger": [
+      {
+        "kind": "attribute",
+        "attribute": "Dexterity",
+        "min": 7,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 15,
+        "modified": false,
+        "skills": [
+          "Guns"
+        ]
+      }
+    ],
+    "Grenadier": [
+      {
+        "kind": "attribute",
+        "attribute": "Dexterity",
+        "min": 6,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 30,
+        "modified": false,
+        "skills": [
+          "Throwing"
+        ]
+      }
+    ],
+    "Guard": [
+      {
+        "kind": "attribute",
+        "attribute": "Strength",
+        "min": 7,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 50,
+        "modified": false,
+        "skills": [
+          "Melee"
+        ]
+      }
+    ],
+    "Gun-Fu": [
+      {
+        "kind": "skill",
+        "min": 40,
+        "modified": false,
+        "skills": [
+          "Guns"
+        ]
+      },
+      {
+        "kind": "skill",
+        "min": 40,
+        "modified": false,
+        "skills": [
+          "Melee"
+        ]
+      }
+    ],
+    "Gunner's High": [
+      {
+        "kind": "skill",
+        "min": 70,
+        "modified": false,
+        "skills": [
+          "Heavy Guns"
+        ]
+      },
+      {
+        "kind": "feat",
+        "feats": [
+          "fastmetabolism"
+        ]
+      }
+    ],
+    "Gun Nut": [
+      {
+        "kind": "attribute",
+        "attribute": "Intelligence",
+        "min": 7,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 15,
+        "modified": false,
+        "skills": [
+          "Mechanics"
+        ]
+      }
+    ],
+    "Hypothermia": [
+      {
+        "kind": "skill",
+        "min": 40,
+        "modified": false,
+        "skills": [
+          "Metathermics"
+        ]
+      },
+      {
+        "kind": "psi",
+        "abilities": [
+          "Cryokinesis",
+          "Cryostasis",
+          "CryokineticOrb"
+        ]
+      }
+    ],
+    "Heavy Metal": [
+      {
+        "kind": "attribute",
+        "attribute": "Strength",
+        "min": 10,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 60,
+        "modified": false,
+        "skills": [
+          "Heavy Guns"
+        ]
+      }
+    ],
+    "Heavy Punch": [
+      {
+        "kind": "attribute",
+        "attribute": "Strength",
+        "min": 5,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 15,
+        "modified": false,
+        "skills": [
+          "Melee"
+        ]
+      }
+    ],
+    "Heavyweight": [
+      {
+        "kind": "attribute",
+        "attribute": "Strength",
+        "min": 10,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 100,
+        "modified": false,
+        "skills": [
+          "Melee"
+        ]
+      }
+    ],
+    "Hemopsychosis": [
+      {
+        "kind": "attribute",
+        "attribute": "Will",
+        "min": 9,
+        "modified": false
+      },
+      {
+        "kind": "attribute",
+        "attribute": "Constitution",
+        "min": 7,
+        "modified": false
+      },
+      {
+        "kind": "any_psi",
+        "min": 75,
+        "modified": false
+      },
+      {
+        "kind": "feat",
+        "feats": [
+          "pe"
+        ]
+      }
+    ],
+    "High-Technicalities": [
+      {
+        "kind": "attribute",
+        "attribute": "Intelligence",
+        "min": 5,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 25,
+        "modified": false,
+        "skills": [
+          "Guns",
+          "Melee"
+        ]
+      }
+    ],
+    "Hit and Run": [
+      {
+        "kind": "attribute",
+        "attribute": "Agility",
+        "min": 7,
+        "modified": false
+      }
+    ],
+    "Hunter": [],
+    "Hypertoxicity": [
+      {
+        "kind": "skill",
+        "min": 35,
+        "modified": false,
+        "skills": [
+          "Biology"
+        ]
+      }
+    ],
+    "Interloper": [
+      {
+        "kind": "attribute",
+        "attribute": "Agility",
+        "min": 7,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 20,
+        "modified": false,
+        "skills": [
+          "Stealth"
+        ]
+      }
+    ],
+    "Execute": [
+      {
+        "kind": "skill",
+        "min": 70,
+        "modified": false,
+        "skills": [
+          "Guns"
+        ]
+      },
+      {
+        "kind": "feat",
+        "feats": [
+          "o"
+        ]
+      }
+    ],
+    "Impale": [
+      {
+        "kind": "attribute",
+        "attribute": "Strength",
+        "min": 7,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 40,
+        "modified": false,
+        "skills": [
+          "Melee"
+        ]
+      }
+    ],
+    "Expert Dodging": [
+      {
+        "kind": "level",
+        "min": 26,
+        "modified": false
+      },
+      {
+        "kind": "attribute",
+        "attribute": "Agility",
+        "min": 12,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 120,
+        "modified": false,
+        "skills": [
+          "Dodge"
+        ]
+      }
+    ],
+    "Expert Evasion": [
+      {
+        "kind": "level",
+        "min": 26,
+        "modified": false
+      },
+      {
+        "kind": "attribute",
+        "attribute": "Agility",
+        "min": 12,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 120,
+        "modified": false,
+        "skills": [
+          "Evasion"
+        ]
+      }
+    ],
+    "Improved Naval Combat": [
+      {
+        "kind": "attribute",
+        "attribute": "Agility",
+        "min": 7,
+        "modified": false
+      },
+      {
+        "kind": "feat",
+        "feats": [
+          "navalcombat"
+        ]
+      }
+    ],
+    "Expert Throwing": [
+      {
+        "kind": "level",
+        "min": 26,
+        "modified": false
+      },
+      {
+        "kind": "attribute",
+        "attribute": "Dexterity",
+        "min": 10,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 100,
+        "modified": false,
+        "skills": [
+          "Throwing"
+        ]
+      }
+    ],
+    "Improved Unarmed Combat": [
+      {
+        "kind": "skill",
+        "min": 35,
+        "modified": false,
+        "skills": [
+          "Melee"
+        ]
+      }
+    ],
+    "Increased Agility": [
+      {
+        "kind": "level",
+        "min": 26,
+        "modified": false
+      },
+      {
+        "kind": "only_one_increased_base_ability"
+      }
+    ],
+    "Increased Constitution": [
+      {
+        "kind": "level",
+        "min": 26,
+        "modified": false
+      },
+      {
+        "kind": "only_one_increased_base_ability"
+      }
+    ],
+    "Increased Dexterity": [
+      {
+        "kind": "level",
+        "min": 26,
+        "modified": false
+      },
+      {
+        "kind": "only_one_increased_base_ability"
+      }
+    ],
+    "Increased Intelligence": [
+      {
+        "kind": "level",
+        "min": 26,
+        "modified": false
+      },
+      {
+        "kind": "only_one_increased_base_ability"
+      }
+    ],
+    "Increased Perception": [
+      {
+        "kind": "level",
+        "min": 26,
+        "modified": false
+      },
+      {
+        "kind": "only_one_increased_base_ability"
+      }
+    ],
+    "Increased Strength": [
+      {
+        "kind": "level",
+        "min": 26,
+        "modified": false
+      },
+      {
+        "kind": "only_one_increased_base_ability"
+      }
+    ],
+    "Increased Will": [
+      {
+        "kind": "level",
+        "min": 26,
+        "modified": false
+      },
+      {
+        "kind": "only_one_increased_base_ability"
+      }
+    ],
+    "Iron Grip": [
+      {
+        "kind": "attribute",
+        "attribute": "Strength",
+        "min": 11,
+        "modified": false
+      }
+    ],
+    "Iron Will": [
+      {
+        "kind": "level",
+        "min": 26,
+        "modified": false
+      },
+      {
+        "kind": "attribute",
+        "attribute": "Will",
+        "min": 7,
+        "modified": false
+      }
+    ],
+    "Jet 'n' Jab": [
+      {
+        "kind": "skill",
+        "min": 50,
+        "modified": false,
+        "skills": [
+          "Melee"
+        ]
+      },
+      {
+        "kind": "feat",
+        "feats": [
+          "navalcombat"
+        ]
+      }
+    ],
+    "Juggernaut": [
+      {
+        "kind": "attribute",
+        "attribute": "Constitution",
+        "min": 7,
+        "modified": false
+      },
+      {
+        "kind": "attribute",
+        "attribute": "Strength",
+        "min": 7,
+        "modified": false
+      }
+    ],
+    "Kneecap Shot": [
+      {
+        "kind": "skill",
+        "min": 25,
+        "modified": false,
+        "skills": [
+          "Guns",
+          "Crossbows"
+        ]
+      },
+      {
+        "kind": "attribute",
+        "attribute": "Perception",
+        "min": 7,
+        "modified": false
+      }
+    ],
+    "Last Stand": [
+      {
+        "kind": "attribute",
+        "attribute": "Constitution",
+        "min": 9,
+        "modified": false
+      },
+      {
+        "kind": "level",
+        "min": 5,
+        "modified": false
+      }
+    ],
+    "Leading Shot": [
+      {
+        "kind": "attribute",
+        "attribute": "Dexterity",
+        "min": 5,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 35,
+        "modified": false,
+        "skills": [
+          "Guns"
+        ]
+      }
+    ],
+    "Lightning Punches": [
+      {
+        "kind": "attribute",
+        "attribute": "Dexterity",
+        "min": 8,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 25,
+        "modified": false,
+        "skills": [
+          "Melee"
+        ]
+      }
+    ],
+    "Locus of Control": [
+      {
+        "kind": "attribute",
+        "attribute": "Will",
+        "min": 10,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 75,
+        "modified": false,
+        "skills": [
+          "Thought Control"
+        ]
+      },
+      {
+        "kind": "feat",
+        "feats": [
+          "pe"
+        ]
+      }
+    ],
+    "Mad Chemist": [
+      {
+        "kind": "attribute",
+        "attribute": "Intelligence",
+        "min": 7,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 40,
+        "modified": false,
+        "skills": [
+          "Chemistry"
+        ]
+      }
+    ],
+    "Mag Dump": [
+      {
+        "kind": "attribute",
+        "attribute": "Strength",
+        "min": 8,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 80,
+        "modified": false,
+        "skills": [
+          "Heavy Guns"
+        ]
+      },
+      {
+        "kind": "feat",
+        "feats": [
+          "fullauto"
+        ]
+      }
+    ],
+    "Major Supplier": [
+      {
+        "kind": "level",
+        "min": 26,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 50,
+        "modified": false,
+        "skills": [
+          "Mercantile"
+        ]
+      }
+    ],
+    "Mantra": [
+      {
+        "kind": "level",
+        "min": 26,
+        "modified": false
+      },
+      {
+        "kind": "attribute",
+        "attribute": "Will",
+        "min": 8,
+        "modified": false
+      },
+      {
+        "kind": "any_psi",
+        "min": 100,
+        "modified": false
+      },
+      {
+        "kind": "feat",
+        "feats": [
+          "pe"
+        ]
+      }
+    ],
+    "Meditation": [
+      {
+        "kind": "attribute",
+        "attribute": "Will",
+        "min": 7,
+        "modified": false
+      },
+      {
+        "kind": "attribute",
+        "attribute": "Intelligence",
+        "min": 5,
+        "modified": false
+      },
+      {
+        "kind": "any_psi",
+        "min": 50,
+        "modified": false
+      },
+      {
+        "kind": "feat",
+        "feats": [
+          "tranquility"
+        ]
+      }
+    ],
+    "Monster Slayer": [
+      {
+        "kind": "level",
+        "min": 26,
+        "modified": false
+      },
+      {
+        "kind": "not_feat",
+        "feats": [
+          "serialkiller",
+          "decommissioner"
+        ]
+      }
+    ],
+    "Monstrous Yell": [
+      {
+        "kind": "feat",
+        "feats": [
+          "yell"
+        ]
+      }
+    ],
+    "Motioner": [],
+    "Mental Subversion": [
+      {
+        "kind": "attribute",
+        "attribute": "Will",
+        "min": 6,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 30,
+        "modified": false,
+        "skills": [
+          "Thought Control"
+        ]
+      },
+      {
+        "kind": "psi",
+        "abilities": [
+          "NeuralOverload",
+          "Frighten"
+        ]
+      }
+    ],
+    "Naval Combat": [],
+    "Naval Jousting": [
+      {
+        "kind": "skill",
+        "min": 70,
+        "modified": false,
+        "skills": [
+          "Melee"
+        ]
+      },
+      {
+        "kind": "feat",
+        "feats": [
+          "navalcombat"
+        ]
+      }
+    ],
+    "Neural Overclocking": [
+      {
+        "kind": "attribute",
+        "attribute": "Will",
+        "min": 10,
+        "modified": false
+      },
+      {
+        "kind": "any_psi",
+        "min": 65,
+        "modified": false
+      },
+      {
+        "kind": "feat",
+        "feats": [
+          "pe"
+        ]
+      }
+    ],
+    "Neurology": [
+      {
+        "kind": "attribute",
+        "attribute": "Intelligence",
+        "min": 7,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 35,
+        "modified": false,
+        "skills": [
+          "Biology"
+        ]
+      }
+    ],
+    "Nimble": [],
+    "Ninja Looter": [],
+    "Opportunist": [],
+    "Onslaught": [
+      {
+        "kind": "skill",
+        "min": 75,
+        "modified": false,
+        "skills": [
+          "Melee"
+        ]
+      }
+    ],
+    "Outer Visions": [],
+    "Pack Rathound": [],
+    "Paranoia": [],
+    "Parry": [
+      {
+        "kind": "attribute",
+        "attribute": "Dexterity",
+        "min": 6,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 30,
+        "modified": false,
+        "skills": [
+          "Melee"
+        ]
+      }
+    ],
+    "Psi Empathy": [],
+    "Pellet Mayhem": [
+      {
+        "kind": "skill",
+        "min": 40,
+        "modified": false,
+        "skills": [
+          "Guns"
+        ]
+      }
+    ],
+    "Perfect Scattering": [
+      {
+        "kind": "skill",
+        "min": 65,
+        "modified": false,
+        "skills": [
+          "Guns"
+        ]
+      }
+    ],
+    "Philosophy": [],
+    "Philosophy II": [],
+    "Philosophy III": [],
+    "Pinning": [
+      {
+        "kind": "attribute",
+        "attribute": "Dexterity",
+        "min": 7,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 40,
+        "modified": false,
+        "skills": [
+          "Throwing"
+        ]
+      }
+    ],
+    "Pyromaniac": [
+      {
+        "kind": "skill",
+        "min": 35,
+        "modified": false,
+        "skills": [
+          "Metathermics"
+        ]
+      },
+      {
+        "kind": "psi",
+        "abilities": [
+          "Pyrokinesis"
+        ]
+      }
+    ],
+    "Point Shot": [
+      {
+        "kind": "attribute",
+        "attribute": "Perception",
+        "min": 6,
+        "modified": false
+      },
+      {
+        "kind": "attribute",
+        "attribute": "Dexterity",
+        "min": 6,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 25,
+        "modified": false,
+        "skills": [
+          "Guns"
+        ]
+      }
+    ],
+    "Polymath": [
+      {
+        "kind": "attribute",
+        "attribute": "Intelligence",
+        "min": 8,
+        "modified": false
+      }
+    ],
+    "Power Management": [
+      {
+        "kind": "attribute",
+        "attribute": "Intelligence",
+        "min": 7,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 15,
+        "modified": false,
+        "skills": [
+          "Electronics"
+        ]
+      }
+    ],
+    "Practical Physicist": [
+      {
+        "kind": "attribute",
+        "attribute": "Intelligence",
+        "min": 7,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 35,
+        "modified": false,
+        "skills": [
+          "Electronics"
+        ]
+      }
+    ],
+    "Practiced Parabola": [
+      {
+        "kind": "attribute",
+        "attribute": "Perception",
+        "min": 7,
+        "modified": false
+      },
+      {
+        "kind": "attribute",
+        "attribute": "Intelligence",
+        "min": 5,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 40,
+        "modified": false,
+        "skills": [
+          "Guns"
+        ]
+      }
+    ],
+    "Premeditation": [
+      {
+        "kind": "attribute",
+        "attribute": "Intelligence",
+        "min": 6,
+        "modified": false
+      },
+      {
+        "kind": "any_psi",
+        "min": 40,
+        "modified": false
+      },
+      {
+        "kind": "feat",
+        "feats": [
+          "pe"
+        ]
+      }
+    ],
+    "Psionic Mania": [
+      {
+        "kind": "attribute",
+        "attribute": "Will",
+        "min": 8,
+        "modified": false
+      },
+      {
+        "kind": "any_psi",
+        "min": 50,
+        "modified": false
+      },
+      {
+        "kind": "feat",
+        "feats": [
+          "psychosis"
+        ]
+      }
+    ],
+    "Psychokinetic Elasticity": [
+      {
+        "kind": "feat",
+        "feats": [
+          "pe"
+        ]
+      },
+      {
+        "kind": "attribute",
+        "attribute": "Will",
+        "min": 7,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 80,
+        "modified": false,
+        "skills": [
+          "Psychokinesis"
+        ]
+      }
+    ],
+    "Psycho-neural Flexibility": [
+      {
+        "kind": "attribute",
+        "attribute": "Intelligence",
+        "min": 8,
+        "modified": false
+      },
+      {
+        "kind": "any_psi",
+        "min": 55,
+        "modified": false
+      },
+      {
+        "kind": "feat",
+        "feats": [
+          "pe"
+        ]
+      },
+      {
+        "kind": "not_feat",
+        "feats": [
+          "psychoneuraloptimization"
+        ]
+      }
+    ],
+    "Psycho-neural Optimization": [
+      {
+        "kind": "attribute",
+        "attribute": "Will",
+        "min": 8,
+        "modified": false
+      },
+      {
+        "kind": "any_psi",
+        "min": 55,
+        "modified": false
+      },
+      {
+        "kind": "feat",
+        "feats": [
+          "pe"
+        ]
+      },
+      {
+        "kind": "not_feat",
+        "feats": [
+          "psychoneuralflexibility"
+        ]
+      }
+    ],
+    "Psychosis": [
+      {
+        "kind": "feat",
+        "feats": [
+          "pe"
+        ]
+      },
+      {
+        "kind": "not_feat",
+        "feats": [
+          "tranquility"
+        ]
+      }
+    ],
+    "Psychostatic Electricity": [
+      {
+        "kind": "skill",
+        "min": 40,
+        "modified": false,
+        "skills": [
+          "Psychokinesis"
+        ]
+      },
+      {
+        "kind": "psi",
+        "abilities": [
+          "Electrokinesis",
+          "ElectrokineticImprint"
+        ]
+      }
+    ],
+    "Psycho-temporal Acceleration": [
+      {
+        "kind": "skill",
+        "min": 45,
+        "modified": false,
+        "skills": [
+          "Temporal Manipulation"
+        ]
+      },
+      {
+        "kind": "psi",
+        "abilities": [
+          "PsychotemporalContraction",
+          "PsychotemporalDilation"
+        ]
+      }
+    ],
+    "Pummel": [
+      {
+        "kind": "skill",
+        "min": 20,
+        "modified": false,
+        "skills": [
+          "Melee"
+        ]
+      }
+    ],
+    "Quick Pockets": [],
+    "Quick Tinkering": [
+      {
+        "kind": "attribute",
+        "attribute": "Dexterity",
+        "min": 7,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 25,
+        "modified": false,
+        "skills": [
+          "Traps"
+        ]
+      }
+    ],
+    "Rapid Fire": [
+      {
+        "kind": "skill",
+        "min": 50,
+        "modified": false,
+        "skills": [
+          "Guns"
+        ]
+      }
+    ],
+    "Recklessness": [],
+    "Remote Surgeon": [
+      {
+        "kind": "attribute",
+        "attribute": "Dexterity",
+        "min": 8,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 60,
+        "modified": false,
+        "skills": [
+          "Throwing"
+        ]
+      },
+      {
+        "kind": "skill",
+        "min": 25,
+        "modified": false,
+        "skills": [
+          "Biology"
+        ]
+      }
+    ],
+    "Riposte": [
+      {
+        "kind": "attribute",
+        "attribute": "Dexterity",
+        "min": 7,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 40,
+        "modified": false,
+        "skills": [
+          "Melee"
+        ]
+      },
+      {
+        "kind": "feat",
+        "feats": [
+          "parry"
+        ]
+      }
+    ],
+    "Ripper": [
+      {
+        "kind": "attribute",
+        "attribute": "Dexterity",
+        "min": 10,
+        "modified": false
+      },
+      {
+        "kind": "attribute",
+        "attribute": "Will",
+        "min": 5,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 50,
+        "modified": false,
+        "skills": [
+          "Melee",
+          "Throwing"
+        ]
+      }
+    ],
+    "Snipe": [
+      {
+        "kind": "attribute",
+        "attribute": "Perception",
+        "min": 10,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 35,
+        "modified": false,
+        "skills": [
+          "Guns",
+          "Crossbows"
+        ]
+      },
+      {
+        "kind": "skill",
+        "min": 30,
+        "modified": false,
+        "skills": [
+          "Stealth"
+        ]
+      },
+      {
+        "kind": "feat",
+        "feats": [
+          "as"
+        ]
+      }
+    ],
+    "Sprint": [
+      {
+        "kind": "attribute",
+        "attribute": "Agility",
+        "min": 6,
+        "modified": false
+      }
+    ],
+    "Salesman": [
+      {
+        "kind": "attribute",
+        "attribute": "Intelligence",
+        "min": 6,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 35,
+        "modified": false,
+        "skills": [
+          "Mercantile"
+        ]
+      }
+    ],
+    "Sap": [
+      {
+        "kind": "skill",
+        "min": 50,
+        "modified": false,
+        "skills": [
+          "Melee"
+        ]
+      },
+      {
+        "kind": "skill",
+        "min": 50,
+        "modified": false,
+        "skills": [
+          "Stealth"
+        ]
+      }
+    ],
+    "Scrutinous": [
+      {
+        "kind": "level",
+        "min": 26,
+        "modified": false
+      },
+      {
+        "kind": "attribute",
+        "attribute": "Perception",
+        "min": 11,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 120,
+        "modified": false,
+        "skills": [
+          "Melee",
+          "Guns",
+          "Heavy Guns",
+          "Crossbows"
+        ]
+      }
+    ],
+    "Sea Dog": [
+      {
+        "kind": "level",
+        "min": 26,
+        "modified": false
+      },
+      {
+        "kind": "attribute",
+        "attribute": "Agility",
+        "min": 10,
+        "modified": false
+      },
+      {
+        "kind": "feat",
+        "feats": [
+          "improvednavalcombat"
+        ]
+      }
+    ],
+    "Serial Killer": [
+      {
+        "kind": "level",
+        "min": 26,
+        "modified": false
+      },
+      {
+        "kind": "not_feat",
+        "feats": [
+          "monsterslayer",
+          "decommissioner"
+        ]
+      }
+    ],
+    "Shell Shock": [
+      {
+        "kind": "skill",
+        "min": 60,
+        "modified": false,
+        "skills": [
+          "Guns",
+          "Heavy Guns"
+        ]
+      },
+      {
+        "kind": "skill",
+        "min": 40,
+        "modified": false,
+        "skills": [
+          "Intimidation"
+        ]
+      }
+    ],
+    "Shield Arm": [
+      {
+        "kind": "attribute",
+        "attribute": "Strength",
+        "min": 8,
+        "modified": false
+      }
+    ],
+    "Shield Bash": [
+      {
+        "kind": "attribute",
+        "attribute": "Strength",
+        "min": 6,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 40,
+        "modified": false,
+        "skills": [
+          "Melee"
+        ]
+      }
+    ],
+    "Shoemaker": [
+      {
+        "kind": "skill",
+        "min": 60,
+        "modified": false,
+        "skills": [
+          "Tailoring"
+        ]
+      }
+    ],
+    "Shooting Spree": [
+      {
+        "kind": "skill",
+        "min": 55,
+        "modified": false,
+        "skills": [
+          "Guns"
+        ]
+      },
+      {
+        "kind": "feat",
+        "feats": [
+          "as"
+        ]
+      }
+    ],
+    "Shroomhead": [
+      {
+        "kind": "feat",
+        "feats": [
+          "pe"
+        ]
+      }
+    ],
+    "Sixth Shell": [
+      {
+        "kind": "skill",
+        "min": 20,
+        "modified": false,
+        "skills": [
+          "Guns"
+        ]
+      }
+    ],
+    "Skinner": [
+      {
+        "kind": "attribute",
+        "attribute": "Intelligence",
+        "min": 7,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 15,
+        "modified": false,
+        "skills": [
+          "Tailoring"
+        ]
+      }
+    ],
+    "Snooping": [],
+    "Spear Guardian": [
+      {
+        "kind": "attribute",
+        "attribute": "Strength",
+        "min": 6,
+        "modified": false
+      },
+      {
+        "kind": "attribute",
+        "attribute": "Dexterity",
+        "min": 5,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 55,
+        "modified": false,
+        "skills": [
+          "Melee"
+        ]
+      }
+    ],
+    "Spear Throw": [
+      {
+        "kind": "attribute",
+        "attribute": "Dexterity",
+        "min": 5,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 20,
+        "modified": false,
+        "skills": [
+          "Melee"
+        ]
+      },
+      {
+        "kind": "skill",
+        "min": 20,
+        "modified": false,
+        "skills": [
+          "Throwing"
+        ]
+      }
+    ],
+    "Specialist": [
+      {
+        "kind": "level",
+        "min": 16,
+        "modified": false
+      },
+      {
+        "kind": "attribute",
+        "attribute": "Intelligence",
+        "min": 10,
+        "modified": false
+      }
+    ],
+    "Special Tactics": [
+      {
+        "kind": "attribute",
+        "attribute": "Intelligence",
+        "min": 6,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 50,
+        "modified": false,
+        "skills": [
+          "Crossbows"
+        ]
+      }
+    ],
+    "Spec Ops": [
+      {
+        "kind": "attribute",
+        "attribute": "Agility",
+        "min": 6,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 50,
+        "modified": false,
+        "skills": [
+          "Guns"
+        ]
+      }
+    ],
+    "Split Spare": [
+      {
+        "kind": "attribute",
+        "attribute": "Dexterity",
+        "min": 10,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 80,
+        "modified": false,
+        "skills": [
+          "Throwing"
+        ]
+      }
+    ],
+    "Sharpshooter": [
+      {
+        "kind": "attribute",
+        "attribute": "Perception",
+        "min": 10,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 60,
+        "modified": false,
+        "skills": [
+          "Guns",
+          "Crossbows"
+        ]
+      },
+      {
+        "kind": "feat",
+        "feats": [
+          "as"
+        ]
+      }
+    ],
+    "Steadfast Aim": [
+      {
+        "kind": "attribute",
+        "attribute": "Strength",
+        "min": 5,
+        "modified": false
+      },
+      {
+        "kind": "attribute",
+        "attribute": "Dexterity",
+        "min": 6,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 25,
+        "modified": false,
+        "skills": [
+          "Guns"
+        ]
+      }
+    ],
+    "Stoicism": [
+      {
+        "kind": "attribute",
+        "attribute": "Constitution",
+        "min": 7,
+        "modified": false
+      },
+      {
+        "kind": "attribute",
+        "attribute": "Will",
+        "min": 7,
+        "modified": false
+      }
+    ],
+    "Strafe": [
+      {
+        "kind": "attribute",
+        "attribute": "Dexterity",
+        "min": 5,
+        "modified": false
+      },
+      {
+        "kind": "attribute",
+        "attribute": "Agility",
+        "min": 5,
+        "modified": false
+      }
+    ],
+    "Strider": [
+      {
+        "kind": "level",
+        "min": 26,
+        "modified": false
+      },
+      {
+        "kind": "attribute",
+        "attribute": "Agility",
+        "min": 10,
+        "modified": false
+      }
+    ],
+    "Stuntman": [
+      {
+        "kind": "level",
+        "min": 26,
+        "modified": false
+      },
+      {
+        "kind": "attribute",
+        "attribute": "Agility",
+        "min": 12,
+        "modified": false
+      }
+    ],
+    "Super Slam": [
+      {
+        "kind": "attribute",
+        "attribute": "Strength",
+        "min": 10,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 75,
+        "modified": false,
+        "skills": [
+          "Melee"
+        ]
+      }
+    ],
+    "Suppressive Fire": [
+      {
+        "kind": "attribute",
+        "attribute": "Perception",
+        "min": 6,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 10,
+        "modified": false,
+        "skills": [
+          "Guns",
+          "Heavy Guns"
+        ]
+      }
+    ],
+    "Sure Step": [
+      {
+        "kind": "attribute",
+        "attribute": "Agility",
+        "min": 5,
+        "modified": false
+      }
+    ],
+    "Survival Instincts": [
+      {
+        "kind": "attribute",
+        "attribute": "Constitution",
+        "min": 9,
+        "modified": false
+      }
+    ],
+    "Sweep": [
+      {
+        "kind": "attribute",
+        "attribute": "Agility",
+        "min": 6,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 55,
+        "modified": false,
+        "skills": [
+          "Melee"
+        ]
+      }
+    ],
+    "Taste for Blood": [
+      {
+        "kind": "skill",
+        "min": 50,
+        "modified": false,
+        "skills": [
+          "Melee"
+        ]
+      }
+    ],
+    "Tattoo: Abomination": [],
+    "Tattoo: Aegis Incorporated": [],
+    "Tattoo: Anarchy": [],
+    "Tattoo: Balor's Eye": [],
+    "Tattoo: Black Crawler": [],
+    "Tattoo: Coretech": [],
+    "Tattoo: Drifter": [],
+    "Tattoo: Fatso": [],
+    "Tattoo: Jet Eater": [],
+    "Tattoo: JKK": [],
+    "Tattoo: Magnar's Ghost": [],
+    "Tattoo: The Pirate": [],
+    "Tattoo: Praetorian Security": [],
+    "Tattoo: Protectorate": [],
+    "Tattoo: South Gate Station": [],
+    "Tattoo: Shadowlith": [],
+    "Tattoo: Skulljacked": [],
+    "Tattoo: Tchort": [],
+    "Tattoo: The Institute of Tchort": [],
+    "Tattoo: The Beast": [],
+    "Tattoo: Void Battle": [],
+    "Thermodynamicity": [
+      {
+        "kind": "skill",
+        "min": 30,
+        "modified": false,
+        "skills": [
+          "Metathermics"
+        ]
+      },
+      {
+        "kind": "psi",
+        "abilities": [
+          "Pyrokinesis"
+        ]
+      },
+      {
+        "kind": "psi",
+        "abilities": [
+          "Cryokinesis"
+        ]
+      }
+    ],
+    "Telekinetic Undulation": [
+      {
+        "kind": "attribute",
+        "attribute": "Will",
+        "min": 5,
+        "modified": false
+      },
+      {
+        "kind": "psi",
+        "abilities": [
+          "TelekineticProxy"
+        ]
+      }
+    ],
+    "Tempered: Acid": [
+      {
+        "kind": "level",
+        "min": 26,
+        "modified": false
+      },
+      {
+        "kind": "attribute",
+        "attribute": "Constitution",
+        "min": 12,
+        "modified": false
+      },
+      {
+        "kind": "not_feat",
+        "feats": [
+          "temperedcold",
+          "temperedelectricity",
+          "temperedheat"
+        ]
+      }
+    ],
+    "Tempered: Cold": [
+      {
+        "kind": "level",
+        "min": 26,
+        "modified": false
+      },
+      {
+        "kind": "attribute",
+        "attribute": "Constitution",
+        "min": 12,
+        "modified": false
+      },
+      {
+        "kind": "not_feat",
+        "feats": [
+          "temperedacid",
+          "temperedelectricity",
+          "temperedheat"
+        ]
+      }
+    ],
+    "Tempered: Electricity": [
+      {
+        "kind": "level",
+        "min": 26,
+        "modified": false
+      },
+      {
+        "kind": "attribute",
+        "attribute": "Constitution",
+        "min": 12,
+        "modified": false
+      },
+      {
+        "kind": "not_feat",
+        "feats": [
+          "temperedacid",
+          "temperedcold",
+          "temperedheat"
+        ]
+      }
+    ],
+    "Tempered: Heat": [
+      {
+        "kind": "level",
+        "min": 26,
+        "modified": false
+      },
+      {
+        "kind": "attribute",
+        "attribute": "Constitution",
+        "min": 12,
+        "modified": false
+      },
+      {
+        "kind": "not_feat",
+        "feats": [
+          "temperedacid",
+          "temperedcold",
+          "temperedelectricity"
+        ]
+      }
+    ],
+    "Thick Skull": [
+      {
+        "kind": "attribute",
+        "attribute": "Constitution",
+        "min": 10,
+        "modified": false
+      }
+    ],
+    "Three-Pointer": [
+      {
+        "kind": "attribute",
+        "attribute": "Dexterity",
+        "min": 7,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 50,
+        "modified": false,
+        "skills": [
+          "Throwing"
+        ]
+      }
+    ],
+    "Tranquility": [
+      {
+        "kind": "feat",
+        "feats": [
+          "pe"
+        ]
+      },
+      {
+        "kind": "not_feat",
+        "feats": [
+          "psychosis"
+        ]
+      }
+    ],
+    "Trap Expert": [
+      {
+        "kind": "attribute",
+        "attribute": "Dexterity",
+        "min": 6,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 30,
+        "modified": false,
+        "skills": [
+          "Traps"
+        ]
+      }
+    ],
+    "Tricky Trajectory": [
+      {
+        "kind": "attribute",
+        "attribute": "Perception",
+        "min": 8,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 90,
+        "modified": false,
+        "skills": [
+          "Guns",
+          "Heavy Guns"
+        ]
+      }
+    ],
+    "Trigger Happy": [
+      {
+        "kind": "attribute",
+        "attribute": "Dexterity",
+        "min": 6,
+        "modified": false
+      }
+    ],
+    "Uncanny Dodge": [
+      {
+        "kind": "skill",
+        "min": 40,
+        "modified": false,
+        "skills": [
+          "Dodge"
+        ]
+      },
+      {
+        "kind": "attribute",
+        "attribute": "Agility",
+        "min": 8,
+        "modified": false
+      }
+    ],
+    "Versatility": [
+      {
+        "kind": "attribute",
+        "attribute": "Intelligence",
+        "min": 5,
+        "modified": false
+      }
+    ],
+    "Vile Weaponry": [
+      {
+        "kind": "skill",
+        "min": 10,
+        "modified": false,
+        "skills": [
+          "Biology"
+        ]
+      },
+      {
+        "kind": "skill",
+        "min": 25,
+        "modified": false,
+        "skills": [
+          "Crossbows",
+          "Melee",
+          "Traps"
+        ]
+      }
+    ],
+    "Weaponsmith": [
+      {
+        "kind": "attribute",
+        "attribute": "Intelligence",
+        "min": 6,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 25,
+        "modified": false,
+        "skills": [
+          "Mechanics"
+        ]
+      }
+    ],
+    "Wrestling": [
+      {
+        "kind": "attribute",
+        "attribute": "Strength",
+        "min": 7,
+        "modified": false
+      },
+      {
+        "kind": "skill",
+        "min": 40,
+        "modified": false,
+        "skills": [
+          "Melee"
+        ]
+      }
+    ],
+    "Yell": [
+      {
+        "kind": "skill",
+        "min": 20,
+        "modified": false,
+        "skills": [
+          "Intimidation"
+        ]
+      }
+    ]
+  }
+}

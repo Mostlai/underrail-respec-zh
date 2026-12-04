@@ -8,8 +8,18 @@ export type Value =
   | { ref: number }
   | NObject
   | NArray;
-export type Field = { value: Value; offset: number; type?: number };
-export type NObject = { id: number; name: string; fields: Map<string, Field> };
+export type Field = {
+  value: Value;
+  offset: number;
+  end?: number;
+  type?: number;
+};
+export type NObject = {
+  id: number;
+  name: string;
+  fields: Map<string, Field>;
+  metadataId?: number;
+};
 export type NArray = {
   id: number;
   values: Value[] | Uint8Array;
@@ -26,6 +36,7 @@ export type Graph = {
   root: Value;
   objects: Map<number, Value>;
   strings: Map<number, { offset: number; length: number; prefixBytes: number }>;
+  messageEnd: number;
 };
 export const isObject = (v: Value | undefined): v is NObject =>
   !!v && typeof v === "object" && "fields" in v;
@@ -124,7 +135,7 @@ export function parseGraph(data: Uint8Array): Graph {
       p += size - 1;
       value = decoder.decode(data.subarray(start, p));
     } else fail(`不支持的基础类型 ${type}`);
-    return { value: value!, offset, type };
+    return { value: value!, offset, end: p, type };
   };
   const put = (id: number, value: Value) => {
     if (objects.has(id)) fail("对象 ID 重复");
@@ -140,16 +151,21 @@ export function parseGraph(data: Uint8Array): Graph {
     } else if (type < 1 || type > 6) fail("未知成员类型");
     return undefined;
   };
-  function classValues(id: number, meta: Metadata, depth: number): Value {
+  function classValues(
+    id: number,
+    meta: Metadata,
+    depth: number,
+    metadataId = id,
+  ): Value {
     const fields = new Map<string, Field>();
-    const ref = put(id, { id, name: meta.name, fields });
+    const ref = put(id, { id, name: meta.name, fields, metadataId });
     meta.names.forEach((name, index) => {
       if (fields.has(name)) fail("成员名称重复");
       if (meta.types[index] === 0)
         fields.set(name, primitive(meta.additional[index]!));
       else {
         const offset = p;
-        fields.set(name, { value: record(depth + 1), offset });
+        fields.set(name, { value: record(depth + 1), offset, end: p });
       }
     });
     return ref;
@@ -206,9 +222,10 @@ export function parseGraph(data: Uint8Array): Graph {
     }
     if (tag === 1) {
       const id = i32(),
-        meta = metadata.get(i32());
+        metadataId = i32(),
+        meta = metadata.get(metadataId);
       if (!meta) fail("缺少类型信息");
-      return classValues(id, meta!, depth);
+      return classValues(id, meta!, depth, metadataId);
     }
     if (tag === 4 || tag === 5) {
       const id = i32(),
@@ -253,7 +270,8 @@ export function parseGraph(data: Uint8Array): Graph {
   i32();
   if (i32() !== 1 || i32() !== 0) fail("NRBF 版本不受支持");
   while (p < data.length && data[p] !== 11) record(0);
+  const messageEnd = p;
   if (u8() !== 11) fail("缺少结束记录");
   if (!objects.has(rootId)) fail("缺少根对象");
-  return { root: { ref: rootId }, objects, strings };
+  return { root: { ref: rootId }, objects, strings, messageEnd };
 }
