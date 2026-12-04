@@ -7,6 +7,8 @@ export const TABS = [
   ["collections", "奇物与蓝图"],
   ["variables", "世界记录"],
   ["puzzles", "谜题"],
+  ["advisor", "装备与构筑"],
+  ["world", "地图与查找"],
   ["resources", "游戏数据"],
 ] as const;
 export const tabsMarkup = `<nav class="editor-tabs" role="tablist" aria-label="存档内容">${TABS.map(([id, name], i) => `<button type="button" role="tab" id="tab-${id}" aria-controls="${id}-panel" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-tab="${id}">${name}</button>`).join("")}</nav>`;

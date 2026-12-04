@@ -336,3 +336,31 @@ test("puzzle tools run locally and the mutagen worker returns a usable sequence"
     .click();
   await expect(page.locator("#puzzle-status")).toContainText("已填入");
 });
+
+test("equipment and world tabs stay compact and custom portrait generation works", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByLabel("选择 global.dat 存档文件").setInputFiles(path);
+  await page.getByRole("tab", { name: "装备与构筑", exact: true }).click();
+  await expect(page.locator("#build-result")).not.toBeEmpty();
+  await expect(page.locator("#compare-stats tr").first()).toBeVisible();
+  await page.getByRole("tab", { name: "地图与查找", exact: true }).click();
+  await expect(page.locator("#world-current")).toContainText("当前区域");
+  await page.getByRole("tab", { name: "角色", exact: true }).click();
+  await page.getByText("制作自定义头像", { exact: true }).click();
+  const png = Buffer.from(
+    "iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAEUlEQVR4nGP4z8DwH4QZYAwAR8oH+WdZbrcAAAAASUVORK5CYII=",
+    "base64",
+  );
+  await page.locator("#portrait-image").setInputFiles({
+    name: "portrait.png",
+    mimeType: "image/png",
+    buffer: png,
+  });
+  await expect(page.locator("#download-portrait")).toBeEnabled();
+  const pending = page.waitForEvent("download");
+  await page.locator("#download-portrait").click();
+  const downloaded = await pending;
+  expect(downloaded.suggestedFilename()).toMatch(/custom_portrait_[hls]\.png/);
+});

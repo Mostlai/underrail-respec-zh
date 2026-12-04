@@ -625,3 +625,18 @@ pre {
     13px/1.7 ui-monospace,
     monospace;
 }
+#world-map {
+  width: 100%;
+  max-height: 500px;
+  background: #1d2228;
+  border: 1px solid #353940;
+  border-radius: 4px;
+}
+#compare-left,
+#compare-right {
+  max-width: 46%;
+  min-width: 0;
+}
+#advisor-panel h2:not(:first-child) {
+  margin-top: 24px;
+}

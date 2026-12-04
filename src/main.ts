@@ -1,3 +1,6 @@
+import { portraitUI } from "./portrait-ui";
+import { advisorMarkup, advisorUI } from "./advisor-ui";
+import { worldMarkup, worldUI } from "./world-ui";
 import { factionToolsUI } from "./faction-tools-ui";
 import { gameDataMarkup, gameDataUI } from "./game-data-ui";
 import { puzzleMarkup, puzzleUI } from "./puzzle-ui";
@@ -45,6 +48,8 @@ root.innerHTML = `
       ${extendedMarkup}
       ${puzzleMarkup}
       ${gameDataMarkup}
+      ${advisorMarkup}
+      ${worldMarkup}
       <section class="export-panel"><div id="validation" role="status" aria-live="polite"></div><details id="changes"><summary>修改记录</summary><ul id="change-list"></ul></details><div class="export-actions"><button id="backup">下载原文件</button><button id="export" class="primary" disabled>下载修改后的存档</button></div></section>
     </section>
     <footer><a href="https://github.com/MotionCorrect/underrail-respec-editor" target="_blank" rel="noopener noreferrer">上游编辑器</a><a href="https://github.com/1899-000/Underrail_Chinese_translation_C" target="_blank" rel="noopener noreferrer">C 版汉化</a></footer>
@@ -70,6 +75,9 @@ gameDataUI(() => {
 });
 const puzzles = puzzleUI(() => save);
 const factionTools = factionToolsUI(() => ({ save, proposal }), update);
+const advisor = advisorUI(() => save);
+const worldTools = worldUI(() => save);
+portraitUI();
 const extraUI = extendedUI(() => ({ save, proposal }), update);
 const total = (values: number[]) => values.reduce((a, b) => a + b, 0);
 
@@ -177,6 +185,8 @@ function renderStats() {
   charUI.render();
   structureUI.render();
   factionTools.render();
+  advisor.render();
+  worldTools.render();
 }
 
 function renderFeats() {

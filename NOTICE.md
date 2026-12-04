@@ -50,3 +50,5 @@ Underrail 为 Stygian Software 的游戏。此工具不包含游戏资产，不�
 `src/graph-writer.ts`、`src/structure.ts` 的值类型写入、对象复制、扁平序列和 SortedList 更新策略参考 Chromdioxyde 的 `nrbf.py` 与 `underrail_save.py`，按 GPL-3.0-or-later 移植。蓝图英文排序键来自公开参考存档，汉化名称来自 C 版汉化短名称文件。
 
 第三阶段的谜题解法、无面者规则与击杀计数阈值移植自参考仓库 `puzzles.py` 和 `factions.py`（GPL-3.0-or-later），已保留源文件说明。导入的本机游戏资源不会写入仓库或网站部署产物。
+
+第四阶段 `item-stats.ts`、`data/builds.json`、`world-data.ts` 的装备数值、流派评分与区域投影参考 `itemstats.py`、`builds.py`、`worldmap.py` / `hints.py`（GPL-3.0-or-later）。地图使用本地导入数据绘制连接示意图，不复制游戏贴图。头像制作使用浏览器 Canvas。
